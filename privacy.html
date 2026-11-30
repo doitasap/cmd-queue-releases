@@ -251,6 +251,15 @@ footer a{padding:0 8px;display:inline-flex;align-items:center;min-height:24px}
       Claude Code에 등록된 서버(프리셋 없는 서버)의 <b>도구 목록 불러오기</b>는 앱이 서버에 연결하지 않습니다. 그 프로젝트 폴더에서 <code>claude -p</code>를 짧게 띄워 시작 정보에 실린 도구 이름만 읽고 바로 끝냅니다. 끝낼 때 claude가 띄운 MCP 서버 프로세스까지 함께 끝냅니다. 이 실행에서 그 폴더 <code>.mcp.json</code>의 서버와 프로젝트 훅도 실행될 수 있습니다.
       이때 생기는 통신은 claude와 claude가 띄우는 MCP 서버의 것이며, 앱은 Claude Code 설정 파일을 읽지 않습니다.
     </p>
+    <h3 style="margin-top:22px">인사이트 리포트(선택 기능)</h3>
+    <p>
+      트레이의 「인사이트 리포트…」(Pro 미리보기)는 이 기기의 큐 이력(경로·명령·결과·시각)과, 항목에 세션이 있으면 Claude Code 세션 기록의 턴 수만 <b>로컬에서 읽어</b> 집계합니다.
+      리포트는 이 기기 앱 데이터 폴더의 <code>insights</code> 폴더에 HTML 파일로 저장되며, CmdQ는 어디로도 전송하지 않습니다.
+    </p>
+    <p style="margin-top:14px">
+      설정에서 <b>LLM 제안</b>을 켠 경우에만(기본 끔) 리포트를 만들 때마다 설치된 <b>Claude Code CLI를 한 번 실행</b>합니다. 이때 CLI로 전달되는 것은 집계된 통계(건수·비율·평균과 익명 라벨)뿐이며 명령 원문·경로·세션 본문은 보내지 않습니다.
+      이 호출은 Claude Code 한도를 소모하고, 밖으로 나가는 경로는 Claude Code CLI를 통한 것뿐입니다. CmdQ가 직접 네트워크 통신을 하지 않습니다. 켜지 않으면 <code>claude</code>를 실행하지 않습니다.
+    </p>
     <h3 style="margin-top:22px">웹뷰 수집과 로그인</h3>
     <p>
       웹뷰로 수집하다 로그인 화면으로 넘어가면 수집을 멈춥니다. 사용자가 같은 웹뷰에서 직접 로그인한 뒤 <b>이어 받기</b>를 누르면

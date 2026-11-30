@@ -458,12 +458,28 @@ ol.list li{padding-left:4px}
     CmdQ keeps running in the menu bar after you close the window, and the auto queue keeps going. Choose <b>Quit</b> (<kbd>⌘Q</kbd>) in the menu to stop it.
   </p>
   <p>
-    Click the icon for a menu showing your plan, both usage figures with a usage ring, each reset countdown right below its figure, a line with the check interval and last update time, and an auto queue summary (<code>Auto queue · N queued · N running · N interactive · N terminal(s) awaiting reset</code>). The last figure counts terminals that were pulled back by a usage limit and are waiting for the reset; it is not added to the queued count. The usage ring fills in 5% steps, and each menu item name starts with an emoji. Below that: <b>Refresh usage</b>, <b>Open window</b>, <b>Settings…</b>, <b>Open log folder</b>, a <b>Help &amp; Support</b> submenu and <b>Quit</b>. <b>Help &amp; Support</b> holds <b>About</b>, <b>Check for Updates…</b>, <b>Report a bug</b>, <b>Request a feature</b>, <b>Support CmdQ — Star on GitHub</b> and <b>Sponsor…</b>.
+    Click the icon for a menu showing your plan, both usage figures with a usage ring, each reset countdown right below its figure, a line with the check interval and last update time, and an auto queue summary (<code>Auto queue · N queued · N running · N interactive · N terminal(s) awaiting reset</code>). The last figure counts terminals that were pulled back by a usage limit and are waiting for the reset; it is not added to the queued count. The usage ring fills in 5% steps, and each menu item name starts with an emoji. Below that: <b>Refresh usage</b>, <b>Open window</b>, <b>Settings…</b>, <b>Open log folder</b>, <b>📊 Insights report… (Pro preview)</b>, a <b>Help &amp; Support</b> submenu and <b>Quit</b>. <b>Help &amp; Support</b> holds <b>About</b>, <b>Check for Updates…</b>, <b>Report a bug</b>, <b>Request a feature</b>, <b>Support CmdQ — Star on GitHub</b> and <b>Sponsor…</b>.
     <b>Report a bug</b> opens a prefilled GitHub issue in your browser with the app version, macOS version and CPU type. Nothing is sent until you submit it.
   </p>
   <p>
     CmdQ checks for a new version about 20 seconds after launch and every 6 hours after that. When one is available it asks first, and only downloads, installs and restarts when you choose <b>Install and Restart</b>. If auto queue tasks are running or interactive terminals are open, the prompt says they will be stopped by the restart. A version you put off with <b>Later</b> isn't offered again until the app restarts; in the meantime you can install it from <b>Check for Updates…</b>, which also tells you when you're already up to date.
   </p>
+  <h3 id="insights-report">Insights report</h3>
+  <div class="callout">
+    <p>This feature is a Pro candidate and carries the <b>Pro Preview</b> badge. Until the official 1.0.0 release, it's free for everyone.</p>
+  </div>
+  <p>
+    Choose <b>📊 Insights report… (Pro preview)</b> in the menu bar menu and CmdQ totals this device's recent queue history locally (the period in Settings, 30 days by default) and, for items that have a session, the Claude Code session turn counts. It saves one HTML report in the <code>insights</code> folder of the app data folder and opens it in your default browser. The menu item is disabled while the report is being built and enabled again when it finishes. The file name includes the time, so an earlier report is never overwritten.
+  </p>
+  <ul class="list">
+    <li><b>Dual score</b>: at the top, capability fulfillment (%), baseline conformance (%) with Lv.1–5 (20% each), stability and efficiency, a gap analysis sentence, and an indicator table (failure rate, timeout fit ratio, repeated command ratio, average queue wait). The templating ratio is approximated by the repeated-command ratio.</li>
+    <li><b>Summary and four axes</b>: after the summary come failure patterns, timeout fit (based on the idle timeout), repeated commands and queue bottlenecks. Rate-limited runs are counted separately from the failure rate.</li>
+    <li><b>Suggestions</b>: rule-based improvements always appear, and the LLM suggestions appear too if you turned them on.</li>
+    <li><b>What can't be measured</b>: older items without start and end times show <b>Insufficient timing data</b>. Interactive items are left out of timeout fit and queue bottlenecks and show <b>Interactive excluded: N</b>. With nothing to analyze, the report says <b>Not enough data to analyze</b>.</li>
+    <li><b>LLM suggestions (off by default)</b>: when on, every report runs the Claude Code CLI once and uses your usage limit. The CLI receives only totals and anonymous labels such as "Path #N" and "Command #N". It never receives command text, paths or session contents. If the run fails or times out, you still get a report with statistics only.</li>
+  </ul>
+  <p>Set the period, LLM suggestions and baselines in the <b>Usage insights</b> group on the <b>Run</b> tab of Settings.</p>
+
   <div class="table-wrap">
     <table>
       <caption class="vh">Dots on the menu bar icon</caption>
@@ -2196,6 +2212,14 @@ ol.list li{padding-left:4px}
         <tr><td>Save a checkpoint before each run</td><td class="def">Off by default. Records a git checkpoint before each path item that is not isolated runs, so a finished card can use <b>Revert to before this run</b> (<a href="#isolation">Isolated runs</a>)</td></tr>
         <tr><td>Usage check interval (advanced)</td><td class="def">Default 60 s (30–3600). The menu bar refreshes on the same interval</td></tr>
         <tr><td>Usage check timeout (advanced)</td><td class="def">Time limit for one usage check. Default 30 s (5–120)</td></tr>
+        <tr class="grp"><td colspan="2">Run — Usage insights</td></tr>
+        <tr><td>Use LLM improvement suggestions (Pro Preview)</td><td class="def">Off by default. Each report run executes Claude Code once and uses your usage limit (<a href="#insights-report">Insights report</a>)</td></tr>
+        <tr><td>Analysis period (advanced)</td><td class="def">Builds the report from the last N days of records. Default 30 days (1–365)</td></tr>
+        <tr><td>LLM suggestion timeout (advanced)</td><td class="def">Aborts the Claude Code run that builds suggestions if it takes longer than this. Default 120 s (30–600)</td></tr>
+        <tr><td>Baseline: max failure rate (advanced)</td><td class="def">A dual score baseline. Met when the run failure rate is at or below this value. Default 10% (0–100)</td></tr>
+        <tr><td>Baseline: min timeout fit rate (advanced)</td><td class="def">Met when the share of paths with a well-fitted timeout is at or above this value. Default 80% (0–100)</td></tr>
+        <tr><td>Baseline: max repeated command rate (advanced)</td><td class="def">Met when the share of runs that repeat the same command is at or below this value. Default 30% (0–100)</td></tr>
+        <tr><td>Baseline: max average queue wait (advanced)</td><td class="def">Met when the average time a run waits in the queue is at or below this value. Default 10 min (1–1440)</td></tr>
         <tr class="grp"><td colspan="2">Per path — Isolated runs</td></tr>
         <tr><td>(per path)</td><td class="def"><b>Always isolate</b>, <b>Prepare command</b>, <b>Files to copy</b> and <b>Leave out of auto-commit</b> for each path, saved with that path's own <b>Save</b>, separately from the <b>Save</b> button at the bottom. Stored per path in the app data, not in <code>config.toml</code> (<a href="#isolation">Isolated runs</a>). The MCP servers the chatbot uses are set in the project MCP server list, not in Settings</td></tr>
         <tr class="grp"><td colspan="2">Per path — Schedule card cleanup</td></tr>

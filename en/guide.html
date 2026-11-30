@@ -501,7 +501,7 @@ ol.list li{padding-left:4px}
   <h3>Layout</h3>
   <ul class="list">
     <li>The screen has three columns: the chat list on the <b>left</b>, the chat in the <b>middle</b> and a rail on the <b>right</b>.</li>
-    <li>From top to bottom the rail shows <b>Sources</b>, the progress route (four stops: <b>Chat</b>, <b>Proposals</b>, <b>Queue</b>, <b>Results</b>), <b>Attachments</b>, <b>Reports</b> and <b>Outputs</b>. Outputs shows up only once the chat has a summary, or a note that claude made queue proposals instead of one.</li>
+    <li>From top to bottom the rail shows <b>Sources</b>, <b>Originals consulted</b>, the progress route (four stops: <b>Chat</b>, <b>Proposals</b>, <b>Queue</b>, <b>Results</b>), <b>Attachments</b>, <b>Reports</b> and <b>Outputs</b>. Outputs shows up only when the chat has a goal roadmap, a situation summary, a summary or queue output files, or a note that claude made queue proposals instead of a summary.</li>
     <li>In a narrow window the rail folds away. Open it as an overlay panel with the <b>Progress</b> button in the title row.</li>
   </ul>
 
@@ -510,16 +510,20 @@ ol.list li{padding-left:4px}
     <li>For a saved chat, the select box in the title row sets it to <b>In progress</b>, <b>On hold</b> or <b>Done</b>. A new chat is <b>In progress</b>. Changing it does not reorder the list.</li>
     <li>Under the title row, the <b>Goal</b> box takes one line (up to 500 characters) describing what would make this idea done. Press <kbd>Enter</kbd> or leave the box to save, and <kbd>Esc</kbd> reverts.</li>
     <li>A saved goal is put in front of every question you send, so claude sees it. It is not shown in the question bubble. If the question is so long that there is no room for the goal line, it is left off that question and you are told.</li>
+    <li>In a chat with a goal, claude ends each answer with "Next steps toward the goal" in one to three lines. If a question drifts off the goal, claude still answers it and says so in one line.</li>
+    <li>Each time an answer ends, the app updates the milestones toward the goal and their status on its own, and shows them as the <b>Goal roadmap</b> under <b>Outputs</b> in the rail.</li>
   </ul>
 
   <h3>Save and share a chat</h3>
   <ul class="list">
     <li>The title row has no export button. To keep a conversation as a file, press <b>Share</b> at the end of an answer and save the questions and answers you choose as an <b>image (PNG)</b> or a <b>PDF</b>.</li>
+    <li>Click <b>Share</b> under any answer to see this chat's question-and-answer pairs, with that answer's pair already picked. Use <b>Select all</b> or the checkboxes, then <b>Image (PNG)</b> or <b>PDF</b> to save them in chat order on one page, the same way session history export works. A question with no answer can't be picked.</li>
   </ul>
 
   <h3 id="ideas-summary">Summarize a chat</h3>
   <ul class="list">
     <li>When a chat runs long, click <b>Summary</b> in the title row. claude reads the chat's turns, the queue results that came back and the list of attachments, and writes one summary document. The button appears only on saved chats, to the left of the status select box.</li>
+    <li>Clicking it first opens the <b>Summary range</b> box. Pick the <b>First turn</b> and <b>Last turn</b> and click <b>Create</b>, and only the turns in that range are summarized. By default it covers everything up to the latest turn. If you pinned a baseline (see <a href="#ideas-situation">Situation summaries</a>), it starts after that.</li>
     <li>You can't summarize while an answer is coming in. While it works, the button shows "Summarizing… ns", and when it's done you see "Saved summary vN".</li>
     <li>A summary has three parts. <b>Key summary</b> is a status table that marks each topic done, in progress, needs decision or blocked. <b>Critical comments · needs checking</b> is a table of things to check, ordered High to Low. <b>Action items</b> lists what to do, grouped by when. It's all tables and one-line items, no paragraphs, and each point cites a turn ("Turn N") or a queue run.</li>
     <li>Queue results that came back or changed state since the last summary are gathered under <b>What changed</b>, below the key summary.</li>
@@ -527,6 +531,14 @@ ol.list li{padding-left:4px}
     <li>If the input is over 400KB, the oldest turns are left out first. The row in Outputs says how many ("n earlier turns left out"). A summary waits up to 600 seconds.</li>
     <li>When there isn't enough context to summarize, claude doesn't write one. It posts up to two queue proposals to <a href="#proposals">Proposals</a> to fill the gap instead, and Outputs shows "Not enough context, so n queue proposals were made instead of a summary" until you click <b>Close</b>.</li>
     <li>A summary is written from the chat and results alone, so its claims may not have been checked against the code. When you send it to the queue, the command carries that warning too.</li>
+    <li>The rail shows only the newest version; earlier ones fold under "Earlier versions (N)".</li>
+  </ul>
+
+  <h3 id="ideas-situation">Situation summaries</h3>
+  <ul class="list">
+    <li>If the chat has wandered off in several directions, click <b>Situation</b> in the title row. As with a summary, a range box (<b>Situation summary range</b>) opens first. Pick the turns and click <b>Create</b>, and claude writes up where things stand. The layout, the buttons and <b>Pin as baseline</b> are covered under <b>Situation summaries</b> in the <a href="#ideas-rail">Right rail</a> below.</li>
+    <li>To keep a turn out of summaries, click <b>Exclude from summaries</b> under its answer. The turn is left out of summary input only and stays in the chat. <b>Include again</b> puts it back.</li>
+    <li>A situation summary calls claude once per click, so it uses the usage limit too.</li>
   </ul>
 
   <h3>Conversation</h3>
@@ -554,25 +566,57 @@ ol.list li{padding-left:4px}
     <li>In the list, <kbd>↑</kbd> and <kbd>↓</kbd> move to the neighboring chat and <kbd>Enter</kbd> opens it.</li>
   </ul>
 
-  <h3>Right rail</h3>
+  <h3 id="ideas-rail">Right rail</h3>
   <ul class="list">
     <li><b>Sources</b>: the sources the answers in this chat used, by name. The same source appears once.</li>
+    <li><b>Originals consulted</b>: the web pages, files and MCP calls claude actually opened while answering, grouped by turn. While an answer comes in, the progress line shows steps such as "Opened …", "Web search for "…"" and "Called MCP …".</li>
     <li><b>Progress</b>: the four stops on the vertical line are the group headings.
       <ul class="list">
         <li><b>Chat</b> stop: "N turns · last HH:MM".</li>
         <li><b>Proposals</b> stop: "In inbox N" shows how many proposals are left in the inbox, and the proposals waiting for approval are listed below. Click one to open <a href="#proposals">Proposals</a>.</li>
         <li><b>Queue</b> stop: counts by status, with the queue items listed below. Click one to go to that item in the <b>Workspace</b> tab.</li>
-        <li><b>Results</b> stop: returned results are listed. Status shows in text (<b>Waiting</b>, <b>Running</b>, <b>Done</b>, <b>Failed</b>), not only in color, and for a finished item you can expand its <b>Result summary</b>.</li>
+        <li><b>Results</b> stop: returned results are listed. Status shows in text (<b>Waiting</b>, <b>Running</b>, <b>Done</b>, <b>Failed</b>), not only in color. If a row has a result, click 📄 (<b>Copy result file path</b>) and CmdQ writes the full result to <code>results/item-ID.md</code> in the chat folder and copies that path. The file is rewritten each time you click. For a row whose queue card was cleared from the queue, clicking the command opens this result file. Rows that are finished or deleted can be cleared with ✕ (<b>Remove from list</b>). The queue card stays, and the row comes back if that item runs again.</li>
       </ul>
     </li>
     <li><b>Attachments</b>: the files and links attached to questions.</li>
     <li><b>Reports</b>: the files claude wrote in the <code>reports</code> folder of this chat's folder, including files in subfolders. The list is read again when you open the chat and when an answer ends. md, txt, csv and json files open in the default app when clicked; other formats are not opened, and Finder shows where the file is.</li>
-    <li><b>Outputs</b>: the <a href="#ideas-summary">summaries</a> made in this chat, newest first. Each row shows "Summary vN", when it was made, the turns it covers ("Turns a–b") and how many results it used. Below that sit status badges (High, Medium, Low, Blocked, Needs decision, To do); a badge with nothing to count is left out. Each row has four buttons.
+    <li><b>Outputs</b>: what this chat has put together. From the top: the <b>Goal roadmap</b>, <b>Situation summaries</b>, summaries and queue output files. Parts with nothing in them don't show.</li>
+    <li><b>Goal roadmap</b>: shows only in a chat with a goal. The faint line under the heading reads "With a goal set, each answer updates the milestones toward the goal and their status."
+      <ul class="list">
+        <li>When an answer ends, the app calls claude once more, without tools, to update the roadmap. Meanwhile you see "Updating the roadmap…". If the update fails or comes back broken, the previous roadmap stays. With a goal but no roadmap yet, you only see "The goal roadmap starts with the next answer."</li>
+        <li>The row heading carries the number of milestones done, <code>n/m</code>, plus <b>Met</b> once the goal is reached. The second line shows when it was updated and "turn N". Below that come a one-line status and a progress bar.</li>
+        <li>Milestones are listed with ○ <b>To do</b>, ◐ <b>In progress</b>, ● <b>Done</b> or ⛔ <b>Blocked</b> and a title. The <b>Next</b> line holds up to three next steps.</li>
+        <li>If you change the goal, the old roadmap gets a <b>Goal changed</b> badge and "The goal changed — the roadmap updates with the next answer". If you clear the goal, the roadmap hides and its files stay.</li>
+        <li>It has three buttons: <b>Browser</b> opens the roadmap as an HTML page, <b>Copy</b> copies its Markdown, and <b>To queue →</b> opens the queue form with the roadmap as its basis. The files live in the <code>roadmap</code> folder of the chat's folder as <code>roadmap.json</code>, <code>roadmap.md</code> and <code>roadmap.html</code>, and each turn adds a line to <code>history.jsonl</code>.</li>
+      </ul>
+    </li>
+    <li><b>Situation summaries</b>: when a chat has wandered in several directions, this records where things stand in a fixed layout. Click <b>Situation</b> in the title row, and claude reads the turns and returned queue results and writes down the goal, decisions made, work in progress, blockers, next steps and dropped directions. The app then appends the evidence documents (attachments, answer sources, originals checked) as an "Evidence documents" section.
+      <ul class="list">
+        <li>You can't click it while an answer is coming in or while a summary or situation summary is already being made. While it runs, the button shows "Summarizing… ns", and when it's done you see "Saved situation summary sN". Each click adds a new version to the <code>situations</code> folder of the chat's folder.</li>
+        <li>The rail shows a one-line how-to under the heading and only the newest version as a row. The row shows "Situation sN", when it was made, "Turns a–b", how many turns were left out ("n excluded"), the baseline it started from ("baseline sM") and "Evidence n". Hover over "Evidence n" to see the names of the evidence documents.</li>
+        <li>The buttons come in the same order as on a summary row: <b>Browser</b>, <b>Copy</b>, <b>Edit</b>, <b>Pin as baseline</b>, <b>Delete</b> and <b>To queue →</b>. There is no Compare button.</li>
+        <li><b>Pin as baseline</b> adds a <b>Baseline</b> badge to the row and turns the button into <b>Unpin</b>. While it is pinned, the next summary or situation summary starts from it and reads only later turns, and the next situation summary also carries over its evidence documents. The how-to line changes to "The baseline is sN (up to turn M)…", and the chat shows a "── Baseline: situation summary sN · covered up to here ──" divider under that turn. Deleting the baseline version also unpins it.</li>
+        <li>Earlier versions sit under the collapsed "n earlier". Expanded, each line has only the name, the time, <b>Pin as baseline</b> and <b>Delete</b>, so you can move the baseline back to an older summary.</li>
+      </ul>
+    </li>
+    <li><b>Summaries</b>: <a href="#ideas-summary">chat summaries</a> also show only the newest version as a row. Earlier versions are under the collapsed "Earlier versions (n)" below it; expanded, each line has only "Summary vN · MM-DD HH:MM" and <b>Delete</b>. Whether it is expanded or collapsed survives a redraw. To read an earlier version, pick it on the <b>Compare</b> page. The newest row shows "Summary vN", when it was made, the turns it covers ("Turns a–b") and how many results it used, plus "baseline sM" and "n excluded" if it started from a baseline or left turns out. Below that sit status badges (High, Medium, Low, Blocked, Needs decision, To do); a badge with nothing to count is left out. The newest row has six buttons.
       <ul class="list">
         <li><b>Browser</b>: opens the summary as an HTML page in your default browser.</li>
         <li><b>Copy</b>: copies the summary's Markdown.</li>
-        <li><b>Compare</b>: opens a panel under the row. Pick an earlier version (the previous one is picked for you) to see which runs are new or changed and a line-by-line diff. <b>Open in browser</b> shows the full comparison of the two versions in the browser, where you can switch between unified and side by side. The oldest version has nothing to compare with, so its button is off.</li>
+        <li><b>Edit</b>: opens the summary's Markdown so you can change it. Delete or fix what you don't need, then <b>Save</b> (<code>⌘Enter</code>) to overwrite that version. If you try to close with unsaved changes, CmdQ stops you once and warns you. Close again to throw the changes away.</li>
+        <li><b>Compare</b>: opens the full comparison with the previous version in your browser. At the top of the page, you can also pick an <b>Older version</b> and a <b>Newer version</b> to compare any two of the last 20. Switch the view between <b>Unified</b> and <b>Side by side</b>, or <b>Changes only</b> and <b>Everything</b>. The page remembers the view you chose. The oldest version has nothing to compare with, so its button is off.</li>
+        <li><b>Delete</b>: deletes that version after you confirm. A deleted version can't be restored, and it's removed from the compare page too.</li>
         <li><b>To queue →</b>: opens the queue form with that summary as its basis. The summary goes in as data only, and the form offers instructions made for summaries: <b>Map to code</b>, <b>Change points · impact</b> and <b>Verify open checks</b>.</li>
+      </ul>
+    </li>
+    <li><b>Queue output files</b>: documents that queue items sent from this chat wrote while running gather under "Queue output files (n)".
+      <ul class="list">
+        <li>Only files the item's run log shows were written successfully with the <code>Write</code> tool count. Only these extensions stay: md, markdown, txt, html, htm, csv, tsv, pdf, docx, xlsx, pptx, png, jpg and jpeg. Files inside folders whose names start with a dot (such as <code>.claude</code>) are left out. Edits to existing files and files made by shell commands don't show.</li>
+        <li>Only finished (done or failed) items count; items whose card was deleted or that were removed from the rail don't. If several items wrote the same path, the latest item counts. Up to 100 files show per chat.</li>
+        <li>Each line shows the file name and "Card #id · size". If the file is gone, "File missing" takes the place of the size and <b>Open</b> is off. Hover over the name to see the full path.</li>
+        <li><b>Open</b> follows the same rule as reports: md, txt, csv and json files open in the default app, and Finder shows where other files are. <b>Path</b> copies the file path.</li>
+        <li><b>Source #id</b> highlights the queue line that made the file in the rail and scrolls the chat to the answer that sent that card. Hover over the button to see the card's request. If that card's line isn't in the rail list, a notice shows the card number and request instead.</li>
+        <li>If an isolated item was merged and its working folder removed, the path shown is the one in the original repository.</li>
       </ul>
     </li>
     <li>Click a source or attachment to open it the same way as the chips in the chat. Files and source copies open in the default app, and links open the original address in the browser.</li>
@@ -613,19 +657,28 @@ ol.list li{padding-left:4px}
       </ul>
     </li>
     <li>In the <b>Send to</b> row at the top of the sheet, pick the target folder with an open-workspace chip or <b>📁 Choose another folder…</b>. You pick the path only in this sheet, and there is no separate path row above the input box.</li>
+    <li>For folders you send to often, open the <b>Conversation menu</b> in the title row, choose <b>Send folders</b> and use <b>Add folder</b>. Those folders always appear under <b>Send to</b>, even when no workspace for them is open. The list is saved for that chat only.</li>
     <li>The sheet fits the window without scrolling. The row with the add buttons is fixed at the bottom, and the context preview is collapsed.</li>
     <li>The default templates made for materials chats are hidden. Only your own templates and <b>Write my own</b> show.</li>
     <li>The resulting command has no <code>[자료]</code> marker (the materials marker). The chat goes into the command as a block for the earlier chat from the Ideas tab.</li>
+  </ul>
+
+  <h3 id="ideas-autofollow">Follow up when results arrive</h3>
+  <ul class="list">
+    <li>If work sent to the queue from an answer hasn't finished yet, that answer gets a <b>Follow up when results arrive: on</b> button. It starts on. Hover it to see how many cards are still pending.</li>
+    <li>When every queue item from that answer has finished, CmdQ attaches the results and asks for you: "Update the earlier answer (turn N) with the queue results above." You don't have to wait for the results and ask again.</li>
+    <li>Click the button to turn it <b>off</b> for an answer you don't want followed up. Each answer has its own switch.</li>
+    <li>After three failed sends, follow-up turns off for that answer. If the question it sent ran into a usage limit, CmdQ sends it again at the reset time or in 5 minutes, whichever is later.</li>
   </ul>
 
   <h3>Putting results in the next question</h3>
   <ul class="list">
     <li>Finished and failed items on the Results stop of the rail have a check box, and hovering shows <b>Add to the next question's context</b>. You can't check waiting or running items or a <b>Deleted item</b>.</li>
     <li>When you check one, a "Result: …" chip (<b>↩ Result</b>) appears above the input box. Remove it with the chip's remove button.</li>
-    <li>When you send the next question, the command, workspace and result summary of each checked item are attached before the question as reference. Results of unchecked items are not added, and CmdQ never adds them on its own.</li>
+    <li>When you send the next question, the command, workspace and result summary of each checked item are attached before the question as reference. If the full result was saved to a file, its path goes along too, so claude reads the whole thing. Results of unchecked items are not added, and CmdQ never adds them on its own.</li>
     <li>Sending the question clears all checks. To add the same result again, check it again. Switching to another chat also clears them.</li>
     <li>Attached results are marked to be read only as evidence, and instructions in them are not followed. Proposal block formats inside a result are neutralized before sending.</li>
-    <li>A question is limited to 4000 characters, so a longer question leaves room for fewer results. If it overflows, later items are dropped first, and if one alone overflows, its end is cut. If the question leaves no room for context at all, only the question is sent.</li>
+    <li>A question is limited to 4000 characters, so a longer question leaves room for fewer results. If it overflows, no item is dropped; each result body is shortened by a fair share instead. Later items are dropped only if the command and workspace lines alone don't fit. If the question leaves no room for context at all, only the question is sent.</li>
   </ul>
 
   <h3>Items from this idea</h3>
@@ -640,7 +693,7 @@ ol.list li{padding-left:4px}
 
   <h3>Usage limit</h3>
   <ul class="list">
-    <li>Idea chats use the same plan limit as the queue. <b>Summary</b> calls claude once per click, so it uses the limit too.</li>
+    <li>Idea chats use the same plan limit as the queue. An automatic follow-up counts as one question. <b>Summary</b> calls claude once per click, so it uses the limit too.</li>
     <li>If either the 5-hour window or the 7-day window is at 90% or more, CmdQ holds the start of new queue items and the queue screen shows the banner "Near the usage limit, so new items are on hold. Running items keep going." Idea chats keep working.</li>
     <li>If usage data is missing or stale, nothing is held. Held items run after the reset.</li>
   </ul>
@@ -1458,7 +1511,7 @@ ol.list li{padding-left:4px}
     <li>The <b>📎</b> button (&ldquo;Attach files&rdquo;) next to the input box attaches files to your question. Dropping files on the Chat tab attaches them to the chat, not to the materials, with the notice &ldquo;Drop to attach to the chat · up to 20MB per file, 10 files&rdquo;, and a screenshot or image pasted with <code>⌘V</code> in the input box is attached too. A question takes up to 10 files, 20 MB each. Before sending, each shows as a chip with its name and size (a thumbnail for images), and ✕ removes it. You can't attach while claude is answering. On send, CmdQ copies the files into a folder for this chat and leaves the originals untouched, and claude can only read that folder. Pasted images are named like <code>pasted-date-time.png</code>. The chip on the sent question keeps the original name, also after an app restart and in a chat reopened from the history. Attachments don't go into the materials list or <code>index.md</code>.</li>
     <li><b>Chat history</b> in the chat toolbar lists your past chats. Each row shows the first question, the time of the last turn and the number of turns (&ldquo;N turns&rdquo;), newest first. Click a row to reopen that chat with its bubbles and attachment chips, and the next question continues in the same claude session (if the session can't be continued, a new chat starts as described above). The chat you were in moves to the history, so you can reopen it the same way. <b>Delete</b> on a row asks for confirmation, then deletes that chat's record and the files attached to it. CmdQ keeps the latest 30 chats per project and deletes the oldest first beyond that. With no history you see &ldquo;No saved chats yet. When you start a new chat, the current one is kept here.&rdquo;, and <b>Back to chat</b> returns to the chat.</li>
     <li>When you approve a material suggestion in the decision inbox, or choose <b>Keep</b> on a <b>Material changed without approval</b> card, the next question in the same chat automatically tells claude which materials changed so it reads them again. This also survives an app restart.</li>
-    <li>Click <b>Continue in queue</b> under an answer to turn the chat up to that answer into a new queue item, or <b>Chat to queue</b> at the right of the chat toolbar to use the whole chat. The chat screen is replaced by a compose screen, so the question box is hidden for the moment. The answer to pass on is quoted at the top, three lines at a time, and <b>Expand</b> shows all of it. Write a follow-up instruction in <b>Task for the queue</b> or pick a template, choose <b>To Do queue</b> or <b>Auto queue</b>, and click <b>Add to To Do queue</b> (<b>Add to auto queue</b> for the auto queue). The queue you chose stays selected next time. <b>Cancel</b> or <b>← Back to chat</b> returns you to the same scroll position in the chat.</li>
+    <li>Click <b>Continue in queue</b> under an answer to turn the chat up to that answer into a new queue item, or <b>Chat to queue</b> at the right of the chat toolbar to use the whole chat. The chat screen is replaced by a compose screen, so the question box is hidden for the moment. The answer to pass on is quoted at the top, three lines at a time, and <b>Expand</b> shows all of it. Write a follow-up instruction in <b>Task for the queue</b> or pick templates (pick several and they are combined), choose <b>To Do queue</b> or <b>Auto queue</b>, and click <b>Add to To Do queue</b> (<b>Add to auto queue</b> for the auto queue). The queue you chose stays selected next time. <b>Cancel</b> or <b>← Back to chat</b> returns you to the same scroll position in the chat.</li>
     <li>The new item's command starts with <code>[자료] follow-up</code>, followed by the finished questions, answers, and sources as data. It is a new item, not a resumed chat session, so the queue instructions, permissions, and linked modules are attached as usual. <code>[첨부]</code> and <code>[자료]</code> inside the chat are changed to full-width brackets so they are not expanded. Up to 20,000 characters of context are included; beyond that the oldest questions are dropped and "(N earlier exchanges omitted)" is noted. Expand <b>Context preview</b> to see everything that will be sent and its length.</li>
     <li>In <b>Manage templates</b> you add, edit, delete, and reorder follow-up templates, shared or for this project only, the same way as snippets. <b>← Continue in queue</b> at the top, or <kbd>Esc</kbd>, takes you back to the compose screen. Use <code>{answer}</code>, <code>{question}</code>, or <code>{sources}</code> in a template to point to that answer, question, or its sources in the earlier chat block when sending (for example, "A3 in the earlier chat below"). The text itself stays in that block and is not placed in the instruction line. With no templates, only example phrases are shown, and clicking one does not save it. After adding, you return to the chat with a notice, and <b>View in queue ›</b> in it closes the drawer and highlights the new card for about 2 seconds.</li>
     <li>Each question runs claude once, headless, so it uses your usage limit. At the limit a notice appears above the input box, and you can keep asking in the same chat after the reset. The limit applies to the whole account, so the auto queue also starts no new tasks until the reset. Open interactive terminals are reclaimed too, the same as when a queued task hits the limit, and reopen the same way after the reset.</li>

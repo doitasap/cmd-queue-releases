@@ -550,6 +550,8 @@ ol.list li{padding-left:4px}
         Closing the window keeps CmdQ running in the menu bar. Choose <b>Quit</b> from the menu to stop it.
       </p>
       <p>The dot on the icon shows state by shape, not color: an orange dot means unread notifications, a hollow dot means a task is waiting for the reset, and a solid dot means something is running. Notifications win when they overlap.</p>
+      <p><b>Insights report</b> in the menu bar menu looks back over your recent runs and puts them on one page: tasks that keep failing, paths whose timeout doesn't fit, commands you keep repeating, and where tasks sat waiting in the queue. The report is built and saved on your Mac.</p>
+      <p class="more"><a href="guide.html#layout">Insights report: details →</a></p>
     </div>
   </div>
 </section>
@@ -671,7 +673,7 @@ ol.list li{padding-left:4px}
     <div class="card">
       <p>
         Not sure yet which project a thought belongs to? Talk it through with claude in the Ideas tab. It's the first screen you see when CmdQ opens. claude can look things up on the web here, but it can't touch your files.
-        Once you know what to do, send it to a workspace with <b>To queue →</b>, or accept a proposal claude makes. The rail next to the chat shows how far that work has got.
+        Once you know what to do, send it to a workspace with <b>To queue →</b>, or accept a proposal claude makes. The rail next to the chat shows how far that work has got. When an answer mentions a document or PR to check back on, it's collected in the rail too, and flagged once that document changes.
         When a chat runs long, click <b>Summary</b>. The conversation so far and the queue results that came back are rolled into one document. Each click keeps a new version, so it's easy to see what changed since last time, and a summary you like can go straight to the queue as the next task.
         Give the chat a goal, and after every answer claude updates a roadmap in the rail: the steps left to reach it and where each one stands.
         If the chat has drifted in several directions, click <b>Situation</b>. It boils things down to what's decided, what's stuck and what comes next.
@@ -708,7 +710,7 @@ ol.list li{padding-left:4px}
       <p>
         When claude stops in any session to wait for your answer, the question lands in the decision inbox (<code>⇧⌘C</code>).
         Answer it there instead of opening each terminal, and the session picks up again in the queue.
-        Sometimes claude spots work worth handing to CmdQ, like "run this check every morning". It leaves that in Proposals (<code>⇧⌘V</code>) with its reasons, and only what you accept becomes a schedule or a queue item (<a href="guide.html#proposals">more on Proposals</a>).
+        Sometimes claude spots work worth handing to CmdQ, like "run this check every morning". It leaves that in Proposals (<code>⇧⌘V</code>) with its reasons, and only what you accept becomes a schedule or a queue item. An accepted queue item starts right away. In a git repository it runs as an <a href="#isolation">isolated run</a> by default, so it stays clear of the files you're working on (<a href="guide.html#proposals">more on Proposals</a>).
         For tasks with <b>🔔</b> on, a popup in the corner of the screen or a widget at the top tells you when they finish or need input.
       </p>
     </div>

@@ -1879,6 +1879,7 @@ ol.list li{padding-left:4px}
     <li>Click a card to open a separate terminal window for that session. This popup handles input and the terminal size.</li>
     <li>If you open the same terminal in the main window, an "Open in popup window — read-only" band shows and input is blocked. Typing there shows "Read-only. Type in the popup window." Click <b>Go to popup window</b> in the band to switch to it.</li>
     <li>The popup opens <b>📎 Attachments</b> and <b>🕐 History</b> as panels inside the window. Viewing the attachment list, adding notes and links, reordering, and reading the question history work in the popup. Adding files, viewing contents and deleting go through <b>Open in main window</b>. While a panel is open, keystrokes don't reach the terminal.</li>
+    <li><b>🆔 Session ID</b> in the popup's bottom row copies this terminal's Claude session ID to the clipboard. The ID is set after the first question, so before that it says there is no session yet and copies nothing.</li>
     <li><kbd>⌘W</kbd> closes only the popup. The terminal and its focus registration stay. After it closes, the app you were using right before closing comes to the front and the main window keeps its place in the order. If you opened the popup from the main window, the main window stays in front.</li>
   </ul>
 
@@ -2053,6 +2054,7 @@ ol.list li{padding-left:4px}
   <h3>Editing a saved source</h3>
   <ul class="list">
     <li>On a source's row in the source settings, <b>Edit</b> on a link rule changes its link key. This covers Todoist <code>#project</code> and <code>@label</code> keys as well as GitHub <code>owner/repo</code>. If a rule with the same link key already exists, it is not saved.</li>
+    <li><b>Add rule</b> under the rule list creates a new link rule. Type a link key (<code>@label</code>, <code>#project</code> or <code>owner/repo</code>), pick a folder with <b>Choose folder</b>, then <b>Save</b>. Both the key and the folder are required, and a key that already exists (ignoring case) is not saved. Enter saves; Esc closes only the add row.</li>
     <li>Each rule also has <b>Delete</b>. It asks first, and once deleted, items matching that rule no longer link to this folder. For sources that fetch per rule (such as GitHub), pending proposals fetched by that rule expire on the next fetch, and fetching fails once the last rule is deleted. Tasks you already approved stay as they are.</li>
     <li>On the same row you can change <b>What Claude should do afterwards</b>. Edit it in place and click <b>Save</b>; save it empty to remove it. Text over 2000 characters or with an unknown variable is rejected and the file stays as it was. What you typed before saving is kept even if the screen is redrawn.</li>
   </ul>

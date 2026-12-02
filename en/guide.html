@@ -940,8 +940,8 @@ ol.list li{padding-left:4px}
     <p>This feature is a Pro candidate and carries the <b>Pro Preview</b> badge. Until the official 1.0.0 release, it's free for everyone, and it may move to paid in 1.0.0.</p>
   </div>
   <p>
-    claude makes a plan that splits the <b>goal</b> you set in an <a href="#ideas">Idea tab</a> conversation into steps. When you review and approve it, the steps go into the queue as a <a href="#chain">chain</a> and run one after another in one session.
-    Nothing is queued before you approve, so a plan runs only after a person has checked it.
+    claude splits the <b>goal</b> you set in an <a href="#ideas">Ideas tab</a> conversation into a plan of steps. When you review and approve it, the steps go into the queue as a <a href="#chain">chain</a> and run one after another in one session.
+    Nothing is queued before you approve.
   </p>
   <p>
     It differs from Claude Code's <code>/goal</code> in three ways. The step list is saved in CmdQ, so the remaining steps carry on after a limit reset or an app restart.
@@ -951,7 +951,7 @@ ol.list li{padding-left:4px}
 
   <h3>Getting started</h3>
   <ol class="list">
-    <li>Write the goal in the <b>Goal</b> box of an Idea conversation (<a href="#ideas">Idea tab</a>). The button can't be used while the goal is empty, or in a new conversation where you haven't sent a question yet.</li>
+    <li>Write the goal in the <b>Goal</b> box of an Idea conversation (<a href="#ideas">Ideas tab</a>). The button can't be used while the goal is empty, or in a new conversation where you haven't sent a question yet.</li>
     <li>Click <b>Run in steps</b> at the right of the goal line. The plan screen opens in the same place as the queue compose screen, and <b>← Back to chat</b> returns to the conversation.</li>
     <li>Choose a folder on the <b>Folder</b> line at the top. The plan is made by reading this folder, and once approved, the steps go into this folder's queue.</li>
     <li>The <b>Goal</b> box is prefilled with the conversation goal. You can edit it in one line (up to 500 characters); editing it here does not change the conversation's goal.</li>
@@ -961,7 +961,7 @@ ol.list li{padding-left:4px}
 
   <h3 id="goals-context">Conversation context goes to the plan</h3>
   <ul class="list">
-    <li>Before you make the plan, the "Conversation context sent along" box lists which parts will be sent, with the first line of each part. If it runs past three lines, only three show at first and an <b>Expand</b> button appears; click it to see the rest. Only the parts the conversation has are sent: the conversation <b>goal</b>, the <b>latest situation</b> (or the <b>latest summary</b> if there is none), the <b>roadmap</b>, and the <b>latest answer</b>.</li>
+    <li>Before you make the plan, the "Conversation context sent along" box shows what goes with it: each part's name and its first line. Past three lines, only three show; click <b>Expand</b> to see the rest. Only the parts the conversation has are sent: the conversation <b>goal</b>, the <b>latest situation</b> (or the <b>latest summary</b> if there is none), the <b>roadmap</b>, and the <b>latest answer</b>.</li>
     <li>Each line in the box is only a preview, cut at about 120 characters. The text sent to the plan is kept whole up to the caps below.</li>
     <li>This text is reference material for the plan, not instructions. The plan is built on the actual code in the working folder.</li>
     <li>Each part has a length cap, and anything over it is cut from the end: 500 characters for the goal, 4000 for the situation or summary, 3000 for the roadmap, and 2000 for the latest answer.</li>
@@ -1002,7 +1002,7 @@ ol.list li{padding-left:4px}
 
   <h3>One goal per conversation</h3>
   <ul class="list">
-    <li>You can't create a new goal while the same conversation has a goal in progress. A goal is in progress from approval until all its steps are done or you <b>Stop</b> it. Meanwhile the <b>Run in steps</b> button is dimmed, and clicking it says "A goal is already in progress. Stop or delete it under Goal runs in the rail to create a new one". Create a new one after the goal finishes or is stopped.</li>
+    <li>You can't create a new goal while the same conversation has a goal in progress. A goal is in progress from approval until all its steps are done or you <b>Stop</b> it. Meanwhile the <b>Run in steps</b> button is dimmed, and clicking it says "A goal is already in progress. Stop or delete it under Goal runs in the rail to create a new one".</li>
     <li>A step you delete from the queue or move down to To Do is not counted as done. If a step is left like that, the goal stays in progress, so clear it with <b>Stop</b> or <b>Delete goal</b> in the rail.</li>
   </ul>
 

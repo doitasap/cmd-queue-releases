@@ -681,6 +681,16 @@ ol.list li{padding-left:4px}
     <li>Queue items sent from an idea chat or a materials chat get a short set of output rules added to the end of the command when they run. The chat's summaries and situation summaries read those results back, so the rules ask for dates and task names rather than internal keys or bare numbers, and for the conclusion first, in tables and short lines. The command you wrote stays as it is. Runs of a recurring rule made from a materials chat proposal get the same rules. Items from a materials chat get one more line asking claude to write result documents under <code>docs/</code> in the working folder. It isn't added when the run resumes the same session, or for runs set to <a href="#schedule-materials-only">Write to materials folder only</a>.</li>
   </ul>
 
+  <h3 id="ideas-hold">Answers with queue proposals</h3>
+  <ul class="list">
+    <li>When an answer comes with queue item proposals, a <b>Waiting for a proposal decision</b> box shows in place of its text. Settle every proposal with <b>Accept</b> or <b>Reject</b> in the box and the answer appears. Answers that only carry schedule or workspace proposals aren't hidden.</li>
+    <li>Reject them all and the answer shows right away. If that answer was only a "waiting for results" line, CmdQ asks once more for an answer based on what's known now, without queue results.</li>
+    <li>Accept at least one and the box title changes to <b>Waiting for results</b>, staying until those jobs finish. CmdQ then asks again with the results and shows the answer that includes them. Open the first answer with <b>Show the interim answer</b>. If you turned off <b>Follow up when results arrive</b>, or the work ended without results so CmdQ can't ask again, the first answer shows as it is.</li>
+    <li>To read before deciding, click <b>Show the answer without deciding</b>. The proposals stay where they are.</li>
+    <li>While a turn is running, the compose view is open, or there's unsent text in the input box, CmdQ holds off on asking again. The box says why.</li>
+    <li>Answers from before this feature aren't hidden.</li>
+  </ul>
+
   <h3 id="ideas-autofollow">Follow up when results arrive</h3>
   <ul class="list">
     <li>If work sent to the queue from an answer hasn't finished yet, that answer gets a <b>Follow up when results arrive: on</b> button. It starts on. Hover it to see how many cards are still pending. Cards moved to To Do are shown separately as "n paused in To Do". Until you promote them back to the auto queue or delete them they count as unfinished, so no follow-up is sent in the meantime.</li>
@@ -1384,6 +1394,7 @@ ol.list li{padding-left:4px}
     <li>An item that ends without changing any file has its worktree and branch removed right away and shows <b>No changes</b>.</li>
     <li>The buttons are refused while a task is running in that worktree or an interactive terminal is open there. Try again once it ends.</li>
     <li>A card queued by a session inside an isolated worktree has the worktree as its path, so it would stay hidden unless you opened that tab yourself. When a card whose path is inside a live worktree appears, CmdQ adds that path as a tab at the end. It doesn't change the tab you're on, doesn't reopen a tab you closed until the app restarts, and keeps the tab limit.</li>
+    <li>If a session moves into a worktree made with <code>git worktree add</code>, its cards still show in the original project tab. If you opened the worktree path as a tab, they show there. They get a <b>⎇ branch</b> chip, and hovering it shows the worktree path. Inbox F/U status follows these cards too. A worktree made inside another worktree works the same way. Worktrees of a bare repository aren't grouped.</li>
     <li>An isolated card's interactive terminal opens inside its worktree. An isolated card that hasn't run yet must run once through the queue before you can open a terminal, and cards already handled as merged, discarded, no changes, or kept as a branch have the terminal button turned off.</li>
     <li>If tracked files in <b>Files to copy</b> were skipped, the run goes ahead and a notification appears.</li>
     <li>If the task changed files outside the worktree, the result strip shows <b>N outside</b>, and the diff window lists <b>files changed outside isolation</b> below the file list on the left, grouped by repository. Each file shows its current state (modified, new, ignored by git, and so on); click it to see its diff (tracked files) or content (new files and files outside any repository). Even when the result is <b>No changes</b>, an <b>Outside changes</b> button opens the list if such files exist. Merge and discard don't apply to these files, so handle them in that repository yourself. The decision sentence in the diff window's bottom bar also notes that they stay as they are.</li>
@@ -2154,6 +2165,7 @@ ol.list li{padding-left:4px}
     <li><b>Add rule</b> under the rule list creates a new link rule. Type a link key (<code>@label</code>, <code>#project</code> or <code>owner/repo</code>), pick a folder with <b>Choose folder</b>, then <b>Save</b>. Both the key and the folder are required. One key can link to several folders: when items with the same <code>@label</code> go to more than one repository, add one rule per folder. A rule with the same key (ignoring case) and the same folder is not saved. Enter saves; Esc closes only the add row.</li>
     <li>When a key links to several folders, the item is proposed with the folder of the rule listed first, and the approval panel shows the other folders linked to the same key as buttons under the working path. Pressing one fetches the preview again for that folder. Folders that no longer exist are left out.</li>
     <li>Each rule also has <b>Delete</b>. It asks first, and once deleted, items matching that rule no longer link to this folder. For sources that fetch per rule (such as GitHub), pending proposals fetched by that rule expire on the next fetch, and fetching fails once the last rule is deleted. Tasks you already approved stay as they are.</li>
+    <li>You can change <b>What to require before starting</b> on the same row the same way. Its box sits above <b>What Claude should do afterwards</b>, and it applies to items approved after you save.</li>
     <li>On the same row you can change <b>What Claude should do afterwards</b>. Edit it in place and click <b>Save</b>; save it empty to remove it. Text over 2000 characters or with an unknown variable is rejected and the file stays as it was. What you typed before saving is kept even if the screen is redrawn.</li>
   </ul>
 
@@ -2173,6 +2185,16 @@ ol.list li{padding-left:4px}
   <h3>Author filter</h3>
   <p>By default only issues and tasks you wrote are fetched, so text someone else wrote in a public repository doesn't become a command. Turning on <b>Also fetch items written by others</b> in the source settings shows a prompt-injection warning, and it only turns on after you tick <b>I understand the risk</b>. Always check the content before approving after that. With the GitHub MCP preset, lifting the filter fetches issues assigned to you instead. For a custom MCP connection, you choose the author filter in the connection wizard: pick <b>Me only</b> when you put <code>author:@me</code> in the tool query (without it, nothing is fetched), or pick <b>All authors</b> and confirm the same warning before moving on.</p>
 
+  <h3 id="inbox-followup">Approved task follow-ups</h3>
+  <ul class="list">
+    <li>Items you approved gather in the <b>Approved task follow-ups</b> panel. Open and close it with the <b>F/U</b> badge in the header (it shows how many are left) or <kbd>⌥⌘L</kbd>. It opens separately from the inbox list.</li>
+    <li>Rows are grouped by project, and the source line shows the state of the linked queue card. Click a title to jump to that card.</li>
+    <li><b>Send done</b> tells the original it's done and removes the row, the same as <b>Mark done</b> on the queue card. To reply differently for this item only, pick <b>Done by closing</b> or <b>Done by comment</b> from the ▾ menu. The menu lists only actions the source has, and the source settings stay as they are.</li>
+    <li>To drop a row without replying, click <b>Check</b>.</li>
+    <li>If a source whose reply is <b>Nothing</b> has a follow-up task, you get <b>Done</b>. It runs that task without replying and removes the row.</li>
+    <li>If the linked card was deleted, clicking the title doesn't move anywhere and tells you so.</li>
+  </ul>
+
   <h3>Replies</h3>
   <ul class="list">
     <li>When a task created from a proposal ends in <b>success</b>, CmdQ reports back to the original issue or task. GitHub gets a comment with a result summary by default, and Todoist gets the same summary comment before the task is closed. When the reply is <b>Complete / close</b> and the definition has a comment action, Todoist and MCP connections likewise leave the summary comment first and then close. GitHub (<code>gh</code>) leaves the same summary as a comment while closing. If the source has been turned off or the Pro Preview has ended by the time of the reply, nothing is sent and the reply is skipped.</li>
@@ -2182,6 +2204,14 @@ ol.list li{padding-left:4px}
     <li>The summary may end up in a public repository, so it is cut to 1,000 characters, and local paths, token-like strings and environment variable values are removed before sending.</li>
     <li>If a reply fails, or no result arrives for over 5 minutes, it stays under <b>Reply failed</b> in the inbox panel with its cause. You can send it again with <b>Resend reply</b>, but the reply may already have been posted and could appear twice, so check the original first.</li>
     <li>A reply skipped because the source was off or the Pro Preview had ended also stays under <b>Reply failed</b>, marked as skipped. You can send it with <b>Resend reply</b> while the source is on and Pro is available; otherwise the row shows why it was refused.</li>
+  </ul>
+
+  <h3>What to require before starting</h3>
+  <ul class="list">
+    <li>The wizard's <b>Reply</b> step and each source row in Source settings have a <b>What to require before starting (optional)</b> box. Write what Claude should be asked first, before handling the item.</li>
+    <li>The text does not start a separate turn. It goes as-is on the first lines of the queue card command made when you approve. For example, writing <code>/fix-issue</code> makes the command start with <code>/fix-issue</code> followed by the item on the next line, so the item is handled by that skill. You can add requirements such as "Answer in Korean" too.</li>
+    <li>The approval preview shows it in the command. You can use item values such as <code>{id}</code> and <code>{url}</code>, but start the first line with fixed text such as a skill name. If a value the original author controls, such as the title, comes first, that person decides which skill runs. Text over 2000 characters or with an unknown variable is not saved. Save it empty to remove it.</li>
+    <li>In the definition file (TOML) it is the top-level key <code>command_prefix</code>. If it holds a value in a form this box can't read, the wizard saves it as it is and locks the box.</li>
   </ul>
 
   <h3>What Claude should do afterwards</h3>

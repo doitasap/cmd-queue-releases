@@ -383,6 +383,7 @@ ol.list li{padding-left:4px}
     <li><a href="#targets">Targets</a></li>
     <li><a href="#queues">Auto queue and To Do</a></li>
     <li><a href="#chain">Chains</a></li>
+    <li><a href="#goals">Goal breakdown</a></li>
     <li><a href="#limits">Usage limits and auto-resume</a></li>
     <li><a href="#schedule">Recurring schedule</a></li>
     <li><a href="#isolation">Isolated runs</a></li>
@@ -514,6 +515,7 @@ ol.list li{padding-left:4px}
     <li>A saved goal is put in front of every question you send, so claude sees it. It is not shown in the question bubble. If the question is so long that there is no room for the goal line, it is left off that question and you are told.</li>
     <li>In a chat with a goal, claude ends each answer with "Next steps toward the goal" in one to three lines. If a question drifts off the goal, claude still answers it and says so in one line.</li>
     <li>Each time an answer ends, the app updates the milestones toward the goal and their status on its own, and shows them as the <b>Goal roadmap</b> in the rail's <b>Notes</b> tab.</li>
+    <li><b>Run in steps</b> at the right of the goal line splits this goal into a step plan and runs it from the queue. The conversation's goal, situation summary, roadmap and latest answer go to the plan as reference material, and you follow progress in <b>Goal runs</b> at the top of the rail's <b>Progress</b> tab (<a href="#goals">Goal breakdown</a>).</li>
   </ul>
 
   <h3>Save and share a chat</h3>
@@ -581,11 +583,11 @@ ol.list li{padding-left:4px}
         <li>The list is kept in <code>followups/followups.json</code> in the chat's folder.</li>
       </ul>
     </li>
-    <li><b>Progress</b>: the four stops on the vertical line are the group headings.
+    <li><b>Progress</b>: if you ran a goal in steps, a <b>Goal runs</b> group sits at the very top (<a href="#goals">Goal breakdown</a>). Below it, the four stops on the vertical line are the group headings.
       <ul class="list">
         <li><b>Chat</b> stop: "N turns · last HH:MM". Click it to show the list of turns, and click a turn to jump to it in the chat. If claude actually opened web pages, files or MCP calls in that turn, the row shows "n sources". Originals consulted are not grouped on the rail; you find the list under the answer's "steps checked". While an answer comes in, the progress line shows steps such as "Opened …", "Web search for "…"" and "Called MCP …".</li>
         <li><b>Proposals</b> stop: "In inbox N" shows how many proposals are left in the inbox, and the proposals waiting for approval are listed below. Click one to open <a href="#proposals">Proposals</a>.</li>
-        <li><b>Queue</b> stop: counts by status, with the queue items listed below. Click one to go to that item in the <b>Workspace</b> tab.</li>
+        <li><b>Queue</b> stop: counts by status, with the queue items listed below. Click one to go to that item in the <b>Workspace</b> tab. Items moved to To Do show a gray dot and <b>To Do</b>; they won't run, so they aren't counted as waiting or in the <b>Progress</b> tab count. Promote one to the auto queue and it counts as waiting again.</li>
         <li><b>Results</b> stop: returned results are listed. Status shows in text (<b>Waiting</b>, <b>Running</b>, <b>Done</b>, <b>Failed</b>), not only in color. If a row has a result, click 📄 (<b>Copy result file path</b>) and CmdQ writes the full result to <code>results/item-ID.md</code> in the chat folder and copies that path. The file is rewritten each time you click. For a row whose queue card was cleared from the queue, clicking the command opens this result file. Rows that are finished or deleted can be cleared with ✕ (<b>Remove from list</b>). The queue card stays, and the row comes back if that item runs again.</li>
       </ul>
     </li>
@@ -681,7 +683,7 @@ ol.list li{padding-left:4px}
 
   <h3 id="ideas-autofollow">Follow up when results arrive</h3>
   <ul class="list">
-    <li>If work sent to the queue from an answer hasn't finished yet, that answer gets a <b>Follow up when results arrive: on</b> button. It starts on. Hover it to see how many cards are still pending.</li>
+    <li>If work sent to the queue from an answer hasn't finished yet, that answer gets a <b>Follow up when results arrive: on</b> button. It starts on. Hover it to see how many cards are still pending. Cards moved to To Do are shown separately as "n paused in To Do". Until you promote them back to the auto queue or delete them they count as unfinished, so no follow-up is sent in the meantime.</li>
     <li>When every queue item from that answer has finished, CmdQ attaches the results and asks for you: "Update the earlier answer (turn N) with the queue results above." You don't have to wait for the results and ask again.</li>
     <li>Click the button to turn it <b>off</b> for an answer you don't want followed up. Each answer has its own switch.</li>
     <li>After three failed sends, follow-up turns off for that answer. If the question it sent ran into a usage limit, CmdQ sends it again at the reset time or in 5 minutes, whichever is later.</li>
@@ -919,6 +921,97 @@ ol.list li{padding-left:4px}
  ↳ /test
  ↳ Draft a commit message for these changes. Don't commit</div>
   <p style="margin-top:10px">If <code>/test</code> fails, the commit message step waits. Fix the tests (or re-run the child) and the last step follows.</p>
+</section>
+
+<!-- ══ Goals ═══════════════════════════════════════════ -->
+<section id="goals">
+  <h2>Goal breakdown</h2>
+  <div class="callout">
+    <p>This feature is a Pro candidate and carries the <b>Pro Preview</b> badge. Until the official 1.0.0 release, it's free for everyone, and it may move to paid in 1.0.0.</p>
+  </div>
+  <p>
+    claude makes a plan that splits the <b>goal</b> you set in an <a href="#ideas">Idea tab</a> conversation into steps. When you review and approve it, the steps go into the queue as a <a href="#chain">chain</a> and run one after another in one session.
+    Nothing is queued before you approve, so a plan runs only after a person has checked it.
+  </p>
+  <p>
+    It differs from Claude Code's <code>/goal</code> in three ways. The step list is saved in CmdQ, so the remaining steps carry on after a limit reset or an app restart.
+    Steps are ordinary queue items, so they wait in the same line as items from other paths. And a person has to approve the plan before it runs.
+  </p>
+  <p>Goals are not entered on a separate screen. You start from the <b>Goal</b> box of an Idea conversation and follow progress on the <b>Progress</b> tab of that conversation's rail.</p>
+
+  <h3>Getting started</h3>
+  <ol class="list">
+    <li>Write the goal in the <b>Goal</b> box of an Idea conversation (<a href="#ideas">Idea tab</a>). The button can't be used while the goal is empty, or in a new conversation where you haven't sent a question yet.</li>
+    <li>Click <b>Run in steps</b> at the right of the goal line. The plan screen opens in the same place as the queue compose screen, and <b>← Back to chat</b> returns to the conversation.</li>
+    <li>Choose a folder on the <b>Folder</b> line at the top. The plan is made by reading this folder, and once approved, the steps go into this folder's queue.</li>
+    <li>The <b>Goal</b> box is prefilled with the conversation goal. You can edit it in one line (up to 500 characters); editing it here does not change the conversation's goal.</li>
+    <li>Click <b>Make plan</b>. This runs Claude Code once and <b>uses your usage limit</b>. The notice stays next to the button, and nothing runs until you click it.</li>
+  </ol>
+  <p>The plan is made in a read-only planning mode that doesn't change files in the target folder. Claude Code does leave one plan file in the plans folder in your home directory (<code>~/.claude/plans/</code>) each time it runs. You can keep using other screens while it is made.</p>
+
+  <h3 id="goals-context">Conversation context goes to the plan</h3>
+  <ul class="list">
+    <li>Before you make the plan, the "Conversation context sent along" box lists which parts will be sent, with the first line of each part. If it runs past three lines, only three show at first and an <b>Expand</b> button appears; click it to see the rest. Only the parts the conversation has are sent: the conversation <b>goal</b>, the <b>latest situation</b> (or the <b>latest summary</b> if there is none), the <b>roadmap</b>, and the <b>latest answer</b>.</li>
+    <li>Each line in the box is only a preview, cut at about 120 characters. The text sent to the plan is kept whole up to the caps below.</li>
+    <li>This text is reference material for the plan, not instructions. The plan is built on the actual code in the working folder.</li>
+    <li>Each part has a length cap, and anything over it is cut from the end: 500 characters for the goal, 4000 for the situation or summary, 3000 for the roadmap, and 2000 for the latest answer.</li>
+    <li>The context is captured once, as it is when you click <b>Make plan</b>. The plan made with answers and the replan of the remaining steps use the same content, so the result doesn't shift as the conversation goes on.</li>
+  </ul>
+
+  <h3>Answering questions</h3>
+  <ul class="list">
+    <li>If the plan has questions to check, the <b>Before making the plan</b> screen comes first. Write an answer for each question; you can leave ones you can't answer blank.</li>
+    <li><b>Make plan with answers</b> makes the plan once more with your answers, and <b>Skip and make plan</b> makes it without them. Either way Claude Code runs once more, so it uses your limit once more. The steps of the first plan are dropped, and the second result goes to the review screen.</li>
+    <li>If there are no questions, making the plan takes one run and goes straight to the review screen.</li>
+  </ul>
+
+  <h3>Reviewing the plan</h3>
+  <ul class="list">
+    <li>The review screen has two columns. For each step you can edit the <b>Title</b>, the <b>Command</b>, and <b>How to check it's done</b>. A step that is empty or has characters that can't be used can't be approved.</li>
+    <li><b>Add step</b> and <b>Delete step</b> add and remove steps. Change the order with the <b>Move up</b> and <b>Move down</b> buttons or <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>.</li>
+    <li>Over 10 steps shows a warning that a lot of context builds up in one session, but approval isn't blocked. A goal can have up to 20 steps. You can't approve with no steps.</li>
+    <li>The <b>Run the whole goal isolated</b> switch is one per goal. When it is on, all steps run in turn in the first step's isolated working folder. You can't choose it per step (<a href="#isolation">Isolated run</a>). For a folder that isn't a git repository, turn it off and approve.</li>
+    <li>This switch starts on or off according to the <b>Always isolate</b> setting of that folder's path (<a href="#isolation">Isolated run</a>).</li>
+    <li>If the plan result doesn't match the expected format, CmdQ asks once more. If it still doesn't match, the <b>Couldn't make the plan</b> screen shows the error and a collapsed <b>Raw plan output</b>. You can click <b>Try again</b> (this uses your limit once more) or <b>Write steps myself</b> to type the steps by hand. The same screen appears when the limit is used up, when making the plan doesn't finish in time, or when the app closes; the plan is never rerun on its own.</li>
+    <li>The steps go into the queue only when you click <b>Approve and queue</b>. After you approve, the plan screen closes and the <b>Progress</b> tab of the rail opens.</li>
+    <li>If you leave the review with <b>← Back to chat</b>, the steps you were editing are saved. Step rows with all three fields empty are dropped before saving. If the steps can't be saved because a field isn't valid, a <b>Leave without saving</b> confirmation opens, and <b>Leave</b> leaves with the last saved steps. Switching to another conversation during review also tries to save first. Click <b>Run in steps</b> again to carry on editing the saved steps. While a goal that hasn't been approved remains, this button reopens its plan screen.</li>
+    <li>Before approving, you can also delete the goal with <b>Delete goal</b> on the planning, question, review, and plan failed screens. After you confirm, you go back to the input screen and can write a new goal. If you delete it while it is planning, the plan run in progress also stops.</li>
+  </ul>
+
+  <h3>Running and progress</h3>
+  <ul class="list">
+    <li>When you approve, a chain goes into the auto queue with the first step as the parent and the other steps as its children. Child steps <b>continue the first step's session</b> and run from the top in turn, so they know what earlier steps did from the conversation (<a href="#chain">Chains</a>).</li>
+    <li>After each step's command, its <b>How to check it's done</b> is added as a "Check when done: ..." instruction, and claude in the same session checks it that way. A step's success or failure is decided by the usual end state of a queue item.</li>
+    <li>A <b>Goal runs</b> group appears at the top of the rail's <b>Progress</b> tab, above the progress line. Each goal shows an <b>n/m</b> progress bar and each step's state (Waiting, Running, Done, Failed, Waiting for reset). Progress is worked out from the queue items' states. Hover the ⓘ next to the heading for an explanation.</li>
+    <li>Step items also show as ordinary chain items in the rail's <b>Queue</b> and <b>Result</b> stations and in the queue screen, in the same line as items from other paths. Within a station, the steps of one chain stay in step order. A failed step shows as failed in the <b>Result</b> station, not as <b>Session in use</b>, even while later steps wait to continue its session. If you delete a step item from the queue, the goal row keeps that step dimmed as <b>Deleted</b>.</li>
+    <li>Step items don't get the per-answer "Follow up when results arrive" of their own. When every step finishes or you <b>Stop</b> the goal, the step results of that goal are gathered into one follow-up question in the conversation. The same goal is never asked about twice, even after the app restarts. This question also runs Claude Code, so it uses your limit. Turn off "Follow up when results arrive" on the answer where you approved the goal to skip it.</li>
+    <li>If a usage limit hits, the remaining steps carry on after the reset, and also after the app is closed and opened again (<a href="#limits">Usage limits and auto-resume</a>).</li>
+    <li>Finished goals (all steps done, or stopped) fold into <b>n finished goals</b>; click it to expand.</li>
+    <li><b>Delete goal</b> on the goal row deletes only the goal. Items already in the queue are not deleted. After you delete a goal, its step results no longer trigger an automatic follow-up question.</li>
+  </ul>
+
+  <h3>One goal per conversation</h3>
+  <ul class="list">
+    <li>You can't create a new goal while the same conversation has a goal in progress. A goal is in progress from approval until all its steps are done or you <b>Stop</b> it. Meanwhile the <b>Run in steps</b> button is dimmed, and clicking it says "A goal is already in progress. Stop or delete it under Goal runs in the rail to create a new one". Create a new one after the goal finishes or is stopped.</li>
+    <li>A step you delete from the queue or move down to To Do is not counted as done. If a step is left like that, the goal stays in progress, so clear it with <b>Stop</b> or <b>Delete goal</b> in the rail.</li>
+  </ul>
+
+  <h3>When a step fails</h3>
+  <p>When a step fails, the chain stops and the goal row in the rail shows <b>Step n failed.</b> with buttons.</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">Goal step failure handling</caption>
+      <thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><b>Rerun this step</b></td><td class="def">Runs the failed step again; if it succeeds, the later steps follow</td></tr>
+        <tr><td><b>Replan remaining steps</b></td><td class="def">Makes a new plan from the failed step on (this uses your limit once more). The plan screen opens as a replan review. Finished steps stay as they are, and you edit only from the failed step. The questions and answers from the first plan, and the conversation context captured at the start, are included too. If there are no new steps, you can end with <b>Finish the goal with no remaining steps</b></td></tr>
+        <tr><td><b>Stop</b></td><td class="def">Sets the goal to <b>Stopped</b> and moves the remaining steps that haven't run down to To Do. Finished steps stay as they are, and you can undo this by promoting them from To Do. This button also appears for a goal in progress with no running step, even if no step failed</td></tr>
+        <tr><td><b>Delete goal</b></td><td class="def">Deletes only the goal. Items already in the queue stay</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>When you approve the new steps, the old steps that were left from the failed step are not deleted and move down to To Do. You can use them again from there if you need to.</p>
+  <p>If you delete the idea, goals and queue items already made stay.</p>
 </section>
 
 <!-- ══ Limits ══════════════════════════════════════════ -->

@@ -650,6 +650,22 @@ ol.list li{padding-left:4px}
   </div>
 </section>
 
+<!-- ══ Timeline ══════════════════════════════════════ -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Timeline</h2>
+    </div>
+    <div class="card">
+      <p>
+        Can't remember what you had claude do last week? Open the <b>Timeline</b> tab in the header. Queued tasks and the conversations you carried on in the app's terminal sit on a calendar, one card per session. Flip through by month or week, and click a card to open the response and session history from that run.
+        Finished tasks collect into a list by date that you can export as a Markdown file and paste straight into a weekly report. Removing a card from the queue doesn't remove it from here.
+      </p>
+    </div>
+    <p class="more"><a href="guide.html#timeline">Details →</a></p>
+  </div>
+</section>
+
 <!-- ══ Isolated runs ═════════════════════════════════ -->
 <section id="isolation">
   <div class="wrap">
@@ -680,7 +696,7 @@ ol.list li{padding-left:4px}
         When a chat runs long, click <b>Summary</b>. The conversation so far and the queue results that came back are rolled into one document. Each click keeps a new version, so it's easy to see what changed since last time, and a summary you like can go straight to the queue as the next task.
         Need a report or a comparison table on its own? Ask for one. claude saves it as a file in the rail, and you can open it right there.
         Give the chat a goal, and after every answer claude updates a roadmap in the rail: the steps left to reach it and where each one stands.
-        Once the goal is clear, click <b>Run in steps</b>. claude drafts a plan that breaks it into steps. Nothing is queued until you approve the plan. The steps run in order in one session, so each step knows what the earlier ones did. If you hit a usage limit, the remaining steps pick up after the reset.
+        Once the goal is clear, click <b>Run in steps</b>. claude drafts a plan that breaks it into steps. Nothing is queued until you approve the plan. A step that depends on earlier ones picks up what they did, and steps that don't depend on each other run at the same time. If you hit a usage limit, the remaining steps pick up after the reset.
         If the chat has drifted in several directions, click <b>Situation</b>. It boils things down to what's decided, what's stuck and what comes next.
       </p>
     </div>

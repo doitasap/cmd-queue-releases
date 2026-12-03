@@ -457,7 +457,7 @@ ol.list li{padding-left:4px}
     Click the round <b>Progress</b> button at the bottom right (<kbd>⌃⌘S</kbd>) to open a popup above it that shows auto queue cards on an <b>In progress · Failed · Done</b> route. In progress lists running cards first (including cards handed off to a still-open interactive terminal), then interactive terminals you opened without a card, then waiting cards. A terminal row has the same title as in the terminal list plus <i>Interactive terminal open</i>, and clicking it opens that terminal. These terminals also count toward the running badge. With Show all off you see the current tab; with it on you see every open tab, grouped by project. The button badges show the running count (top) and failed count (bottom), and clicking a card row takes you to that card in the queue.
   </p>
   <p>
-    <b>Clear completed</b> in the auto queue header deletes every completed card on screen at once: all open tabs with Show all on, otherwise only the current tab. Cards handed off to a terminal, cards with an open interactive terminal, and cards with unfinished child commands are kept.
+    <b>Clear completed</b> in the auto queue header deletes every completed card on screen at once: all open tabs with Show all on, otherwise only the current tab. Cards whose interactive terminal is open or waiting to resume after a usage reset, and cards with unfinished child commands, are kept. Cards handed off to a terminal are deleted once that terminal is closed.
   </p>
 
   <h3>Queues and item numbers</h3>
@@ -979,7 +979,7 @@ ol.list li{padding-left:4px}
     <p>This feature is a Pro candidate and carries the <b>Pro Preview</b> badge. Until the official 1.0.0 release, it's free for everyone, and it may move to paid in 1.0.0.</p>
   </div>
   <p>
-    claude splits the <b>goal</b> you set in an <a href="#ideas">Ideas tab</a> conversation into a plan of steps. When you review and approve it, the steps go into the queue as a <a href="#chain">chain</a> and run one after another in one session.
+    claude splits the <b>goal</b> you set in an <a href="#ideas">Ideas tab</a> conversation into a plan of steps. When you review and approve it, the steps go into the queue as a <a href="#chain">chain</a>. A step that depends on an earlier one runs after it finishes, and steps that don't depend on each other run at the same time.
     Nothing is queued before you approve.
   </p>
   <p>
@@ -1019,7 +1019,7 @@ ol.list li{padding-left:4px}
     <li>The review screen has two columns. For each step you can edit the <b>Title</b>, the <b>Command</b>, and <b>How to check it's done</b>. A step that is empty or has characters that can't be used can't be approved.</li>
     <li><b>Add step</b> and <b>Delete step</b> add and remove steps. Change the order with the <b>Move up</b> and <b>Move down</b> buttons or <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>.</li>
     <li>Over 10 steps shows a warning that a lot of context builds up in one session, but approval isn't blocked. A goal can have up to 20 steps. You can't approve with no steps.</li>
-    <li>The <b>Run the whole goal isolated</b> switch is one per goal. When it is on, all steps run in turn in the first step's isolated working folder. You can't choose it per step (<a href="#isolation">Isolated run</a>). For a folder that isn't a git repository, turn it off and approve.</li>
+    <li>The <b>Run the whole goal isolated</b> switch is one per goal. When it is on, the steps that run in turn all use the first step's isolated working folder. Branches that run at the same time are always isolated on their own, whatever this switch says. You can't choose it per step (<a href="#isolation">Isolated run</a>). For a folder that isn't a git repository, turn it off and approve.</li>
     <li>This switch starts on or off according to the <b>Always isolate</b> setting of that folder's path (<a href="#isolation">Isolated run</a>).</li>
     <li>If the plan result doesn't match the expected format, CmdQ asks once more. If it still doesn't match, the <b>Couldn't make the plan</b> screen shows the error and a collapsed <b>Raw plan output</b>. You can click <b>Try again</b> (this uses your limit once more) or <b>Write steps myself</b> to type the steps by hand. The same screen appears when the limit is used up, when making the plan doesn't finish in time, or when the app closes; the plan is never rerun on its own.</li>
     <li>The steps go into the queue only when you click <b>Approve and queue</b>. After you approve, the plan screen closes and the <b>Progress</b> tab of the rail opens.</li>

@@ -453,7 +453,7 @@ ol.list li{padding-left:4px}
     Turn on <b>Running</b> (<kbd>⇧⌘S</kbd>) next to it to see only the cards that are running now, including cards handed off to a still-open interactive terminal. With Show all also on, you see those cards from every open tab, grouped by path.
   </p>
   <p>
-    Click the round <b>Progress</b> button at the bottom right (<kbd>⌃⌘S</kbd>) to open a popup above it that shows auto queue cards on an <b>In progress · Failed · Done</b> route. In progress lists running cards and cards handed off to a still-open interactive terminal first, then waiting cards. With Show all off you see the current tab; with it on you see every open tab, grouped by project. The button badges show the running count (top) and failed count (bottom), and clicking a row takes you to that card in the queue.
+    Click the round <b>Progress</b> button at the bottom right (<kbd>⌃⌘S</kbd>) to open a popup above it that shows auto queue cards on an <b>In progress · Failed · Done</b> route. In progress lists running cards first (including cards handed off to a still-open interactive terminal), then interactive terminals you opened without a card, then waiting cards. A terminal row has the same title as in the terminal list plus <i>Interactive terminal open</i>, and clicking it opens that terminal. These terminals also count toward the running badge. With Show all off you see the current tab; with it on you see every open tab, grouped by project. The button badges show the running count (top) and failed count (bottom), and clicking a card row takes you to that card in the queue.
   </p>
   <p>
     <b>Clear completed</b> in the auto queue header deletes every completed card on screen at once: all open tabs with Show all on, otherwise only the current tab. Cards handed off to a terminal, cards with an open interactive terminal, and cards with unfinished child commands are kept.
@@ -486,11 +486,34 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li><b>Dual score</b>: at the top, capability fulfillment (%), baseline conformance (%) with Lv.1–5 (20% each), stability and efficiency, a gap analysis sentence, and an indicator table (failure rate, timeout fit ratio, repeated command ratio, average queue wait). The templating ratio is approximated by the repeated-command ratio.</li>
     <li><b>Summary and four axes</b>: after the summary come failure patterns, timeout fit (based on the idle timeout), repeated commands and queue bottlenecks. Rate-limited runs are counted separately from the failure rate.</li>
-    <li><b>Suggestions</b>: rule-based improvements always appear, and the LLM suggestions appear too if you turned them on.</li>
+    <li><b>Suggestions</b>: rule-based improvements always appear, and the LLM suggestions appear too if you turned on Use LLM improvement suggestions.</li>
     <li><b>What can't be measured</b>: older items without start and end times show <b>Insufficient timing data</b>. Interactive items are left out of timeout fit and queue bottlenecks and show <b>Interactive excluded: N</b>. With nothing to analyze, the report says <b>Not enough data to analyze</b>.</li>
-    <li><b>LLM suggestions (off by default)</b>: when on, every report runs the Claude Code CLI once and uses your usage limit. The CLI receives only totals and anonymous labels such as "Path #N" and "Command #N". It never receives command text, paths or session contents. If the run fails or times out, you still get a report with statistics only.</li>
+    <li><b>Use LLM improvement suggestions (off by default)</b>: when on, every report runs the Claude Code CLI once and uses your usage limit. When the report has improvement cards, the run uses a small model (<code>haiku</code>) and low effort. If <b>Improvement suggestions</b> is off or there are no cards, it runs the same as before. The CLI receives totals and anonymous labels such as "Path #N" and "Command #N". It never receives paths or session contents. A representative sentence of each repeated command is passed only if you also turn on <b>Send repeated command text</b> below. If the run fails or times out, you still get a report with statistics only.</li>
   </ul>
-  <p>Set the period, LLM suggestions and baselines in the <b>Usage insights</b> group on the <b>Run</b> tab of Settings.</p>
+  <p>Set the period, LLM improvement suggestions and baselines in the <b>Usage insights</b> group on the <b>Run</b> tab of Settings.</p>
+
+  <h3 id="insights-improvements">Improvement suggestions</h3>
+  <p>The report carries <b>improvement suggestion</b> cards. The app judges them locally from this device's queue history. They carry the <b>Pro Preview</b> badge and are free until the official 1.0.0 release. Each card shows its evidence, such as "Judged from N runs in the last M days".</p>
+  <ul class="list">
+    <li><b>Chain</b>: when pairs of commands run in the same session (or the same path if there is no session) with the next one starting within 10 minutes of the previous one ending keep repeating, it suggests queuing the two steps as a chain.</li>
+    <li><b>Skill</b>: when the same command repeats and isn't a call to a skill you already have, it suggests turning it into a skill.</li>
+    <li><b>Model routing</b>: per path, it looks at average turns, output tokens and failure ratio. Short, light work gets a one-step-lower model with low effort, and a high failure ratio gets a one-step-higher model.</li>
+    <li><b>No card without enough samples</b>: each axis needs its minimum samples (3 by default) before a card appears. When there is nothing to suggest, the report says so.</li>
+  </ul>
+  <p>A card's button brings you back to the app and opens a <b>confirmation dialog</b>. It acts only after you confirm, and pressing the same button again asks again.</p>
+  <ul class="list">
+    <li><b>Chain</b>: queues the two steps one after the other.</li>
+    <li><b>Skill</b>: queues a task that creates the skill, or copies the draft. The app doesn't write the skill file; Claude Code does, as the queued task.</li>
+    <li><b>Model routing</b>: changes the model for that path's waiting and errored items (both the Auto and To Do queues) in one go. Running and finished items are left alone.</li>
+  </ul>
+  <p>A skill card's button is enabled only when a draft exists. A draft exists only if you turned on both <b>Use LLM improvement suggestions</b> and <b>Send repeated command text</b>.</p>
+  <p>In the <b>Usage insights</b> group on the <b>Run</b> tab of Settings you choose the following.</p>
+  <ul class="list">
+    <li><b>Improvement suggestions</b> (on by default): turn it off and the report has no improvement section.</li>
+    <li><b>Chain suggestion minimum samples</b>, <b>Skill suggestion minimum samples</b> and <b>Routing suggestion minimum samples</b> (3 by default, 2 to 50): the minimum samples each axis needs before it makes a card.</li>
+    <li><b>Send repeated command text</b> (off by default): only when it is on and <b>Use LLM improvement suggestions</b> is on too, a representative sentence of each repeated command (up to 3 different sentences per suggestion, 200 characters each) is passed to the Claude Code CLI. Turning it on first shows you the sentences that would be sent and asks you to confirm. A representative sentence is the command text as written, so any path or value written inside it is passed along too, and secrets are not masked. An item's project path field, session contents, and error messages are not sent.</li>
+  </ul>
+  <p>Card buttons work only while the app that built the report is running. After a restart, the buttons of earlier reports are rejected, so build the report again. The app remembers the buttons of the latest 20 reports only.</p>
 
   <div class="table-wrap">
     <table>
@@ -857,10 +880,11 @@ ol.list li{padding-left:4px}
         <tr><td><span class="badge b-run"><span class="dot"></span>Running</span></td><td class="def">claude is working on it</td><td class="def">Ends as Done, Failed or Waiting for reset</td></tr>
         <tr><td><span class="badge b-wait"><span class="dot"></span>Waiting for reset</span></td><td class="def">Paused by a usage limit. Not a failure</td><td class="def">Resumes in the same session after the reset</td></tr>
         <tr><td><span class="badge b-done"><span class="dot"></span>Done</span></td><td class="def">Finished</td><td class="def">Its chain children start, if any</td></tr>
+        <tr><td><span class="badge b-run"><span class="dot"></span>Interactive</span></td><td class="def">The queued run finished, but an interactive terminal for that session is still open. Shown instead of <b>Done</b></td><td class="def">Click it to go to that terminal. Back to <b>Done</b> once the terminal exits</td></tr>
         <tr><td><span class="badge b-err"><span class="dot"></span>Failed</span></td><td class="def">claude reported an error, the run crashed, or it ran past its time limit</td><td class="def">Stays put. Chain children don't run</td></tr>
         <tr><td><span class="badge b-plain">Stopping</span></td><td class="def">You clicked Stop and the process is shutting down</td><td class="def">The item moves to To Do</td></tr>
         <tr><td><span class="badge b-err"><span class="dot"></span>Child failed</span></td><td class="def">Shown on a chain parent when one of its children failed</td><td class="def">Re-run the failed child</td></tr>
-        <tr><td><span class="badge b-plain">Terminal running</span></td><td class="def">An interactive terminal for this item is alive in the background</td><td class="def">Click the badge to reattach</td></tr>
+        <tr><td><span class="badge b-plain">Terminal running</span></td><td class="def">An interactive terminal for this unfinished item is alive in the background. Finished items show <b>Interactive</b> instead</td><td class="def">Click the badge to reattach</td></tr>
         <tr><td><span class="badge b-plain">Handed off</span></td><td class="def">The run was handed to an interactive terminal and the item marked done</td><td class="def">It won't run again</td></tr>
       </tbody>
     </table>
@@ -1952,7 +1976,7 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li>Click the project name to copy the project path. Click the session label to copy the full session ID.</li>
     <li>The first header line shows the name (command) and ✎; the second shows the project name, session and item number. <b>Terminate</b>, <b>Run in background</b> and ✕ sit together at the right end.</li>
-    <li><b>Run in background</b> closes the window and leaves claude working. The card shows <b>Terminal running</b>; click it to reattach. ✕ at the right end does the same, so closing never loses work.</li>
+    <li><b>Run in background</b> closes the window and leaves claude working. The card shows <b>Terminal running</b> (or <b>Interactive</b> if the item is already done); click it to reattach. ✕ at the right end does the same, so closing never loses work.</li>
     <li>A tool row under the header always shows 📎 Attachments, ☆ Bookmark, 🔔 Input-wait alert, 🕐 Question history and <b>Snippets</b> with their labels. A bookmark or alert that is on shows as pressed.</li>
     <li>The status bar at the bottom shows the session state as a dot and text: <b>Connected</b> while it runs, <b>Session ended</b> once the process has exited and only the window is left. On the right it lists <kbd>Enter</kbd> Send, <kbd>⇧Enter</kbd> New line and <kbd>⇧⌘D</kbd> Save diagnostics.</li>
     <li><b>Terminate</b> stops claude and ends the session.</li>
@@ -2360,7 +2384,7 @@ ol.list li{padding-left:4px}
 
   <h3>Safeguards</h3>
   <ul class="list">
-    <li>If a proposal's path isn't absolute, contains <code>..</code>, points to a folder that doesn't exist ("The folder for this path doesn't exist.") or is outside the open project tabs ("This path is outside the open projects. Accepting opens a project tab for that path and adds the card there."), the card shows a warning. For a queue item whose path isn't absolute, contains <code>..</code> or doesn't exist, <b>Accept</b> is disabled, and hovering the button shows why. If the only warning is that the path is outside the open project tabs, you can <b>Accept</b> it: CmdQ opens a project tab for that path, adds the card there and runs it. A proposal from an isolated run shows the original repository's path instead of the worktree path and follows the same rule.</li>
+    <li>If a proposal's path isn't absolute, contains <code>..</code>, points to a folder that doesn't exist ("The folder for this path doesn't exist. Accepting creates the folder, opens a tab for it, and adds the card there.") or is outside the open project tabs ("This path is outside the open projects. Accepting opens a project tab for that path and adds the card there."), the card shows a warning. For a queue item whose path isn't absolute or contains <code>..</code>, <b>Accept</b> is disabled, and hovering the button shows why. A queue item whose folder doesn't exist can still be accepted. CmdQ creates the folder first, runs <code>git init</code> in it, then opens a tab and adds the card. A new folder has no commits yet, so the item runs without isolation. A proposal for another module needs that module to exist, so if its folder is missing, <b>Accept</b> stays disabled. If the only warning is that the path is outside the open project tabs, you can <b>Accept</b> it: CmdQ opens a project tab for that path, adds the card there and runs it. A proposal from an isolated run shows the original repository's path instead of the worktree path and follows the same rule.</li>
     <li>A proposal's title, command and path are treated as untrusted and shown only as plain text. Nothing a proposal suggests runs before you accept it. A schedule runs by its repeat rule. A queue item runs right away. With the <b>Run isolated</b> toggle on, it runs in a separate worktree, not the original repository. With the toggle off, or outside a git repository, it runs in that folder without isolation.</li>
   </ul>
 

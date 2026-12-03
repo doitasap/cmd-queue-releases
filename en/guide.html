@@ -450,6 +450,10 @@ ol.list li{padding-left:4px}
   </p>
   <p>
     Turn on <b>Show all</b> (<kbd>⇧⌘A</kbd>) to see items from every open tab, grouped by path. Dragging cards is locked while it's on.
+    Turn on <b>Running</b> (<kbd>⇧⌘S</kbd>) next to it to see only the cards that are running now, including cards handed off to a still-open interactive terminal. With Show all also on, you see those cards from every open tab, grouped by path.
+  </p>
+  <p>
+    Click the round <b>Progress</b> button at the bottom right (<kbd>⌃⌘S</kbd>) to open a popup above it that shows auto queue cards on an <b>In progress · Failed · Done</b> route. In progress lists running cards and cards handed off to a still-open interactive terminal first, then waiting cards. With Show all off you see the current tab; with it on you see every open tab, grouped by project. The button badges show the running count (top) and failed count (bottom), and clicking a row takes you to that card in the queue.
   </p>
   <p>
     <b>Clear completed</b> in the auto queue header deletes every completed card on screen at once: all open tabs with Show all on, otherwise only the current tab. Cards handed off to a terminal, cards with an open interactive terminal, and cards with unfinished child commands are kept.
@@ -2502,6 +2506,8 @@ ol.list li{padding-left:4px}
         <tr><td>Select path · Select session · Select interactive</td><td><kbd>⌃1</kbd> · <kbd>⌃2</kbd> · <kbd>⌃3</kbd></td><td class="def">Select session opens the session list. Select interactive opens a terminal at once</td></tr>
         <tr><td>Add snippet</td><td><kbd>⇧⌘P</kbd></td><td class="def">Only inside an interactive terminal</td></tr>
         <tr><td>Show all</td><td><kbd>⇧⌘A</kbd></td><td class="def"></td></tr>
+        <tr><td>Running only</td><td><kbd>⇧⌘S</kbd></td><td class="def">Shows only running cards, including open interactive terminals</td></tr>
+        <tr><td>Progress popup</td><td><kbd>⌃⌘S</kbd></td><td class="def">Opens or closes the bottom-right popup. Switches to Workspace first if needed</td></tr>
         <tr><td>Settings</td><td><kbd>⌘,</kbd></td><td class="def"><kbd>⌃,</kbd> also works while this is at its default</td></tr>
         <tr><td>Search</td><td><kbd>⌘K</kbd></td><td class="def">Opens or closes the search popup. Works over a terminal or session history</td></tr>
         <tr><td>Bookmarks</td><td><kbd>⇧⌘B</kbd></td><td class="def">Toggles the panel</td></tr>

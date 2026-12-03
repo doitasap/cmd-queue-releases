@@ -1435,7 +1435,7 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li>After you choose, the card state changes to <b>Merged</b>, <b>Discarded</b>, <b>Kept as branch</b>, or <b>Conflict</b>.</li>
     <li>Failed and stopped isolated items keep their worktree too. Check the diff and use the same three buttons.</li>
-    <li>An item that ends without changing any file has its worktree and branch removed right away and shows <b>No changes</b>.</li>
+    <li>An item that ends without changing any file has its worktree and branch removed right away and shows <b>No changes</b>. If the last reply asked you to decide something, though, the worktree stays, and your answer picks up the work there.</li>
     <li>The buttons are refused while a task is running in that worktree or an interactive terminal is open there. Try again once it ends.</li>
     <li>A card queued by a session inside an isolated worktree has the worktree as its path, so it would stay hidden unless you opened that tab yourself. When a card whose path is inside a live worktree appears, CmdQ adds that path as a tab at the end. It doesn't change the tab you're on, doesn't reopen a tab you closed until the app restarts, and keeps the tab limit.</li>
     <li>If a session moves into a worktree made with <code>git worktree add</code>, its cards still show in the original project tab. If you opened the worktree path as a tab, they show there. They get a <b>⎇ branch</b> chip, and hovering it shows the worktree path. Inbox F/U status follows these cards too. A worktree made inside another worktree works the same way. Worktrees of a bare repository aren't grouped.</li>
@@ -2468,6 +2468,9 @@ ol.list li{padding-left:4px}
         <tr><td>Usage check timeout (advanced)</td><td class="def">Time limit for one usage check. Default 30 s (5–120)</td></tr>
         <tr class="grp"><td colspan="2">Run — Usage insights</td></tr>
         <tr><td>Use LLM improvement suggestions (Pro Preview)</td><td class="def">Off by default. Each report run executes Claude Code once and uses your usage limit (<a href="#insights-report">Insights report</a>)</td></tr>
+        <tr><td>Improvement suggestions (Pro Preview)</td><td class="def">On by default. Turn it off and the report shows no improvement cards (<a href="#insights-improvements">Improvement suggestions</a>)</td></tr>
+        <tr><td>Chain / skill / routing suggestion minimum samples (advanced)</td><td class="def">How many samples each axis needs before it makes a card. Default 3 (2–50)</td></tr>
+        <tr><td>Send repeated command text</td><td class="def">Off by default. Sends a representative sentence of each repeated command to Claude Code, only when Use LLM improvement suggestions is also on. Shows the sentences and asks before it turns on. Secrets are not masked</td></tr>
         <tr><td>Analysis period (advanced)</td><td class="def">Builds the report from the last N days of records. Default 30 days (1–365)</td></tr>
         <tr><td>LLM suggestion timeout (advanced)</td><td class="def">Aborts the Claude Code run that builds suggestions if it takes longer than this. Default 120 s (30–600)</td></tr>
         <tr><td>Baseline: max failure rate (advanced)</td><td class="def">A dual score baseline. Met when the run failure rate is at or below this value. Default 10% (0–100)</td></tr>

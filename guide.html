@@ -1427,7 +1427,7 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li>처리하면 카드 상태가 <b>병합됨</b>·<b>버림</b>·<b>브랜치로 남김</b>·<b>충돌</b> 가운데 하나로 바뀝니다.</li>
     <li>실패하거나 중단된 격리 항목도 worktree를 지우지 않고 남깁니다. diff를 보고 같은 세 버튼으로 처리하십시오.</li>
-    <li>바꾼 파일이 하나도 없이 끝난 항목은 worktree와 브랜치를 바로 정리하고 <b>변경 없음</b>으로 표시합니다.</li>
+    <li>바꾼 파일이 하나도 없이 끝난 항목은 worktree와 브랜치를 바로 정리하고 <b>변경 없음</b>으로 표시합니다. 다만 마지막 응답에서 결정을 물었다면 지우지 않고 남깁니다. 답하면 그 worktree에서 이어서 작업합니다.</li>
     <li>그 worktree에서 작업이 돌고 있거나 대화형 터미널이 열려 있으면 처리 버튼이 거부됩니다. 끝난 뒤 다시 누르십시오.</li>
     <li>격리 worktree 안의 세션이 큐에 넣은 카드는 경로가 worktree 라서 따로 탭을 열지 않으면 보이지 않습니다. 살아 있는 worktree 안을 경로로 가진 카드가 생기면 그 경로를 탭 끝에 자동으로 더합니다. 지금 보던 탭은 바꾸지 않고, 직접 닫은 탭은 앱을 끄기 전까지 다시 열지 않으며, 탭 수 상한을 지킵니다.</li>
     <li>세션 안에서 <code>git worktree add</code>로 만든 워크트리에서 작업을 이어 가도 그 카드는 원래 프로젝트 탭에 함께 보입니다. 워크트리 경로를 탭으로 열어 두었으면 그 탭에 보입니다. 카드에는 <b>⎇ 브랜치</b> 칩이 붙고, 마우스를 올리면 워크트리 경로가 보입니다. 받은 일감의 F/U 상태도 이 카드까지 따라갑니다. 워크트리 안에서 다시 만든 워크트리도 같습니다. bare 저장소의 워크트리는 묶지 않습니다.</li>
@@ -2458,6 +2458,9 @@ ol.list li{padding-left:4px}
         <tr><td>사용량 조회 제한시간 (고급)</td><td class="def">30초</td><td class="def">claude로 직접 조회할 때 이 시간을 넘기면 중단(5~120초)</td></tr>
         <tr class="grp"><td colspan="3">실행 — 사용 인사이트</td></tr>
         <tr><td>LLM 개선 제안 사용 (Pro 미리보기)</td><td class="def">끔</td><td class="def">켜면 리포트를 만들 때마다 Claude Code를 한 번 실행해 사용자 한도를 소모함(<a href="#insights-report">인사이트 리포트</a>)</td></tr>
+        <tr><td>개선 제안 사용 (Pro 미리보기)</td><td class="def">켬</td><td class="def">끄면 리포트에 개선 제안 카드가 나오지 않음(<a href="#insights-improvements">개선 제안</a>)</td></tr>
+        <tr><td>체인·스킬·라우팅 제안 최소 표본 (고급)</td><td class="def">3건</td><td class="def">제안 종류마다 기록이 이만큼 쌓여야 카드를 냄(2~50건)</td></tr>
+        <tr><td>반복 명령 원문 전송</td><td class="def">끔</td><td class="def">LLM 개선 제안 사용도 켰을 때만 반복 명령의 대표 문장을 Claude Code로 보냄. 켤 때 보낼 문장을 보여 주고 확인을 받음. 비밀값은 가리지 않음</td></tr>
         <tr><td>분석 기간 (고급)</td><td class="def">30일</td><td class="def">최근 이 기간의 기록으로 리포트를 만듦(1~365일)</td></tr>
         <tr><td>LLM 제안 제한시간 (고급)</td><td class="def">120초</td><td class="def">제안을 만드는 Claude Code 실행이 이 시간을 넘기면 중단(30~600초)</td></tr>
         <tr><td>요구선: 최대 실패율 (고급)</td><td class="def">10%</td><td class="def">이중점수의 요구선. 실행 실패율이 이 값 이하이면 충족(0~100%)</td></tr>

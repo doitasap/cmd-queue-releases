@@ -386,6 +386,7 @@ ol.list li{padding-left:4px}
     <li><a href="#goals">Goal breakdown</a></li>
     <li><a href="#limits">Usage limits and auto-resume</a></li>
     <li><a href="#schedule">Recurring schedule</a></li>
+    <li><a href="#timeline">Timeline</a></li>
     <li><a href="#isolation">Isolated runs</a></li>
     <li><a href="#card-actions">Card buttons</a></li>
     <li><a href="#attachments">Attachments</a></li>
@@ -1280,7 +1281,7 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li><b>Skip a run when weekly usage is over the limit</b>. The <b>Threshold (%)</b> is 1 to 100, and the default is off. If usage is unknown, the run is not skipped. It runs, and the run history notes <b>Usage unknown</b>.</li>
     <li><b>If the previous run is still in the queue</b>, choose <b>Skip this run</b> (default) or <b>Add another</b>. In the queue means <b>Queued</b>, <b>Running</b>, or <b>Waiting for reset</b>. Waiting To Do items in the To Do queue count as being in the queue too. The same check applies to rules that delete the card with <b>Card after the run completes</b>, so the next run still cannot overlap one that is still running. This condition also applies when a rule's times are close together: if the earlier run is still in the queue, the later time's run is skipped or added as you chose.</li>
-    <li><b>Card after the run completes</b>: choose <b>Follow path default</b> (the default for a new rule), <b>Keep the card</b>, or <b>Delete the card on success</b>. What happens to a card after its run succeeds is decided in this order: the value chosen on the rule → the <a href="#schedule-card-path-rule">project path rule</a> → keep the card. <b>Follow path default</b> uses the value set for this project path; if there is no path rule or it is off, it is the same as <b>Keep the card</b>. A rule that existed before this feature and was set to <b>Keep the card</b> was changed to <b>Follow path default</b> on update, so nothing changes until you turn on a path rule. <b>Delete the card on success</b> removes all cards of the chain only when the run's last step finished successfully. The run history still records it as a success, and the attachment copies are cleaned up with it. A run that failed, was stopped by you, is waiting on a limit or a decision (an unanswered question from the same session is in the decisions list), or was handed to an interactive terminal keeps its card (a deferred question counts too). So does a chain with a step started interactively, a card with a terminal attached, and a run whose session file cannot be judged. Runs executed in isolation also keep their card, and the editor shows the same note. However, if you turn on both isolation and <b>Continue the last run's session</b>, the continuing runs (from the second one on) execute without isolation, so their card can be deleted. The option is fixed when the run is created: an existing run follows the value it was created with even if you change the option, and turning the option on later does not delete success cards that are already there. The exception is a card you confirmed in the preview when applying a path rule: it is deleted.</li>
+    <li><b>Card after the run completes</b>: choose <b>Follow path default</b> (the default for a new rule), <b>Keep the card</b>, or <b>Delete the card on success</b>. What happens to a card after its run succeeds is decided in this order: the value chosen on the rule → the <a href="#schedule-card-path-rule">project path rule</a> → keep the card. <b>Follow path default</b> uses the value set for this project path; if there is no path rule or it is off, it is the same as <b>Keep the card</b>. A rule that existed before this feature and was set to <b>Keep the card</b> was changed to <b>Follow path default</b> on update, so nothing changes until you turn on a path rule. <b>Delete the card on success</b> removes all cards of the chain only when the run's last step finished successfully. The run history still records it as a success, and the attachment copies are cleaned up with it. The card stays on the timeline. A run that failed, was stopped by you, is waiting on a limit or a decision (an unanswered question from the same session is in the decisions list), or was handed to an interactive terminal keeps its card (a deferred question counts too). So does a chain with a step started interactively, a card with a terminal attached, and a run whose session file cannot be judged. Runs executed in isolation also keep their card, and the editor shows the same note. However, if you turn on both isolation and <b>Continue the last run's session</b>, the continuing runs (from the second one on) execute without isolation, so their card can be deleted. The option is fixed when the run is created: an existing run follows the value it was created with even if you change the option, and turning the option on later does not delete success cards that are already there. The exception is a card you confirmed in the preview when applying a path rule: it is deleted.</li>
     <li><b>For runs missed while the app was off</b>, choose <b>Run once on launch</b> (default) or <b>Skip</b>. Running once creates only the most recent missed run since the last check. If several times were missed, only the most recent one runs and the rest are recorded as <b>Skipped</b> in the run history. Right after you create, re-enable, or edit a rule, past runs are not backfilled. Even while the app is running, runs are created once per <b>Queue check interval</b>, so a run counts as missed only after the longer of 2 minutes or twice that interval has passed.</li>
     <li>A rule turns off automatically after 3 consecutive failed runs, and this always applies. The card gets a <b>Turned off after failures</b> badge and a toast says the rule was turned off after 3 consecutive failures. Only runs that end in an error count. A run you stop, a run waiting for reset, and a skipped run neither count nor break the streak, and a success resets it to 0. Turning the rule back on clears the badge and the count. Unless <b>Notification style</b> is set to <b>Off</b> in Settings, you also get a system notification. This one doesn't depend on the card's 🔔.</li>
     <li>A run handed to an interactive terminal, or started interactively from its card and finished, is recorded as <b>Succeeded</b> and resets the failure count to 0.</li>
@@ -1373,6 +1374,62 @@ ol.list li{padding-left:4px}
     <li>Queuing together with items for other paths: run items use the same queue, so they follow the same concurrent-run and same-path rules as the items you add by hand.</li>
   </ul>
   <p>Sources: the Claude Code documentation pages <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Automate work with scheduled tasks</a> and <a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">Schedule recurring tasks in Claude Code Desktop</a>, checked on 2026-11-02. The documentation marks this feature as a research preview and says behavior and limits may change.</p>
+</section>
+
+<!-- ══ Timeline ═══════════════════════════════════ -->
+<section id="timeline">
+  <h2>Timeline</h2>
+  <p>The <b>Timeline</b> main tab is the fourth in the header, to the right of Ideas, Workspace and Schedule. It lets you look back over queue items and interactive terminal use by session, month by month or week by week. This feature is a Pro candidate and carries a <b>Pro preview</b> badge. Until the 1.0.0 release it is free for everyone.</p>
+
+  <h3>Month and week views</h3>
+  <ul class="list">
+    <li>The sub-tabs are <b>Month</b>, <b>Week</b> and <b>Completed</b>; move the period with <b>Previous</b>, <b>Next</b> and <b>Today</b>. A week starts on Monday, and dates follow this device's time zone.</li>
+    <li>A day cell holds one card for the <b>session that last received a command</b> that day. If you run the session again, the card moves to the new date and no longer stays on the earlier one.</li>
+    <li>When a cell has many cards, only the first few show and <b>+N more</b> expands the rest. The same goes for a card with many lines.</li>
+  </ul>
+
+  <h3>Cards</h3>
+  <ul class="list">
+    <li>The card head shows the project folder name and the time of the last command. Below it, the session's queue commands are listed, each with a <b>Queue</b> badge, and the input you typed in an interactive terminal is summarized in one line with an <b>Interactive</b> badge.</li>
+    <li>An interactive line shows only the session title and the number of inputs (<b>· N inputs</b>). The title is the one Claude Code gave the session, or the first line of the first input until there is one; once a title appears, the line switches to it. Hover over the line to see the count, the date and time of the last input, and the title.</li>
+    <li>A queue line shows <code>#number</code>, the beginning of the first line of the command, and the result (<b>✓ Done</b>, <b>✕ Failed</b>, <b>⏸ Waiting for reset</b>, <b>▶ Running</b>, <b>… Queued</b>).</li>
+  </ul>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>What you click</th><th>What opens</th></tr></thead>
+      <tbody>
+        <tr><td>Queue line</td><td class="def">The response viewer. The number, command, duration and result stay pinned at the top, and <b>Go to session history</b> opens the session history</td></tr>
+        <tr><td>Interactive line</td><td class="def">The session history of that session</td></tr>
+        <tr><td>Card head</td><td class="def">The session history of that session</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="list">
+    <li>Opening a queue line whose log was cleaned up after the retention period shows a notice that the log was deleted. The card keeps its number, command and time.</li>
+    <li>If the original session file of an interactive session was removed by Claude Code's own cleanup, the session history shows a notice that the session file was not found. The timeline record stays.</li>
+  </ul>
+
+  <h3>Which sessions appear</h3>
+  <ul class="list">
+    <li>Only sessions the app ran or opened appear: queue runs, interactive terminals opened from a card, and terminals opened with the <b>Interactive</b> button. Claude Code sessions you start outside the app do not appear.</li>
+    <li>The interactive input count and session title are updated when the app starts, once a day, and when an interactive terminal ends.</li>
+    <li>Interactive input written before the app was started, and queue items without a session (items that failed before they ran), do not appear.</li>
+    <li>Messages a plugin sent on your behalf, request-interrupted markers, and the queue command first sent to a terminal opened from a card are not counted as interactive input. They still show in the session history.</li>
+  </ul>
+
+  <h3>Completed list and Markdown export</h3>
+  <ul class="list">
+    <li><b>Completed</b> shows only successful queue items, by date, newest first. Items in the same session on the same day whose commands start the same are merged into one line showing <b>×N</b> and the most recent time. A merged line shows the first three lines of its representative command as a summary, and <b>Open record</b> opens the response viewer.</li>
+    <li>On the Completed tab, choose <b>From</b> and <b>To</b> (up to 62 days) and click <b>Export Markdown</b>. A window to choose where to save opens, and the list is saved as a <code>.md</code> file. It lists the items by date (number, command, <b>×N</b>, project, time).</li>
+    <li>If nothing was completed in the chosen period, no file is made and you only see a notice. If you cancel in the save window, nothing happens.</li>
+  </ul>
+
+  <h3>Retention</h3>
+  <ul class="list">
+    <li>Records also leave the timeline once the <b>Delete finished run logs</b> period in Settings (90 days by default) has passed. The basis is the time of the session's last command. With 0, they stay indefinitely (<a href="#settings">Settings</a>).</li>
+    <li>If you delete a card from the queue, its timeline record and run log stay and are cleaned up only after the same retention period. There is no separate action that frees the disk right now.</li>
+    <li>The beginning of each queue command (up to 3 lines and 200 characters) and, for interactive sessions, only the session title (or the first line of the first input when there is no title, up to 80 characters) are stored unmasked in the app database. The text of interactive input is not stored. Stored values are cleaned up according to the <b>Delete finished run logs</b> period above; with 0 they stay indefinitely, so keep this in mind if your first input contained a secret such as a password or token.</li>
+  </ul>
 </section>
 
 <!-- ══ Isolated runs ═══════════════════════════════════ -->
@@ -1488,7 +1545,7 @@ ol.list li{padding-left:4px}
         <tr><td><b>Detach from the chain (run standalone)</b></td><td>⤺</td><td class="def">Waiting chain child</td><td class="def">Makes the child a normal item</td></tr>
         <tr><td><b>Add to bookmarks</b> / <b>Remove from bookmarks</b></td><td>☆</td><td class="def">Done, auto queue, not a child</td><td class="def">Bookmarks the session (<a href="#bookmarks">Bookmarks</a>)</td></tr>
         <tr><td>📎</td><td>📎</td><td class="def">Any card except chain children</td><td class="def">Opens the attachment drawer. Shows a count when there are attachments</td></tr>
-        <tr><td><b>Delete</b></td><td>🗑</td><td class="def">Not running</td><td class="def">Deletes at once, with no confirmation. Chain children go too, and terminals the item opened are closed</td></tr>
+        <tr><td><b>Delete</b></td><td>🗑</td><td class="def">Not running</td><td class="def">Removes it from the queue list at once, with no confirmation. Chain children go too, and terminals the item opened are closed. Attachments are cleaned up right away, but the timeline record and the run log stay; the log is cleaned up after the retention period (90 days by default)</td></tr>
       </tbody>
     </table>
   </div>
@@ -2485,7 +2542,7 @@ ol.list li{padding-left:4px}
         <tr><td>(18 actions)</td><td class="def">See <a href="#shortcuts">Shortcuts</a></td></tr>
         <tr class="grp"><td colspan="2">Data — Run log retention</td></tr>
         <tr><td>Compress finished run logs</td><td class="def">Days after a run ends. Default 30, 0 turns it off</td></tr>
-        <tr><td>Delete finished run logs</td><td class="def">Days after a run ends. Default 90, 0 turns it off. The item itself stays. A value below the compress setting is raised to match</td></tr>
+        <tr><td>Delete finished run logs</td><td class="def">Days after a run ends. Default 90, 0 turns it off. The item itself stays. Timeline records are cleaned up on the same basis (time of the last command), and the log of a card you deleted from the queue is also kept until this period passes. With 0, timeline records stay indefinitely. A value below the compress setting is raised to match</td></tr>
         <tr><td>Session history retention (Claude Code)</td><td class="def">Shows Claude Code's <code>cleanupPeriodDays</code> from <code>~/.claude/settings.json</code>. Read-only</td></tr>
         <tr class="grp"><td colspan="2">Data — Attachments</td></tr>
         <tr><td>Max size per file</td><td class="def">Default 20 MB (1–100). Checked only when you add a file</td></tr>
@@ -2543,6 +2600,7 @@ ol.list li{padding-left:4px}
         <tr><td>Proposals</td><td><kbd>⇧⌘V</kbd></td><td class="def">Opens or closes the proposal inbox. Does nothing while the badge is hidden because there are no proposals</td></tr>
         <tr><td>Inbox</td><td><kbd>⌘L</kbd></td><td class="def">Opens or closes the inbox list. Does nothing when there is no Inbox badge</td></tr>
         <tr><td>Switch to Ideas · Switch to Workspace · Switch to Schedule</td><td><kbd>⌘1</kbd> · <kbd>⌘2</kbd> · <kbd>⌘3</kbd></td><td class="def">Same as clicking the Ideas, Workspace or Schedule tab in the header. After you save a schedule rule, going back to Workspace turns off Show all and shows only that rule's path tab</td></tr>
+        <tr><td>Switch to Timeline</td><td><kbd>⌘4</kbd></td><td class="def">Same as clicking the Timeline tab in the header. Does nothing while the Pro feature is unavailable</td></tr>
         <tr><td>Back</td><td><kbd>⌃←</kbd></td><td class="def">List-opened terminal → list. Reply → session history list. Otherwise closes the terminal list or session history. In other terminals the key goes to claude</td></tr>
         <tr><td>Forward</td><td><kbd>⌃→</kbd></td><td class="def">Reopens the screen you left with Back, as it was before you pressed Back: the list-opened terminal, the session history reply or the closed list. Press it as many times as you pressed Back to retrace them in order</td></tr>
       </tbody>

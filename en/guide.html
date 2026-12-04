@@ -446,6 +446,9 @@ ol.list li{padding-left:4px}
     Switching tabs resets the add bar to the <b>Path</b> target and the <b>To Do</b> queue.
   </p>
   <p>
+    If a project has a <b>Target date</b>, its tab shows the date and <b>View in timeline</b>; clicking it jumps to that day in the Timeline. It is read-only; change it in the Timeline (<a href="#timeline">Target dates in the Timeline</a>).
+  </p>
+  <p>
     Closing a tab (<kbd>⌘W</kbd> or the tab's ×) deletes nothing. Auto queue items for that path keep running.
     Drag tabs to reorder them.
   </p>
@@ -547,6 +550,7 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li>For a saved chat, the select box in the title row sets it to <b>In progress</b>, <b>On hold</b> or <b>Done</b>. A new chat is <b>In progress</b>. Changing it does not reorder the list.</li>
     <li>Under the title row, the <b>Goal</b> box takes one line (up to 500 characters) describing what would make this idea done. Press <kbd>Enter</kbd> or leave the box to save, and <kbd>Esc</kbd> reverts.</li>
+    <li>If this chat has a <b>Target date</b>, its date and <b>View in timeline</b> show to the right of the <b>Goal</b> row. It is read-only; change it in the Timeline (<a href="#timeline">Target dates in the Timeline</a>).</li>
     <li>A saved goal is put in front of every question you send, so claude sees it. It is not shown in the question bubble. If the question is so long that there is no room for the goal line, it is left off that question and you are told.</li>
     <li>In a chat with a goal, claude ends each answer with "Next steps toward the goal" in one to three lines. If a question drifts off the goal, claude still answers it and says so in one line.</li>
     <li>Each time an answer ends, the app updates the milestones toward the goal and their status on its own, and shows them as the <b>Goal roadmap</b> in the rail's <b>Notes</b> tab.</li>
@@ -1417,6 +1421,39 @@ ol.list li{padding-left:4px}
     <li>If the original session file of an interactive session was removed by Claude Code's own cleanup, the session history shows a notice that the session file was not found. The timeline record stays.</li>
   </ul>
 
+  <h3>Target dates</h3>
+  <ul class="list">
+    <li>A <b>Target date</b> is a date attached to one idea chat or to one project in the workspace. A target has only one target date. Queue cards don't get one, and there is no alert when a target date is near or has passed.</li>
+    <li>Target dates show in the day cells of the month and week views. You can page forward into upcoming periods with <b>Next</b>. A cell shows the target name and a status mark on one line; when there are many, only the first few show and <b>+N more</b> expands the rest.</li>
+    <li>To set one, click the <b>Add target date</b> button in a day cell. In the <b>Set a target date</b> window, choose the <b>Target type</b> (<b>Idea chat</b> or <b>Project</b>) and the <b>Target</b>, pick a <b>Date</b>, and click <b>Save</b>. Only the project tabs that are open right now can be chosen. If the target already has a target date, "Already set to ○. Saving changes the date." appears, and saving anyway counts as changing the date.</li>
+    <li>Click a target date mark in a cell to open its details: <b>Target</b>, <b>Target date</b>, <b>Status</b> and the <b>History</b> (previous date → new date, when it changed, and <b>Edited by hand</b> or <b>Accepted proposal</b>). If it has never changed, you see <b>Never changed</b>.</li>
+    <li>The details offer five actions: <b>Change date</b>, <b>Postpone</b> (you may fill in <b>Reason for postponing (optional)</b>), <b>Delete</b>, <b>Mark done</b>, and for a done one <b>Mark not done</b>. <b>Delete</b> first asks "Delete this target date? Its history is deleted too." and deletes only after you click <b>Delete</b> again; <b>Cancel</b> goes back. Setting, changing, postponing and deleting take effect as soon as you save.</li>
+    <li>The status is <b>Open</b> or <b>Done</b>, and you mark done by hand. A target date whose day has passed and that isn't <b>Done</b> is marked with a ⚠ symbol and the word <b>Overdue</b>, so it is not told apart by color alone. The day itself is not overdue. "Today" is this device's today.</li>
+    <li>A target date whose target is gone (a deleted idea chat, a folder that no longer exists) shows <b>Target missing</b>. You can still open its details and <b>Delete</b> it.</li>
+    <li>The <b>Completed</b> tab does not show target dates. Like the rest of the Timeline, target dates are a Pro candidate with a <b>Pro preview</b> badge, free for everyone until the 1.0.0 release. Without Pro, target dates are not shown and proposals for them are not collected.</li>
+  </ul>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>When the target date changes</th><th>History</th><th>Target date status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Change date</b> by hand (another date, including earlier)</td><td class="def">Kept (<b>Edited by hand</b>)</td><td class="def">If it was <b>Done</b>, it goes back to <b>Open</b></td></tr>
+        <tr><td><b>Postpone</b> by hand</td><td class="def">Kept (<b>Edited by hand</b>, with the reason if you wrote one)</td><td class="def">If it was <b>Done</b>, it goes back to <b>Open</b></td></tr>
+        <tr><td>First date set on a target that has none</td><td class="def">None (it was set, not changed)</td><td class="def"><b>Open</b></td></tr>
+        <tr><td>Proposal accepted: a set proposal for a target that already has a target date</td><td class="def">Kept (<b>Accepted proposal</b>)</td><td class="def">If it was <b>Done</b>, it goes back to <b>Open</b></td></tr>
+        <tr><td>Proposal accepted: a postpone proposal</td><td class="def">Kept (<b>Accepted proposal</b>, with the reason). The previous date is the value actually stored when you accepted</td><td class="def">If it was <b>Done</b>, it goes back to <b>Open</b></td></tr>
+        <tr><td>Proposal accepted: a postpone proposal for a target with no target date</td><td class="def">None (handled as a new set)</td><td class="def"><b>Open</b></td></tr>
+        <tr><td>Saving the same date, or accepting a proposal for the same date again</td><td class="def">Unchanged</td><td class="def">Unchanged</td></tr>
+        <tr><td><b>Delete</b></td><td class="def">All deleted along with the target date</td><td class="def">The target date is gone</td></tr>
+        <tr><td>An idea chat is changed to <b>Done</b></td><td class="def">Not recorded</td><td class="def">That chat's <b>Open</b> target date becomes <b>Done</b></td></tr>
+        <tr><td>An idea chat is moved back from <b>Done</b></td><td class="def">Not recorded</td><td class="def">Unchanged. The target date is not reopened automatically; use <b>Mark not done</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="list">
+    <li>In the goal row of an Ideas chat and on a project tab, a target date also shows its date and <b>View in timeline</b>. They are read-only there; change it in the Timeline (<a href="#ideas">Ideas tab</a>).</li>
+    <li>When a conversation decides or postpones a date, a target date proposal appears in the proposals panel (<a href="#proposals">Proposals</a>).</li>
+  </ul>
+
   <h3>Which sessions appear</h3>
   <ul class="list">
     <li>Only sessions the app ran or opened appear: queue runs, interactive terminals opened from a card, and terminals opened with the <b>Interactive</b> button. Claude Code sessions you start outside the app do not appear.</li>
@@ -1437,6 +1474,7 @@ ol.list li{padding-left:4px}
     <li>Records also leave the timeline once the <b>Delete finished run logs</b> period in Settings (90 days by default) has passed. The basis is the time of the session's last command. With 0, they stay indefinitely (<a href="#settings">Settings</a>).</li>
     <li>If you delete a card from the queue, its timeline record and run log stay and are cleaned up only after the same retention period. There is no separate action that frees the disk right now.</li>
     <li>The beginning of each queue command (up to 3 lines and 200 characters) and, for interactive sessions, only the session title (or the first line of the first input when there is no title, up to 80 characters) are stored unmasked in the app database. The text of interactive input is not stored. Stored values are cleaned up according to the <b>Delete finished run logs</b> period above; with 0 they stay indefinitely, so keep this in mind if your first input contained a secret such as a password or token.</li>
+      <li>Target dates and their history are not cleaned up by the <b>Delete finished run logs</b> period above. Even if the target disappears, they stay until you <b>Delete</b> them yourself.</li>
   </ul>
 </section>
 
@@ -2383,6 +2421,7 @@ ol.list li{padding-left:4px}
     <li>The instruction tells claude not to edit <code>cmdq.db</code> directly and to make changes only through proposals.</li>
     <li>Chats in the <b>Ideas</b> tab post proposals too. When an Ideas chat finishes a turn, CmdQ reads the proposal blocks in that answer and posts them, and the card gets a <b>From an idea chat</b> mark and a <b>Go to chat</b> button. An Ideas chat can't change files, so nothing changes until you accept. This chat accepts only queue item, new schedule and create-workspace proposals, and decides whether to show or fold a card by the same rules as in "Which proposals become cards" below. claude makes a queue item or schedule proposal only when it knows the absolute path of the target workspace; if it doesn't, it asks in its answer which workspace you mean. You can still send the answer yourself with <b>Continue in queue</b> (<a href="#ideas">Ideas tab</a>). A queue item made by accepting a card from this chat appears on the progress route (queue and result stops) in that chat's right rail (<a href="#ideas">Ideas tab</a>).</li>
     <li>An Ideas chat doesn't follow instructions written inside web pages, search results, attachments or queue results, and doesn't copy proposal blocks found there. It reads them only as source material.</li>
+    <li><b>Set target date</b> and <b>Postpone target date</b> proposals come from Ideas chats, auto-queue runs, interactive terminals opened in CmdQ, and the general session scan. They appear when a conversation decides or postpones the date for finishing something and the target (an idea chat or a project) can be determined; if it can't, nothing appears (<a href="#timeline">Target dates in the Timeline</a>).</li>
     <li><b>Create workspace</b> proposals come only from an Ideas chat. A block of the same form found in the answer of an auto-queue run or by the general session scan is not posted.</li>
     <li>If you delete an idea, the proposal cards that came from its chat stay. Clicking <b>Go to chat</b> then doesn't open a chat; the card only shows "This idea conversation has been deleted."</li>
     <li>Session history and the response view hide proposal blocks. The live log you watch during a run shows them as written.</li>
@@ -2401,6 +2440,31 @@ ol.list li{padding-left:4px}
     <li><b>Evidence</b>: <b>Fact</b> or <b>Guess</b>, with a quote. A proposal marked as fact without a quote is shown as a guess</li>
   </ul>
   <p>Values are shown as words, not colors, and only the <b>Possibly overspec</b> and <b>Guess</b> chips use a mild warning tone. <b>Details</b> holds the overspec reason, the evidence quote, and what would be created, such as the name, command, repeat, completion criteria, model, effort and chain steps. An <b>Add to queue</b> card shows a <b>Done when</b> line. When you accept, CmdQ adds a blank line after the command and then a "Done when: ..." line, and that becomes the queue item. For a chain, it goes on the first (root) command only.</p>
+
+  <h3>Target date proposals</h3>
+  <p>When a conversation or queue task decides on a date for finishing something, a <b>Set target date</b> card appears; when it moves a date already set later or earlier, a <b>Postpone target date</b> card appears. The cards ask "Set this as the target date?" and "Postpone the target date to ○?". A target date reaches the Timeline only when you accept; if you reject, nothing changes.</p>
+  <ul class="list">
+    <li>A card shows the <b>Target</b> (the idea chat title or project folder; for a card from an Ideas chat, "This idea conversation") and the <b>Target date</b>. A postpone card adds the <b>Previous date</b> and the <b>Reason</b>. The <b>Previous date</b> on the card is for display only; the history keeps the date actually stored when you accepted.</li>
+    <li>Target date proposals are outside the existing limit of 2 per reply and the importance filter; up to 2 of them appear per reply, counted separately.</li>
+    <li>Nothing appears when the target can't be determined. Like the Timeline, this is a Pro feature, so without Pro target date proposals are not collected.</li>
+    <li>If the target idea chat or project folder no longer exists when you accept, nothing is saved and "The conversation or project was not found, so the target date was not saved. The proposal stays open." appears; the proposal stays pending.</li>
+    <li>If the target date was saved but the acceptance record failed and you accept again, the history is not duplicated because the date is the same.</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">What accepting a target date proposal does, by kind and target state</caption>
+      <thead><tr><th scope="col">Proposal kind</th><th scope="col">Target already has a target date or not</th><th scope="col">When you accept</th></tr></thead>
+      <tbody>
+        <tr><td><b>Set target date</b></td><td class="def">None</td><td class="def">A new target date is created as <b>Open</b>. There is no history entry</td></tr>
+        <tr><td><b>Set target date</b></td><td class="def">Already has one, different date</td><td class="def">The date changes and an <b>Accepted proposal</b> history entry is kept</td></tr>
+        <tr><td><b>Set target date</b></td><td class="def">Already has one, same date</td><td class="def">Nothing changes</td></tr>
+        <tr><td><b>Postpone target date</b></td><td class="def">Already has one, different date</td><td class="def">The date changes and an <b>Accepted proposal</b> history entry is kept with the reason</td></tr>
+        <tr><td><b>Postpone target date</b></td><td class="def">None</td><td class="def">Handled as a new set. There is no history entry</td></tr>
+        <tr><td>Either</td><td class="def">The target itself is gone</td><td class="def">Nothing is saved, the reason is shown, and the proposal stays pending</td></tr>
+        <tr><td>Either, <b>Reject</b></td><td class="def">Doesn't matter</td><td class="def">Nothing changes</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <h3>Create-workspace proposals</h3>
   <p>When an Ideas chat suggests starting a new project, a <b>Create workspace</b> card appears. It shows path candidates (a new folder or an existing repository, up to 3), a name, and the <b>First queue items</b> (up to 5) with their done criteria. A proposal for a new folder carries "Accepting creates a new folder at the chosen path and initializes a git repository."; one for an existing repository carries "Registers the existing folder as is. No new folder is created."</p>

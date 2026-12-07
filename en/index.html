@@ -732,7 +732,7 @@ ol.list li{padding-left:4px}
     <div class="card">
       <p>
         If your project is split across repositories, like an app and its server, link them as modules. You still ask from one folder, and claude reads the linked modules' code too and lays out what has to change in each one.
-        claude doesn't edit the other modules itself. It posts a proposal for each one, and only the ones you accept become queue tasks in those modules. In a git repository they run as an <a href="#isolation">isolated run</a> by default, and a step that depends on another waits until that one finishes.
+        claude doesn't edit the other modules itself. It posts a proposal for each one, and only the ones you accept become queue tasks in those modules. In a git repository they run as an <a href="#isolation">isolated run</a> by default, and a step that depends on another waits until that one finishes. If a repository you haven't linked yet needs changes, the proposal still comes in. One click on the card links the two projects and accepts it.
         Linked modules show up one by one in the contents of the materials drawer (<code>⇧⌘M</code>). Pick one to see what it calls, what calls it, and how far each change you sent to other modules has got. If a step is stuck, that group comes first.
       </p>
     </div>

@@ -619,7 +619,8 @@ ol.list li{padding-left:4px}
       <ul class="list">
         <li>Click a name to open it: files in the default app, links in the browser. Only documents and images open directly. Anything else, like a folder or an executable, is only shown in Finder.</li>
         <li>A file that changed since you last opened it (or since it was added, if you never did) gets <b>Updated</b>. A file that isn't there gets <b>Missing</b>. CmdQ checks again when you open the chat, when an answer ends and when you come back to the tab, and every 30 seconds while an unfinished file item is on the list.</li>
-        <li>Tick the box in front of a row when you're done with it. Finished rows move down and are struck through. ✕ removes a row from the list.</li>
+        <li>The box in front of a row selects it for the queue. Select some rows and the header button becomes <b>Queue n selected →</b>; click it to open the queue compose screen with only those rows as context. Click <b>To queue →</b> with nothing selected to send every open row. Selections aren't saved and clear once the compose screen opens.</li>
+        <li>Click <b>✓</b> at the end of a row when you're done with it (click again to undo). Finished rows move down, are struck through, and can't be selected for the queue. ✕ removes a row from the list.</li>
         <li>The list is kept in <code>followups/followups.json</code> in the chat's folder.</li>
       </ul>
     </li>

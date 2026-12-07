@@ -642,7 +642,7 @@ ol.list li{padding-left:4px}
     </div>
     <div class="card">
       <p>
-        Turn routine work, like a morning build check, into a rule. At the time you set, the rule adds a task to the queue, and that task runs like any task you added yourself.
+        Turn routine work, like a morning build check, into a rule. It runs on its own at the time you set, and you check the results in the rule's run history. Scheduled runs stay out of your queue, so they never hold up the tasks you add yourself.
         A rule can also run right after your usage limit resets, or whenever a branch gets new commits.
       </p>
     </div>
@@ -720,6 +720,23 @@ ol.list li{padding-left:4px}
       </p>
     </div>
     <p class="more"><a href="guide.html#materials">Details →</a></p>
+  </div>
+</section>
+
+<!-- ══ Work across modules ═══════════════════════════ -->
+<section id="multi-module">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Work across modules</h2>
+    </div>
+    <div class="card">
+      <p>
+        If your project is split across repositories, like an app and its server, link them as modules. You still ask from one folder, and claude reads the linked modules' code too and lays out what has to change in each one.
+        claude doesn't edit the other modules itself. It posts a proposal for each one, and only the ones you accept become queue tasks in those modules. In a git repository they run as an <a href="#isolation">isolated run</a> by default, and a step that depends on another waits until that one finishes.
+        Linked modules show up one by one in the contents of the materials drawer (<code>⇧⌘M</code>). Pick one to see what it calls, what calls it, and how far each change you sent to other modules has got. If a step is stuck, that group comes first.
+      </p>
+    </div>
+    <p class="more"><a href="guide.html#multi-module">Details →</a></p>
   </div>
 </section>
 
@@ -848,6 +865,7 @@ ol.list li{padding-left:4px}
           <li>Checks for new versions, downloading release information only</li>
           <li>Opens links you add as materials or attachments in a built-in webview, and saves page text to the materials folder on your Mac when you ask (a crawl that starts from a public address doesn't follow links to private addresses)</li>
           <li>Only if you choose <b>Connect</b> when asked on first launch, points <code>statusLine</code> in <code>~/.claude/settings.json</code> to a wrapper that reads usage (your existing statusline display stays; <b>Later</b> leaves the file alone)</li>
+          <li>Writes a link file, <code>.cmdq/modules.json</code>, into each project you link to other modules, and keeps it out of commits with <code>.git/info/exclude</code>. If the project already has <code>.idea/modules.xml</code>, adds the linked modules there too. You can turn off either one in Settings.</li>
         </ul>
       </div>
       <div class="card">
@@ -873,7 +891,7 @@ ol.list li{padding-left:4px}
     <div class="grid2">
       <div class="card">
         <h3>No data is collected</h3>
-        <p>Everything stays in <code>~/Library/Application Support/com.doitasap.cmdq/</code>. Nothing is sent off your Mac or shared with third parties. See the <a href="../privacy.html">Privacy Policy (Korean)</a> for details.</p>
+        <p>CmdQ's own data stays in <code>~/Library/Application Support/com.doitasap.cmdq/</code>. Nothing is sent off your Mac or shared with third parties. When you link modules, CmdQ also writes the link list into those project folders (see "What the app does"). See the <a href="../privacy.html">Privacy Policy (Korean)</a> for details.</p>
       </div>
       <div class="card">
         <h3>Supported platforms</h3>

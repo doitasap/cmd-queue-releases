@@ -131,6 +131,14 @@ footer a{padding:0 8px;display:inline-flex;align-items:center;min-height:24px}
       이 내용도 사용자 컴퓨터 밖으로 보내지 않습니다.
     </p>
     <p style="margin-top:12px">
+      모듈을 서로 이은 프로젝트 폴더에는 연결 목록 파일 <code>.cmdq/modules.json</code>을 씁니다. git 메인 저장소 루트에만 쓰며
+      처음 만들 때 <code>.git/info/exclude</code>에 <code>/.cmdq/</code>를 넣어 커밋되지 않게 합니다. 그 프로젝트에 <code>.idea/modules.xml</code>이 이미 있으면
+      이은 모듈을 거기에도 넣습니다. 고치기 전 원본은 앱 데이터 폴더의 <code>idea-backups/</code>에 프로젝트마다 최근 5개까지 남깁니다.
+      연결 모듈이 있는 실행마다 연결 목록 사본을 앱 데이터 폴더의 <code>run-context/</code> 아래에 만들고 7일이 지나면 지웁니다.
+      두 파일 쓰기는 설정 › <b>데이터</b> 탭의 <b>연결 모듈</b> 구역에서 따로 끌 수 있습니다. 꺼도 이미 만든 파일은 지우지 않습니다.
+      이 파일들도 사용자 컴퓨터 밖으로 보내지 않습니다.
+    </p>
+    <p style="margin-top:12px">
       프로젝트에 추가한 MCP 서버는 저장 위치에 따라 둘 중 한 곳에 둡니다. 기본인 앱 저장소를 고르면 같은 데이터베이스에 서버 정의(이름·실행 명령·인자·URL·환경 변수 이름)만 저장합니다.
       프로젝트 <code>.mcp.json</code>을 고르면 앱이 그 파일의 <code>mcpServers</code>에 그 서버 항목 하나만 병합해 쓰고 다른 항목은 건드리지 않습니다.
       서버를 추가할 때 입력한 환경 변수 값과 원격 서버의 인증 헤더 값(API 키 등)은 어느 쪽이든 macOS 키체인에만 저장하고, 데이터베이스와 <code>.mcp.json</code>에는

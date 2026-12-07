@@ -383,6 +383,7 @@ ol.list li{padding-left:4px}
     <li><a href="#targets">Targets</a></li>
     <li><a href="#queues">Auto queue and To Do</a></li>
     <li><a href="#chain">Chains</a></li>
+    <li><a href="#card-relations">Card links and task splitting</a></li>
     <li><a href="#goals">Goal breakdown</a></li>
     <li><a href="#limits">Usage limits and auto-resume</a></li>
     <li><a href="#schedule">Recurring schedule</a></li>
@@ -974,6 +975,77 @@ ol.list li{padding-left:4px}
  ↳ /test
  ↳ Draft a commit message for these changes. Don't commit</div>
   <p style="margin-top:10px">If <code>/test</code> fails, the commit message step waits. Fix the tests (or re-run the child) and the last step follows.</p>
+</section>
+
+<!-- ══ Card links ══════════════════════════════════════ -->
+<section id="card-relations">
+  <h2>Card links and task splitting</h2>
+  <p>
+    Cards can be linked in several ways, but each link answers exactly one of four questions: <b>when</b> a card starts (run order), <b>which conversation</b> it continues (session), <b>where</b> it runs (working folder), and <b>what it is tracked with</b> (tracking).
+    Click a card's <b>Links n</b> chip to open the linked cards under it, grouped in that order.
+  </p>
+
+  <h3>Links at a glance</h3>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">Kinds of card links and how they affect runs</caption>
+      <thead><tr><th scope="col">Link</th><th scope="col">Axis</th><th scope="col">Created by</th><th scope="col">Effect on the run</th><th scope="col">Where the card shows it</th></tr></thead>
+      <tbody>
+        <tr><td><b>Chain child</b></td><td class="def">Order, conversation, folder</td><td class="def">Dragging right, an add-bar chain, a proposal with chain steps, a "continue after this session" proposal for an isolated session</td><td class="def">Starts after the parent and earlier children are Done, resumes the parent's session, and shares the parent's worktree if it is isolated (<a href="#chain">Chains</a>)</td><td class="def">Indented under the parent; <b>Run order</b> in the links panel</td></tr>
+        <tr><td><b>Same-session card</b></td><td class="def">Conversation</td><td class="def">Session-target cards, <b>Send to queue</b> in the Decision inbox, a "continue after this session" proposal for a non-isolated session</td><td class="def">Resumes that session and waits while another run holds it. Order follows queue position</td><td class="def">The folded <b>N more in session</b>; <b>Same conversation (session)</b> in the panel</td></tr>
+        <tr><td><b>Predecessor wait</b></td><td class="def">Order</td><td class="def">Goal branches (<a href="#goals">Goal breakdown</a>)</td><td class="def">Starts only after every listed card is Done and its isolated changes reached the original folder</td><td class="def"><b>Waiting on #n</b> chip; <b>Run order</b> in the panel</td></tr>
+        <tr><td><b>Bundle step</b></td><td class="def">Tracking (+ order)</td><td class="def">Accepting a queue-item proposal that carries a bundle key (changes in other modules, task splitting)</td><td class="def">The bundle itself doesn't affect runs. If the step lists <b>steps that must finish first</b>, it waits under the same rule as a predecessor wait</td><td class="def">🔗 bundle chip; <b>Bundle #n · x/y done</b> in the panel</td></tr>
+        <tr><td><b>Continuation</b></td><td class="def">Tracking</td><td class="def">A card created by accepting a proposal from another card</td><td class="def">None</td><td class="def"><code>→ #n</code> chip; <b>Continuations</b> in the panel</td></tr>
+        <tr><td><b>Isolated worktree</b></td><td class="def">Folder</td><td class="def">The card's isolation switch, or <b>Always isolate</b> for the path (<a href="#isolation">Isolated runs</a>)</td><td class="def">Runs in a worktree instead of the original folder; you then merge, discard or keep the result. Chain children share the root's worktree</td><td class="def">The result strip; <b>Working folder</b> in the panel</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Only a chain child spans all three run axes. If you only need order, use a predecessor wait or a bundle step; if you only want to track cards together, use a bundle. In this guide, "bundle" means only the 🔗 bundle.</p>
+
+  <h3>The links panel</h3>
+  <ul class="list">
+    <li>A card gets a <b>Links n</b> chip only when it has linked cards or bundle-step proposals not accepted yet. n counts linked cards plus those proposals. Running isolated on its own doesn't add the chip.</li>
+    <li>Click the chip to open the panel under the card; click again to close it. It stays open while the app runs, even when the queue list redraws.</li>
+    <li>The panel shows <b>Run order</b> (Must finish first / Runs after this card), <b>Same conversation (session)</b>, <b>Working folder</b>, <b>Bundle #n · x/y done</b> and <b>Continuations</b>, in that order. Parts with nothing to show are hidden.</li>
+    <li>Each card row shows its number, the first line of its command and its state. Click it to jump to that card. Cards removed from the list show <b>not in the list</b>.</li>
+    <li>The bundle part lists every step in the order they must finish, and this card's step is marked <b>This card</b>. A step not accepted yet shows <b>Proposal — not accepted yet</b>.</li>
+    <li>A step on hold shows <b>Proposal — on hold</b>. New proposals appear the next time the queue list redraws.</li>
+  </ul>
+
+  <h3>When a card must wait for others</h3>
+  <p>Predecessor waits and bundle steps wait under the same rule and show the same reasons. A card starts only when the earlier card is Done and its isolated changes are absent, merged into the original folder, or empty. That way a later step starts only after an earlier step's changes, made in its own worktree of the same folder, are in the original folder.</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">Wait reasons and how to release them</caption>
+      <thead><tr><th scope="col">Reason on the chip</th><th scope="col">Meaning</th><th scope="col">To release</th></tr></thead>
+      <tbody>
+        <tr><td><b>not finished yet</b></td><td class="def">The earlier card is queued, running or waiting for reset</td><td class="def">It clears by itself</td></tr>
+        <tr><td><b>in To Do</b></td><td class="def">The earlier card is in To Do and won't run by itself</td><td class="def">Move it to the auto queue or run it to completion</td></tr>
+        <tr><td><b>merge pending</b></td><td class="def">The earlier card finished, but its isolated changes aren't merged into the original folder yet</td><td class="def">If the waiting card is in the auto queue, it's merged automatically; if that's blocked, a Decisions card asks you. If the waiting card is in To Do, merge from the earlier card's result strip</td></tr>
+        <tr><td><b>blocked by a merge conflict</b></td><td class="def">Merging the earlier card's changes stopped on a conflict</td><td class="def">Resolve the conflict and merge</td></tr>
+        <tr><td><b>blocked, changes discarded or kept</b></td><td class="def">The earlier card's changes were discarded or left on their branch</td><td class="def">It won't clear by itself. Delete the waiting card. A bundle step can also be started with <b>Run now (manual)</b></td></tr>
+        <tr><td><b>blocked by a failure</b></td><td class="def">The earlier card ended with an error</td><td class="def">Re-run it to completion</td></tr>
+        <tr><td><b>deleted</b></td><td class="def">A predecessor-wait card was deleted. Bundle steps don't wait when the earlier step's card is missing, so they never show this reason</td><td class="def">It won't clear by itself. Delete the waiting card (<b>Run now (manual)</b> is refused)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Run now (manual)</b> ignores bundle-step predecessors, as before. For goal-branch predecessor waits it still refuses to start.</p>
+
+  <h3 id="task-split">Task splitting on regular cards</h3>
+  <p>When a queue card gets a change request too large to finish in one go, claude splits the work into stages and posts them as proposals you can track from this card. The guidance is part of the bundle-key note added to the end of the run's instructions.</p>
+  <ol class="list">
+    <li>This card's run is the analysis stage. It reads the code, decides the parts and their order, and first finishes any part the others depend on.</li>
+    <li>Work that must continue right away in the same conversation, or that builds on earlier changes in sequence, goes into one proposal marked <b>↪ after #N</b> (continue after this session) as chain steps. Accepting it continues this card's session after it (<a href="#proposals">Proposals</a>).</li>
+    <li>Work that can run on its own arrives as one queue-item proposal per part, carrying the bundle key. Its target is the same working folder, and this card is the bundle's <code>origin</code> step. Accepting puts it in the auto queue in an isolated work folder by default; if it lists steps that must finish first, it waits under the rule above. Steps that don't depend on each other run together, within the auto queue's concurrency setting.</li>
+    <li>Follow the stages and proposals with this card's <b>Links n</b> chip and its 🔗 bundle chip.</li>
+  </ol>
+  <ul class="list">
+    <li>Analysis, review and small requests aren't split.</li>
+    <li>Proposals enter the queue only after you accept them. Nothing runs before that.</li>
+    <li>The guidance is added only when a card that is not a chain child, a bundle step, a goal step or a scheduled-rule run starts a new session. That stops a bundle from opening another bundle, a goal step from being split again, and each scheduled run from posting the same split proposals. Resumed sessions and interactive terminals don't get it.</li>
+    <li>Proposals with a bundle key follow the 9-per-reply cap; a "continue after this session" proposal follows the general cap of 2 per reply.</li>
+    <li>When an isolated earlier step (including <code>origin</code>) finishes and a card waiting on it is in the auto queue, its result is merged into the original folder automatically, as for goal branches, and then the later step starts. If the merge is blocked by a conflict, uncommitted changes in the original folder or a detached HEAD, or can't run for more than an hour, a merge-wait card appears in Decisions and the later step waits (the same card as in "Running and progress" under <a href="#goals">Goals</a>). <b>Abort goal</b> on that card is refused because the step isn't part of a goal. The last step, which nothing waits on, isn't merged automatically; merge it from its result strip.</li>
+  </ul>
 </section>
 
 <!-- ══ Goals ═══════════════════════════════════════════ -->
@@ -1883,9 +1955,9 @@ ol.list li{padding-left:4px}
     <li>By default, accepting creates a new branch and worktree in the target module and puts the item in the <b>Auto queue</b>. It follows the same rules as <a href="#isolation">Isolated runs</a>, so the branch is named <code>cmdq/item-&lt;id&gt;</code>. If you turn off <b>Run isolated (separate work folder)</b> on the card before accepting, it runs directly in the target module's folder without isolation. You can accept even when the target module isn't open as a tab, but only when it is a <b>linked module of the project that made the original request</b> (one listed in the block) or that project itself. For any other path, <b>Accept</b> is off if it's outside the open tabs, as for other queue item proposals; inside an open tab it goes in as a plain queue item with no isolation or bundle. Proposal content can be steered by instructions planted in repository files, so this keeps an unattended, permission-skipping run from landing in an arbitrary repository. The app checks again when it links the item and, if the check fails, removes the item it created and shows an error. A path that isn't absolute or whose folder is missing also turns <b>Accept</b> off.</li>
     <li>Cards in a project with no linked modules also get a one-line bundle key note when they run, so a single card that finds changes needed in a repository outside its working path proposes them in the same form. When the target is not a linked module of the original request's project, the card shows <b>Link and bundle</b>. Clicking it links the two projects as linked modules, then accepts the proposal as above (isolated, bundled, auto queue). The link is made only when you click this button, and the card shows <b>Projects to link</b> first. Nothing is linked and an error appears if the proposing session differs from the original request card's session, or if the target is not a git repository, or is the root, the home folder, an isolated worktree, or a folder above or inside the original project. The link stays even if accepting fails; you can unlink it from the linked module's section in Materials.</li>
     <li>Only bundle keys in the form a run hands out (<code>item-&lt;id&gt;</code>, <code>term-&lt;id&gt;</code>) make a proposal a cross-module one. The original request's card is marked as the bundle's <code>origin</code> step only when the proposal came from that card's session.</li>
-    <li>An item with predecessor steps doesn't start in the auto queue until every queue item for those steps is <b>Done</b>, and its card shows <b>⏳ (step name) waiting</b>. If a predecessor's proposal hasn't been accepted, so no item exists yet, the item doesn't wait; the proposal card says "proposal not accepted yet — this will not wait for it". If order matters, accept the predecessor proposals first.</li>
+    <li>An item with predecessor steps doesn't start in the auto queue until every queue item for those steps is <b>Done</b> and its isolated changes (if any) were merged into the original folder or had no changes. Until then its card shows <b>⏳ (step name) waiting</b>. If a predecessor's proposal hasn't been accepted, so no item exists yet, the item doesn't wait; the proposal card says "proposal not accepted yet — this will not wait for it". If order matters, accept the predecessor proposals first.</li>
     <li>If proposals would make steps wait on each other (a cycle), the offending predecessor is dropped when the item is linked, so neither gets stuck.</li>
-    <li>If a predecessor's item is in <b>To Do</b>, the later item keeps waiting to preserve the order, and the chip and proposal card show <b>predecessor in To Do</b>. Move that item to the auto queue or run it; once it's done, the later item starts. If a predecessor ends with an error, the chip shows <b>predecessor failed</b> and its tooltip explains that re-running that item to completion or deleting it releases the wait.</li>
+    <li>If a predecessor's item is in <b>To Do</b>, the later item keeps waiting to preserve the order, and the chip shows <b>Predecessor (step name): in To Do</b> and the proposal card shows <b>in To Do</b>. Move that item to the auto queue or run it; once it's done, the later item starts. If a predecessor ends with an error the chip shows <b>blocked by a failure</b>; if it finished but its isolated changes weren't merged it shows <b>merge pending</b>, <b>blocked by a merge conflict</b> or <b>blocked, changes discarded or kept</b>. The tooltip says how to release the wait. The wait rule and reasons are the same as for goal branches (<a href="#card-relations">Card links and task splitting</a>).</li>
     <li>Cards from the same request carry a 🔗 bundle chip. Click it to show only that bundle's cards, with a <b>Showing bundle … only</b> line above; click the chip again or press <b>Clear bundle view</b> to clear it. The original request's card belongs to the same bundle.</li>
   </ul>
   <div class="table-wrap">
@@ -1897,6 +1969,7 @@ ol.list li{padding-left:4px}
         <tr><td>The target module isn't a git repository</td><td class="def">The card's <b>Run isolated</b> toggle is off and locked, with the reason shown. Accepting runs it in the target module's folder without isolation. If CmdQ couldn't check ahead whether isolation is available, the item goes in isolated. Then, if no worktree can be created, an error appears under the Accept button and no item is created</td></tr>
         <tr><td>A predecessor item failed</td><td class="def">It isn't Done, so later items keep waiting. Re-run the predecessor until it finishes, or delete it, to release the wait</td></tr>
         <tr><td>A predecessor item is in To Do</td><td class="def">The later item keeps waiting to preserve the order. Move the predecessor to the auto queue or run it</td></tr>
+        <tr><td>A predecessor item finished but its isolated changes weren't merged</td><td class="def">With merge pending or a conflict it waits until you merge; if the changes were discarded or kept on their branch it never clears by itself. Merge the predecessor's changes or delete the later item</td></tr>
         <tr><td>Changes in the workspace that made the request</td><td class="def">They apply right away in that run and can't wait for other modules' steps. For example, if a consumer workspace asks for an API change in a provider module, the consumer side may stay broken until the provider step finishes</td></tr>
         <tr><td>A predecessor's proposal isn't accepted</td><td class="def">No item exists for that step yet, so nothing waits. If you accept a later step first, it can start ahead of the order</td></tr>
       </tbody>

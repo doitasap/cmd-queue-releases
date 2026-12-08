@@ -749,6 +749,17 @@ ol.list li{padding-left:4px}
     <li>After three failed sends, follow-up turns off for that answer. If the question it sent ran into a usage limit, CmdQ sends it again at the reset time or in 5 minutes, whichever is later.</li>
   </ul>
 
+  <h3 id="ideas-branch">Side chats</h3>
+  <ul class="list">
+    <li>A side chat branches off an answer or a goal in a chat and continues on its own. It has its own claude session, so the main chat takes the next question right away while the side chat waits for results or discusses the goal.</li>
+    <li>An answer that is waiting for results shows <b>Wait in a side chat</b>. Click it to create that answer's side chat; the main chat then doesn't follow up with those results. When all the queue results are back, the side chat attaches them and asks for you. It sends while the app is open, even if you are looking at another chat.</li>
+    <li>An answer moved to a side chat shows a line such as "Waiting for results in a side chat" or "Follow-up asked in the side chat" with <b>Open side chat</b>. After three failed sends the wait stops and you are told.</li>
+    <li><b>Chat about this goal</b> on the goal tracking screen opens or creates that goal's side chat. The goal text, steps and step results are attached before the first question as reference. The button stays off until the chat opens.</li>
+    <li>The follow-up sent when a goal ends goes to that goal's side chat by default. Set <code>idea.goal_follow_target</code> to <code>main</code> in the settings file to send it to the main chat as before.</li>
+    <li>In the chat list on the left, a side chat appears right below its parent chat as a line indented with ⑂. The Answering mark, status dot, rename and delete work as on chat lines. <b>← Main chat</b> at the top of a side chat goes back to the parent. The target picker of the target date window also lists side chats under their parent with ⑂.</li>
+    <li>Deleting a main chat keeps its side chats as top-level chats. Deleting a chat also closes the side chat waits tied to it, and nothing is sent to a deleted side chat again.</li>
+  </ul>
+
   <h3>Putting results in the next question</h3>
   <ul class="list">
     <li>Finished and failed items on the Results stop of the rail have a check box, and hovering shows <b>Add to the next question's context</b>. You can't check waiting or running items or a <b>Deleted item</b>.</li>

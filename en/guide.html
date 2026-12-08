@@ -374,9 +374,10 @@ ol.list li{padding-left:4px}
 
 <div class="wrap doc">
 
-<nav class="toc" aria-label="Manual contents">
+<nav class="toc" id="toc" aria-label="Manual contents">
   <p class="toc-title">Contents</p>
   <ol>
+    <li><a href="#start">Install and first run</a></li>
     <li><a href="#layout">The window</a></li>
     <li><a href="#ideas">Ideas tab</a></li>
     <li><a href="#add">Adding tasks</a></li>
@@ -402,6 +403,7 @@ ol.list li{padding-left:4px}
     <li><a href="#shortcuts">Shortcuts</a></li>
     <li><a href="#config-toml">config.toml</a></li>
     <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#policy">How the app works and privacy</a></li>
   </ol>
 </nav>
 
@@ -411,12 +413,37 @@ ol.list li{padding-left:4px}
   <h1>CmdQ user manual</h1>
   <p>
     This manual covers the current version of CmdQ. Names in bold match the English UI.
-    New to CmdQ? Install it first with <a href="./#start">Get started</a> on the home page.
+    New to CmdQ? Start with <a href="#start">Install and first run</a>.
   </p>
   <div class="callout warn">
     <p>Queued tasks run Claude Code with --dangerously-skip-permissions. Claude Code will read, write, and delete files and run commands in the target folder without asking you first. Review what you queue, keep your work under version control, and use this app only on folders you are willing to let it change. You are responsible for the results of the tasks you run.</p>
   </div>
 </div>
+
+<!-- ══ Install and first run ══════════════════════════ -->
+<section id="start">
+  <div class="sec-head"><h2>Install and first run</h2></div>
+  <p>Already installed the Claude Code CLI and logged in? Skip to <a href="#start-app">Install CmdQ and open it</a>. CmdQ supports <b>macOS 12 or later</b>.</p>
+
+  <h3 id="start-cli">Install the Claude Code CLI and log in</h3>
+  <p>CmdQ runs the official Claude Code CLI installed on your Mac. Install it with one of these commands.</p>
+  <ul class="list">
+    <li><code>curl -fsSL https://claude.ai/install.sh | bash</code></li>
+    <li><code>brew install --cask claude-code</code></li>
+    <li><code>npm install -g @anthropic-ai/claude-code</code></li>
+  </ul>
+  <p>Check that <code>claude --version</code> prints a version number. Then run <code>claude</code> once and log in with your Claude account. Without a login, queued tasks don't run and usage isn't shown.</p>
+
+  <h3 id="start-app">Install CmdQ and open it</h3>
+  <p>Move CmdQ from the DMG to Applications and open it. On first launch you'll see the permission notice at the top of this page. The queue and terminals stay off until you click <b>Agree and start</b>.</p>
+  <p>If macOS says the app is damaged or can't verify the developer, see <a href="#trouble">Troubleshooting</a>.</p>
+
+  <h3 id="start-first-task">Add your first task</h3>
+  <p>CmdQ opens on the <b>Ideas</b> tab. Switch to <b>Workspace</b> in the header, then click <b>+ Folder</b> to open a project tab and type a command. <b>Enter</b> adds it to To Do, and <b>⌘Enter</b> adds it to the auto queue. Type <code>/</code> to pick one of your skills. <a href="#add">Adding tasks</a> covers the rest.</p>
+
+  <h3 id="start-extensions">How CmdQ fits with Claude Code extensions</h3>
+  <p>Claude Code's own extensions, such as hooks and plugins, work inside a running session. Restarting a session that stopped at a limit, ordering work across projects, and showing remaining usage and progress in the menu bar all happen outside the session. That is the part CmdQ handles. It works alongside those extensions and doesn't replace them.</p>
+</section>
 
 <!-- ══ The window ══════════════════════════════════════ -->
 <section id="layout">
@@ -1004,7 +1031,8 @@ ol.list li{padding-left:4px}
   <p>
     Cards can be linked in several ways, but each link answers exactly one of four questions: <b>when</b> a card starts (run order), <b>which conversation</b> it continues (session), <b>where</b> it runs (working folder), and <b>what it is tracked with</b> (tracking).
     Hover over a card's <b>Links n</b> chip to see the linked cards, grouped in that order, in a panel floating beside the card. The card itself does not grow.
-    Click the chip to pin the panel so it stays when the pointer leaves; click the chip again, click outside or press Esc to close it. Click a card row in the panel to jump to that card.
+    Moving keyboard focus to the chip also opens the panel; press ↓ to enter its first card row. The panel closes when the pointer leaves the chip and the panel, when you click outside, or when you press Esc. Click a card row in the panel to jump to that card.
+    Click the chip to show only that card and its linked cards in the queue, like the 🔗 bundle chip. Cards are gathered regardless of the open tabs, and <b>Showing cards linked to #N only</b> appears at the top with a <b>Clear relation view</b> button. Click the chip again or the clear button to go back. The bundle view and the relation view are never on at the same time.
   </p>
 
   <h3>Links at a glance</h3>
@@ -2916,6 +2944,37 @@ ol.list li{padding-left:4px}
     </table>
   </div>
   <p style="margin-top:14px">Still stuck? Choose <b>Report a bug</b> in the menu bar menu.</p>
+</section>
+
+<!-- ══ How the app works and privacy ═══════════════════ -->
+<section id="policy">
+  <div class="sec-head"><h2>How the app works and privacy</h2></div>
+  <p>To comply with Anthropic's third-party policy, this section describes how CmdQ works.</p>
+
+  <h3 id="policy-does">What the app does</h3>
+  <ul class="list">
+    <li><b>Runs the official Claude Code CLI installed on your computer</b></li>
+    <li>Schedules and orders tasks across your projects</li>
+    <li>Checks for new versions, downloading release information only</li>
+    <li>Opens links you add as materials or attachments in a built-in webview, and saves page text to the materials folder on your Mac when you ask (a crawl that starts from a public address doesn't follow links to private addresses)</li>
+    <li>Only if you choose <b>Connect</b> when asked on first launch, points <code>statusLine</code> in <code>~/.claude/settings.json</code> to a wrapper that reads usage (your existing statusline display stays; <b>Later</b> leaves the file alone; see <a href="#limits">Usage limits and auto-resume</a>)</li>
+    <li>Writes a link file, <code>.cmdq/modules.json</code>, into each project you link to other modules, and keeps it out of commits with <code>.git/info/exclude</code>. If the project already has <code>.idea/modules.xml</code>, adds the linked modules there too. You can turn off either one in Settings (<a href="#multi-module-files">Link files and IntelliJ</a>).</li>
+  </ul>
+
+  <h3 id="policy-does-not">What the app doesn't do</h3>
+  <ul class="list">
+    <li>Access, store, or send credentials (OAuth tokens, API keys)</li>
+    <li>Send usage history, task content, or any user data anywhere</li>
+    <li>Collect or analyze your data elsewhere (the insights report is built on your Mac only)</li>
+  </ul>
+  <p>Authentication and Claude calls are all <b>handled by the official Claude Code CLI</b>. The only network requests CmdQ makes itself are the update check and fetching links you added, through the webview. Beyond that, it only decides when and in what order to run the CLI.</p>
+
+  <h3 id="privacy">Privacy and supported platforms</h3>
+  <p>No data is collected. CmdQ's own data stays in <code>~/Library/Application Support/com.doitasap.cmdq/</code>. Nothing is sent off your Mac or shared with third parties. When you link modules, CmdQ also writes the link list into those project folders (see "What the app does"). See the <a href="../privacy.html">Privacy Policy (Korean)</a> for details.</p>
+  <p>CmdQ supports macOS 12 or later. For Windows or Linux support, let us know in a <a href="https://github.com/doitasap/cmd-queue-releases/issues/new/choose">GitHub issue</a>.</p>
+
+  <h3 id="sponsor">Sponsor</h3>
+  <p>If CmdQ helps your work, you can support its developer through <a href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">GitHub Sponsors</a>. <b>Help &amp; Support ▸ Sponsor…</b> in the menu bar menu opens the same page. Sponsorships go toward building and maintaining CmdQ.</p>
 </section>
 
 </main>

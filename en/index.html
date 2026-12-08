@@ -4,930 +4,447 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CmdQ — A per-path command queue for Claude Code</title>
-<meta name="description" content="One queue instead of a pile of claude windows. CmdQ is a macOS app that queues Claude Code tasks by project path. Tasks in the same path run in order, different paths run side by side, and work that hits the usage limit resumes when the limit resets.">
+<meta name="description" content="One queue instead of a pile of claude windows. CmdQ is a macOS app that lines up Claude Code tasks across projects. Different projects run side by side, tasks in the same project run in order, and a task that hits the usage limit continues in the same session after the reset.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://doitasap.github.io/cmd-queue-releases/en/">
 <link rel="alternate" hreflang="ko" href="https://doitasap.github.io/cmd-queue-releases/">
 <link rel="alternate" hreflang="en" href="https://doitasap.github.io/cmd-queue-releases/en/">
 <link rel="alternate" hreflang="x-default" href="https://doitasap.github.io/cmd-queue-releases/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CmdQ: one queue instead of a pile of claude windows">
+<meta property="og:description" content="A macOS app that queues Claude Code tasks and continues work that hits the usage limit in the same session after the reset">
+<meta property="og:url" content="https://doitasap.github.io/cmd-queue-releases/en/">
+<meta property="og:image" content="https://doitasap.github.io/cmd-queue-releases/assets/landing/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/cmdq-icon.png">
 <style>
-/* ── 토큰: 라이트 기본 ───────────────────────────────── */
+/* ── 토큰: 값은 02-design-system.md 표와 같다. 16진수는 이 정의 블록에만 둔다 ── */
 :root{
   --bg:#F4F6F9; --surface:#FFFFFF; --elevated:#FFFFFF; --border:#E2E7EF;
-  --text:#1B2430; --text-dim:#5C6675; --muted:#626D7D; --accent:#A8482A; --on-accent:#FFFFFF;
+  --text:#1B2430; --text-dim:#5C6675; --muted:#93A0B2; --accent:#C25E38;
   --run:#16A34A; --wait:#D08700; --queue:#64748B; --done:#94A3B8; --error:#DC2626;
-  --shadow:0 1px 2px rgba(27,36,48,.06),0 4px 16px rgba(27,36,48,.05);
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --on-accent:var(--surface);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0E1116; --surface:#171B22; --elevated:#1E242D; --border:#262D38;
-    --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#8B95A5; --accent:#E0805B; --on-accent:#14181F;
+    --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#5C6675; --accent:#E0805B;
     --run:#4ADE80; --wait:#F5B544; --queue:#7C8AA5; --done:#556072; --error:#F87171;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3);
+    --on-accent:var(--bg);
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1116; --surface:#171B22; --elevated:#1E242D; --border:#262D38;
-  --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#8B95A5; --accent:#E0805B; --on-accent:#14181F;
+  --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#5C6675; --accent:#E0805B;
   --run:#4ADE80; --wait:#F5B544; --queue:#7C8AA5; --done:#556072; --error:#F87171;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3);
+  --on-accent:var(--bg);
 }
-:root[data-theme="light"]{
-  --bg:#F4F6F9; --surface:#FFFFFF; --elevated:#FFFFFF; --border:#E2E7EF;
-  --text:#1B2430; --text-dim:#5C6675; --muted:#626D7D; --accent:#A8482A; --on-accent:#FFFFFF;
-  --run:#16A34A; --wait:#D08700; --queue:#64748B; --done:#94A3B8; --error:#DC2626;
-  --shadow:0 1px 2px rgba(27,36,48,.06),0 4px 16px rgba(27,36,48,.05);
+/* ── 간격·글꼴: 4 기준 단계(4/8/12/16/24/32)와 그 배수만 쓴다 ── */
+:root{
+  --space-section:calc(32px * 3);
+  --space-support:calc(32px * 2);
+  --sans:Pretendard,-apple-system,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;
+  --lift:0 1px 0 var(--border);
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-/* 고정 상단바에 가리지 않게 앵커 대상 위에 여백을 둔다 */
-[id]{scroll-margin-top:72px}
-body{
-  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  background:var(--bg); color:var(--text); line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
+/* 고정 상단 막대에 가리지 않게 앵커 위에 여백을 둔다 */
+[id]{scroll-margin-top:96px}
+body{font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+/* 라이트 테마 액센트는 글자 대비가 모자라 링크 글자는 본문색, 밑줄만 액센트로 둔다 */
+a{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 code,kbd{font-family:var(--mono);font-size:.92em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-
-/* ── 상단 바 ─────────────────────────────────────────── */
-.topbar{
-  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
-}
-.topbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
-.brand{display:inline-flex;align-items:center;font-weight:700;letter-spacing:-.01em;font-size:15px;flex-shrink:0}
-.brand-mark{display:block;flex-shrink:0;margin-right:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .brand-q{color:var(--accent)}
-.topnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.brand-mark{margin-right:8px}
+
+/* ── 상단 막대 ─────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;font-weight:700;font-size:16px;flex-shrink:0}
+.topnav{display:flex;gap:4px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .topnav::-webkit-scrollbar{display:none}
-.topnav a{
-  color:var(--text-dim);font-size:13.5px;padding:8px 10px;border-radius:8px;
-  white-space:nowrap;min-height:32px;display:flex;align-items:center;
-}
-.topnav a:hover{background:var(--surface);color:var(--text);text-decoration:none}
-/* 현재 메뉴는 색만으로 구분하지 않고 굵기와 밑줄을 함께 쓴다 */
-.topnav a[aria-current]{color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent);border-radius:8px 8px 0 0}
-.lang{
-  color:var(--text-dim);font-size:13.5px;padding:8px 10px;border-radius:8px;
-  white-space:nowrap;min-height:36px;display:flex;align-items:center;flex-shrink:0;
-}
-.lang:hover{background:var(--surface);color:var(--text);text-decoration:none}
-.docs-link{
-  color:var(--text-dim);font-size:13.5px;padding:8px 10px;border-radius:8px;
-  white-space:nowrap;min-height:36px;display:flex;align-items:center;flex-shrink:0;
-}
-.docs-link:hover{background:var(--surface);color:var(--text);text-decoration:none}
-.more{margin-top:14px;font-size:14px}
-.tbtn{
-  background:var(--surface);border:1px solid var(--border);color:var(--text-dim);
-  min-width:36px;min-height:36px;border-radius:9px;cursor:pointer;font-size:14px;
-  display:grid;place-items:center;flex-shrink:0;transition:border-color .15s,color .15s;
-}
-.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.topnav a{color:var(--text-dim);font-size:15px;font-weight:500;padding:4px 12px;border-radius:8px;white-space:nowrap;text-decoration:none;min-height:32px;display:flex;align-items:center}
+.topnav a:hover{color:var(--text);background:var(--surface)}
+.tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang{color:var(--text-dim);font-size:15px;font-weight:500;padding:4px 8px;border-radius:8px;text-decoration:none;min-height:32px;display:flex;align-items:center}
+.lang:hover{color:var(--text);background:var(--surface)}
+.tbtn{background:var(--surface);border:1px solid var(--border);color:var(--text-dim);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:grid;place-items:center}
+.tbtn:hover{color:var(--text);border-color:var(--accent)}
+.btn-sm{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px;padding:4px 12px;border-radius:8px;text-decoration:none;min-height:32px;display:flex;align-items:center;white-space:nowrap}
 
-/* ── Hero ───────────────────────────────────────────── */
-.hero{padding:64px 0 56px;border-bottom:1px solid var(--border)}
-.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
+/* ── 버튼 ───────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:8px;border:1px solid transparent;text-decoration:none;cursor:pointer}
+/* 라이트 테마에서 액센트 바탕 위 글자는 큰 글자(19px 이상 굵게)일 때만 대비 기준을 넘는다 */
+.btn-primary{background:var(--accent);color:var(--on-accent);font-size:19px;font-weight:700}
+.btn-primary:hover{opacity:.9}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text);font-size:16px;font-weight:600}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-outline{background:transparent;border-color:var(--accent);color:var(--text);font-size:16px;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.more{display:inline-block;margin-top:12px;font-size:15px}
+
+/* ── 섹션 공통 ─────────────────────────────────────── */
+main>section{padding:var(--space-section) 0}
+.band{background:var(--surface)}
+.sec-head{max-width:760px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(20px,3vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.sec-head p{color:var(--text-dim);margin-top:8px}
+.card{background:var(--surface);border-radius:12px;box-shadow:var(--lift);padding:24px}
+
+/* ── 히어로 ─────────────────────────────────────────── */
+.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:center}
 .hero-grid>*{min-width:0}
-.hero-app{display:flex;align-items:center;gap:14px;margin:0 0 22px -7px}
-.hero-icon{display:block;flex-shrink:0}
-.hero-app-name{font-size:24px;font-weight:750;letter-spacing:-.01em;line-height:1.1}
-.hero-app-meta{font-size:13px;color:var(--text-dim);margin-top:4px}
-h1{font-size:clamp(30px,4.6vw,46px);line-height:1.2;letter-spacing:-.02em;font-weight:750}
-.lede{font-size:clamp(15px,2vw,17.5px);color:var(--text-dim);margin-top:16px;max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;
-  min-height:44px;border:1px solid transparent;cursor:pointer;transition:opacity .15s,border-color .15s;
-}
-.btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{opacity:.9;text-decoration:none}
-.btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-.req{margin-top:16px;font-size:13.5px;color:var(--muted)}
-.req code{color:var(--text-dim)}
+.eyebrow{color:var(--text-dim);font-size:15px;font-weight:600;margin-bottom:16px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.lede{font-size:18px;line-height:1.6;color:var(--text-dim);margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.req{margin-top:16px;font-size:14px;color:var(--text-dim)}
+.shot{display:block;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
 
-/* ── 앱 목업 ─────────────────────────────────────────── */
-.mock{
-  background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  box-shadow:var(--shadow);overflow:hidden;font-size:12.5px;
-}
-.mock-bar{
-  display:flex;align-items:center;gap:6px;padding:10px 12px;
-  border-bottom:1px solid var(--border);background:var(--elevated);
-}
-.mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--border);display:block}
-.mock-bar span{margin-left:8px;color:var(--muted);font-size:11.5px}
-.mock-head{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border)}
-.ring{
-  width:52px;height:52px;border-radius:50%;flex-shrink:0;
-  background:conic-gradient(var(--accent) 0 62%,var(--border) 62% 100%);
-  display:grid;place-items:center;
-}
-.ring b{
-  width:38px;height:38px;border-radius:50%;background:var(--surface);
-  display:grid;place-items:center;font-size:11.5px;font-weight:700;font-family:var(--mono);
-}
-.mock-head dl dt{font-size:11px;color:var(--muted)}
-.mock-head dl dd{font-size:13px;font-family:var(--mono);color:var(--text)}
-.mock-head dl+dl{margin-top:6px}
-.mock-sec{padding:10px 16px 4px;font-size:11px;color:var(--muted);letter-spacing:.03em}
-.mock-row{
-  display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;
-  padding:9px 16px;border-top:1px solid var(--border);
-}
-.mock-row:first-of-type{border-top:none}
-.n{
-  width:20px;height:20px;border-radius:50%;border:1px solid var(--border);
-  display:grid;place-items:center;font-size:10.5px;color:var(--muted);font-family:var(--mono);
-}
-.mock-row p{min-width:0;font-family:var(--mono);font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mock-row small{display:block;color:var(--muted);font-size:10.5px;font-family:var(--mono)}
-.sub{padding-left:38px !important}
-.sub p::before{content:"↳ ";color:var(--muted)}
+/* ── 핵심 가치 ─────────────────────────────────────── */
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.values .card{display:flex;flex-direction:column;gap:8px}
+.values svg{color:var(--accent);width:24px;height:24px}
+.values h3{font-size:18px;font-weight:600;line-height:1.45}
+.values p{color:var(--text-dim);font-size:15px;flex:1}
+.values .more{margin-top:4px}
 
-/* ── 상태 배지 ───────────────────────────────────────── */
-.badge{
-  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
-  font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid transparent;
+/* ── 작동 방식 ─────────────────────────────────────── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;position:relative}
+.step{background:var(--elevated);border-radius:12px;box-shadow:var(--lift);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.step-n{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--queue);border-radius:8px;font-family:var(--mono);font-size:15px;color:var(--text)}
+.step h3{font-size:18px;font-weight:600;line-height:1.45}
+.step p{color:var(--text-dim);font-size:15px}
+.step .shot{margin-top:auto}
+.step .more{margin-top:0}
+
+/* ── 상태 배지: 색 점 + 아이콘 + 글자 3중으로 알린다 ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);white-space:nowrap;vertical-align:baseline}
+.badge .dot{width:8px;height:8px;border-radius:50%}
+.b-wait{border-color:var(--wait)} .b-wait .dot{background:var(--wait)}
+
+/* ── 화면 갤러리 ───────────────────────────────────── */
+.demo{margin-bottom:32px}
+.demo video{width:100%;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+figcaption{font-size:14px;line-height:1.6;color:var(--text-dim);margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none}
+.gallery figure{min-width:0}
+.gallery img{border:1px solid var(--border);border-radius:12px;width:100%}
+.gallery .more{margin-top:4px;font-size:14px}
+
+/* ── 다운로드 ───────────────────────────────────────── */
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.dl-grid>*{min-width:0}
+.req-list{list-style:none;display:grid;gap:12px}
+.req-list li{display:grid;grid-template-columns:24px 1fr;gap:8px}
+.req-list li::before{content:"✓";color:var(--accent);font-weight:700}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--elevated);border:1px solid var(--border);border-radius:8px;padding:8px 8px 8px 16px;margin-top:16px}
+/* 설치 명령은 줄바꿈하지 않고 가로로 스크롤한다 */
+.cmd code{flex:1;min-width:0;color:var(--text);overflow-x:auto;white-space:nowrap;font-size:14px}
+.copy{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;min-height:32px;padding:4px 12px;font-size:14px;cursor:pointer;flex-shrink:0}
+.copy:hover{border-color:var(--accent)}
+.dl-side{display:flex;flex-direction:column;gap:16px}
+.dl-side p{color:var(--text-dim)}
+.callout{border-left:4px solid var(--wait);background:color-mix(in srgb,var(--wait) 10%,transparent);border-radius:12px;padding:16px;color:var(--text);font-size:15px}
+.callout strong{display:block;margin-bottom:4px}
+
+/* ── FAQ ────────────────────────────────────────────── */
+.faq{max-width:760px;display:grid;gap:8px}
+.faq details{border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.faq summary{cursor:pointer;list-style:none;padding:16px;font-size:17px;font-weight:600;display:flex;gap:12px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"▸";color:var(--text-dim);transition:transform .15s}
+.faq details[open] summary::before{transform:rotate(90deg)}
+.faq .answer{padding:0 16px 16px 40px;color:var(--text-dim)}
+.faq .answer .more{margin-top:8px}
+
+/* ── 후원 ───────────────────────────────────────────── */
+#support{padding:var(--space-support) 0}
+#support p{color:var(--text-dim);max-width:760px}
+#support .cta{margin-top:16px}
+
+/* ── 푸터 ───────────────────────────────────────────── */
+footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-height:1.6;color:var(--text-dim)}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.foot-links a{color:var(--text-dim)}
+.legal{margin-top:12px}
+
+/* ── 중간 너비 ─────────────────────────────────────── */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .values{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .dl-grid{grid-template-columns:1fr}
 }
-.badge .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-/* 라벨은 본문색으로 읽히게 하고, 상태 구분은 점(비텍스트, 3:1 기준)과 테두리가 맡는다.
-   상태색을 라벨에 직접 쓰면 4.5:1 을 넘기지 못해 색약 사용자에게 읽히지 않는다. */
-.badge{color:var(--text)}
-.b-run{border-color:var(--run)}     .b-run .dot{background:var(--run)}
-.b-wait{border-color:var(--wait)}   .b-wait .dot{background:var(--wait)}
-.b-queue{border-color:var(--queue)} .b-queue .dot{background:var(--queue)}
-.b-done{border-color:var(--done)}   .b-done .dot{background:var(--done)}
-.b-err{border-color:var(--error)}   .b-err .dot{background:var(--error)}
-.b-run .dot{animation:pulse 1.6s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 currentColor;opacity:1}70%{box-shadow:0 0 0 6px transparent;opacity:.7}100%{box-shadow:0 0 0 0 transparent;opacity:1}}
-
-/* ── 섹션 공통 ───────────────────────────────────────── */
-section{padding:56px 0;border-bottom:1px solid var(--border)}
-.sec-head{margin-bottom:28px}
-.sec-head h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.015em;font-weight:700}
-.sec-head p{color:var(--text-dim);margin-top:8px;max-width:60ch}
-h3{font-size:16.5px;font-weight:650;margin-bottom:8px}
-
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-
-/* ── 3분 시작하기 ────────────────────────────────────── */
-.steps{display:grid;gap:16px}
-.step{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start}
-.step-n{
-  width:30px;height:30px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);
-  display:grid;place-items:center;font-weight:700;font-size:14px;font-family:var(--mono);margin-top:2px;
-}
-.step-body{min-width:0}
-.step-body p{color:var(--text-dim);font-size:14.5px}
-
-/* ── 명령 복사 ───────────────────────────────────────── */
-.cmd{
-  display:flex;align-items:center;gap:10px;background:var(--elevated);
-  border:1px solid var(--border);border-radius:8px;padding:9px 10px 9px 14px;margin-top:10px;
-}
-/* flex 자식은 min-width:auto 라 nowrap 내용 너비만큼 부모를 밀어낸다. 0으로 풀어 스크롤에 맡긴다 */
-.cmd code{flex:1;min-width:0;color:var(--text);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.cmd code::-webkit-scrollbar{display:none}
-.copy{
-  background:transparent;border:1px solid var(--border);color:var(--text-dim);
-  border-radius:6px;padding:5px 11px;font-size:12px;cursor:pointer;flex-shrink:0;
-  min-height:30px;transition:border-color .15s,color .15s;
-}
-.copy:hover{border-color:var(--accent);color:var(--accent)}
-
-/* ── 개념 카드 ───────────────────────────────────────── */
-.concept{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
-.concept .def{color:var(--text-dim);font-size:14.5px;margin-top:2px}
-.concept .when{
-  margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);
-  font-size:13px;color:var(--muted);
-}
-.concept .when b{color:var(--text-dim);font-weight:600}
-.arrow{text-align:center;color:var(--muted);font-size:13px;padding:12px 0;font-family:var(--mono)}
-
-/* ── 표 ─────────────────────────────────────────────── */
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:660px;font-size:13.5px}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-th{background:var(--elevated);font-weight:650;font-size:12.5px;color:var(--text-dim);white-space:nowrap}
-tbody tr:last-child td{border-bottom:none}
-td code{color:var(--accent);white-space:nowrap}
-td.def{color:var(--text-dim)}
-.grp td{background:var(--elevated);font-family:var(--mono);font-weight:600;color:var(--text);font-size:12.5px}
-
-/* ── 콜아웃 ─────────────────────────────────────────── */
-.callout{
-  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 16px;
-  background:var(--surface);margin-top:18px;font-size:14px;color:var(--text-dim);
-}
-.callout b{color:var(--text)}
-.callout.warn{border-left-color:var(--wait)}
-
-/* ── 목록 ───────────────────────────────────────────── */
-.list{list-style:none;display:grid;gap:9px;margin-top:4px}
-.list li{padding-left:22px;position:relative;color:var(--text-dim);font-size:14.5px}
-.list li::before{position:absolute;left:0;font-weight:700}
-.yes li::before{content:"✓";color:var(--run)}
-.no li::before{content:"✕";color:var(--error)}
-
-dl.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;margin-top:4px}
-dl.kv dt{color:var(--muted)}
-dl.kv dd{color:var(--text-dim);font-family:var(--mono);font-size:13px;word-break:break-all}
-
-footer{padding:56px 0 48px;color:var(--muted);font-size:13.5px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center}
-footer .wrap a{display:inline-flex;align-items:center;min-height:24px;padding:0 8px}
-footer .legal{display:block;max-width:760px;margin-top:16px;text-align:center;font-size:12.5px;line-height:1.6}
-footer .legal p + p{margin-top:6px}
-
-/* ── 본문 보조 ─────────────────────────────────────── */
-.card>p{color:var(--text-dim);font-size:14.5px}
-.card>p+p{margin-top:8px}
-ol.list{list-style:decimal;padding-left:20px}
-ol.list li{padding-left:4px}
-.why-item dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:12px;font-size:14.5px}
-.why-item dt{font-weight:700;font-size:12.5px;color:var(--muted);padding-top:2px}
-.why-item dd{color:var(--text-dim)}
-.why-item dt+dd+dt+dd{color:var(--text)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ── 반응형 ─────────────────────────────────────────── */
-@media (max-width:980px){
-  .hero-grid{grid-template-columns:1fr;gap:36px}
-  .grid3{grid-template-columns:1fr 1fr}
-}
-/* 메뉴가 한 줄에 다 들어가지 않는 폭(영어판은 약 995px 미만, 여유 30px 이상을 더해 1040px 이하)에서는
-   메뉴를 다음 줄로 내리고, 좁은 화면에서도 메뉴 항목이 모두 보이게 줄바꿈한다. 가로 스크롤로 숨기지 않는다.
-   메뉴를 고치면 이 경계를 다시 잰다. */
-@media (max-width:1040px){
-  .topbar .wrap{flex-wrap:wrap;height:auto;gap:0 8px;padding-top:6px}
-  .topnav{order:3;width:100%;margin-left:0;flex-wrap:wrap;overflow-x:visible}
-  .docs-link{margin-left:auto}
-  .docs-link+.lang{margin-left:0}
-  [id]{scroll-margin-top:112px}
-}
-@media (max-width:720px){
-  .wrap{padding:0 18px}
-  .hero{padding:44px 0 40px}
-  .hero-app{margin-left:-6px}
-  .hero-icon{width:72px;height:72px}
-  section{padding:44px 0}
-  .grid2,.grid3{grid-template-columns:1fr}
-  .topnav a,.lang,.docs-link{min-height:44px}
-  .topnav a{padding:8px}
-  [id]{scroll-margin-top:156px}
-  .btn,.copy,.tbtn{min-height:44px}
-  .copy{min-width:60px}
-  .tbtn{min-width:44px}
-  footer .wrap a{min-height:44px;padding:0 14px}
-  table{font-size:12.5px}
-  th,td{padding:10px 12px}
+/* ── 좁은 화면: 메뉴는 숨기지 않고 둘째 줄 가로 스크롤로 내린다 ── */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .topbar .wrap{flex-wrap:wrap;gap:8px 12px}
+  .tools{margin-left:auto}
+  .topnav{order:3;flex-basis:100%;margin:0 -12px}
+  .values{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .cta .btn-primary{width:100%}
+  .cta .btn-ghost{border:0;padding:0;min-height:32px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
-.demo{margin:0 0 28px}
-.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:#0B0E13}
-.demo figcaption{font-size:13.5px;color:var(--text-dim);margin-top:10px}
 </style>
 </head>
 <body>
 
-<div class="topbar">
+<header class="topbar">
   <div class="wrap">
-    <span class="brand"><img class="brand-mark" src="../assets/cmdq-icon.png" alt="" width="22" height="22">Cmd<span class="brand-q">Q</span></span>
-    <nav class="topnav" aria-label="Guide contents">
-      <a href="#why" data-panel="why">Why CmdQ</a>
-      <a href="#start" data-panel="start">Get started</a>
-      <a href="#screen" data-panel="usage">Usage</a>
-      <a href="#config" data-panel="config">Settings</a>
-      <a href="#trouble" data-panel="trouble">Troubleshooting</a>
-      <a href="#policy" data-panel="policy">Policy &amp; privacy</a>
-      <a href="#sponsor" data-panel="sponsor">Sponsor</a>
+    <span class="brand"><img class="brand-mark" src="../assets/cmdq-icon.png" alt="" width="24" height="24">Cmd<span class="brand-q">Q</span></span>
+    <nav class="topnav" aria-label="Page menu">
+      <a href="#how-it-works">How it works</a>
+      <a href="#screens">Screens</a>
+      <a href="#faq">FAQ</a>
+      <a href="guide.html">User guide</a>
     </nav>
-    <a class="docs-link" href="guide.html">Docs</a>
-    <a class="lang" href="../" hreflang="ko" lang="ko">한국어</a>
-    <button class="tbtn" id="theme-toggle" type="button" aria-label="Toggle theme">◑</button>
-  </div>
-</div>
-
-<!-- ══ Hero ══════════════════════════════════════════ -->
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="hero-app">
-        <img class="hero-icon" src="../assets/cmdq-app-icon.png" alt="" width="84" height="84">
-        <div>
-          <p class="hero-app-name">Cmd<span class="brand-q">Q</span></p>
-          <p class="hero-app-meta">macOS · Developer tool</p>
-        </div>
-      </div>
-      <h1>One queue instead of<br>a pile of claude windows</h1>
-      <p class="lede">
-        No more keeping a terminal open per project and flipping between them to see what's done.
-        Queue up Claude Code tasks across your projects. Different projects run side by side, tasks in the same project run in order,
-        and anything that hits the usage limit picks up in the same session after the reset.
-      </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/doitasap/cmd-queue-releases/releases/latest">Download for macOS</a>
-        <a class="btn btn-ghost" href="#start">Get started in 3 minutes</a>
-        <a class="btn btn-ghost" href="guide.html">Detailed guide</a>
-        <a class="btn btn-ghost" href="https://github.com/doitasap/cmd-queue-releases">★ Star on GitHub</a>
-      </div>
-      <p class="req">
-        Requires macOS 12 or later and the <a href="https://code.claude.com/docs/en/setup">Claude Code CLI</a>, installed and logged in.
-        CmdQ runs the official CLI and never calls Claude on its own.
-      </p>
-    </div>
-
-    <div class="mock" aria-hidden="true">
-      <div class="mock-bar"><i></i><i></i><i></i><span>CmdQ</span></div>
-      <div class="mock-head">
-        <div class="ring"><b>62%</b></div>
-        <div>
-          <dl><dt>5-hour window</dt><dd>62% used</dd></dl>
-          <dl><dt>Next reset</dt><dd>02:47:11</dd></dl>
-        </div>
-      </div>
-      <p class="mock-sec">Auto queue · runs per path</p>
-      <div class="mock-row">
-        <span class="n">1</span>
-        <p>/deploy staging<small>~/work/api-server</small></p>
-        <span class="badge b-run"><span class="dot"></span>Running</span>
-      </div>
-      <div class="mock-row sub">
-        <span></span>
-        <p>Summarize the test results<small>continues the parent session</small></p>
-        <span class="badge b-queue"><span class="dot"></span>Queued</span>
-      </div>
-      <div class="mock-row">
-        <span class="n">2</span>
-        <p>/code-review<small>~/work/web-client</small></p>
-        <span class="badge b-wait"><span class="dot"></span>Waiting for reset</span>
-      </div>
-      <p class="mock-sec">To Do</p>
-      <div class="mock-row">
-        <span class="n">–</span>
-        <p>Scope the refactor<small>~/work/api-server</small></p>
-        <span class="badge b-done"><span class="dot"></span>Done</span>
-      </div>
+    <div class="tools">
+      <a class="lang" href="../" hreflang="ko" lang="ko">한국어</a>
+      <button class="tbtn" id="theme-toggle" type="button" aria-label="Toggle theme">◑</button>
+      <a class="btn-sm" href="#download">Download</a>
     </div>
   </div>
 </header>
 
-<div class="panel" data-panel="why">
-<!-- ══ Why CmdQ ══════════════════════════════════════ -->
-<section id="why">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Why CmdQ</h2>
-      <p>Your Claude Code work keeps moving when you're not at the keyboard.</p>
-      <p>
-        I built this after trying to clear a backlog across a few projects with a claude terminal open for each.
-        The more windows I had, the more I lost track of which ones were done and which were waiting on me. So I put it all in one queue.
-      </p>
+<main>
+
+<section id="intro">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">macOS · Developer tool</p>
+      <h1>One queue instead of a pile of claude windows</h1>
+      <p class="lede">Line up Claude Code tasks across projects. Different projects run side by side, and tasks in the same project run in order.</p>
+      <p class="lede">A task that hits the usage limit doesn't fail. It continues in the same session after the reset.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/doitasap/cmd-queue-releases/releases/latest">Download for macOS</a>
+        <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+      </div>
+      <p class="req">Requires macOS 12 or later and the Claude Code CLI, installed and logged in. CmdQ runs the CLI you installed and never calls Claude on its own. <a href="guide.html#start">Setup guide</a></p>
     </div>
-    <figure class="demo">
-      <video controls muted playsinline preload="metadata" poster="../assets/demo/demo-en.jpg" width="1920" height="1080" aria-label="CmdQ demo recorded from the real app">
-        <source src="../assets/demo/demo-en.mp4" type="video/mp4">
-        <a href="../assets/demo/demo-en.mp4">If the video does not play, download the mp4 file.</a>
-      </video>
-      <figcaption>This is the real app. A task that hits a usage limit waits for the reset, then continues in the same session. The clip also covers chains and interactive terminals. (About 1 minute)</figcaption>
-    </figure>
-    <div class="grid3">
-      <div class="card why-item">
-        <h3>① Several projects at once</h3>
-        <dl>
-          <dt>Before</dt><dd>One window per project, and you keep checking which one is done.</dd>
-          <dt>With CmdQ</dt><dd>Projects run side by side, and each project's tasks run in order. Link a follow-up as a <b>chain</b> and it runs when the first task is done.</dd>
-        </dl>
-      </div>
-      <div class="card why-item">
-        <h3>② Usage-limit downtime</h3>
-        <dl>
-          <dt>Before</dt><dd>Work stops at the limit, and you come back later to type the command again.</dd>
-          <dt>With CmdQ</dt><dd>The task moves to <b>Waiting for reset</b> and continues in the same session after the reset.</dd>
-        </dl>
-      </div>
-      <div class="card why-item">
-        <h3>③ To-dos in your head</h3>
-        <dl>
-          <dt>Before</dt><dd>You keep the next command in mind or on a sticky note.</dd>
-          <dt>With CmdQ</dt><dd>Park it in <b>To Do</b> and promote it to the <b>Auto queue</b> when it's ready.</dd>
-        </dl>
-      </div>
-    </div>
-    <p style="margin-top:24px;color:var(--text-dim);font-size:14.5px;max-width:70ch">
-      Claude Code's own extensions, such as hooks and plugins, work inside a running session.
-      Restarting a session that stopped at a limit, ordering work across projects, and showing remaining usage and progress in the menu bar all happen outside the session.
-      That is the part CmdQ handles. It works alongside those extensions and doesn't replace them.
-    </p>
-  </div>
-</section>
-</div>
-
-<div class="panel" data-panel="start">
-<!-- ══ Get started ═══════════════════════════════════ -->
-<section id="start">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Get started in 3 minutes</h2>
-      <p>Already installed the Claude Code CLI and logged in? Skip to step 2.</p>
-    </div>
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-n">1</div>
-        <div class="step-body">
-          <h3>Install the Claude Code CLI and log in</h3>
-          <p>Use one of the first three commands and check that <code>claude --version</code> prints a version number. Then run <code>claude</code> once and log in with your Claude account. Without a login, queued tasks don't run and usage isn't shown.</p>
-          <div class="cmd"><code id="c1">curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy" data-copy="c1" type="button">Copy</button></div>
-          <div class="cmd"><code id="c2">brew install --cask claude-code</code><button class="copy" data-copy="c2" type="button">Copy</button></div>
-          <div class="cmd"><code id="c3">npm install -g @anthropic-ai/claude-code</code><button class="copy" data-copy="c3" type="button">Copy</button></div>
-          <div class="cmd"><code id="c4">claude --version</code><button class="copy" data-copy="c4" type="button">Copy</button></div>
-          <div class="cmd"><code id="c5">claude</code><button class="copy" data-copy="c5" type="button">Copy</button></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-n">2</div>
-        <div class="step-body">
-          <h3>Install CmdQ and open it</h3>
-          <p>Move CmdQ from the DMG to Applications and open it. On first launch you'll see this notice. Nothing runs until you click <b>Agree and start</b>.</p>
-          <div class="callout warn" style="margin-top:12px">
-            <p>Queued tasks run Claude Code with --dangerously-skip-permissions. Claude Code will read, write, and delete files and run commands in the target folder without asking you first. Review what you queue, keep your work under version control, and use this app only on folders you are willing to let it change. You are responsible for the results of the tasks you run.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-n">3</div>
-        <div class="step-body">
-          <h3>Add your first task</h3>
-          <p>
-            CmdQ opens on the <b>Ideas</b> tab. Switch to <b>Workspace</b> in the header, then click <b>+ Folder</b> to open a project tab and type a command.
-            <b>Enter</b> adds it to To Do, and <b>⌘Enter</b> adds it to the auto queue.
-            Type <code>/</code> to pick one of your skills.
-          </p>
-        </div>
-      </div>
-
-    </div>
+    <picture class="shot">
+      <source srcset="../assets/landing/hero-en.webp" type="image/webp">
+      <img src="../assets/landing/hero-en.png" width="2560" height="1600" fetchpriority="high" alt="The CmdQ Workspace. Two paths are running in the auto queue and one task is waiting for the reset.">
+    </picture>
   </div>
 </section>
 
-<!-- ══ How it works ══════════════════════════════════ -->
-<section id="concept">
+<section id="values">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Your Claude Code work keeps moving when you're away</h2>
+      <p>Leave the window juggling and limit waits to the queue. You decide what to ask for.</p>
+    </div>
+    <ul class="values" role="list">
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <h3>No window per project</h3>
+        <p>Tasks in different paths run together, up to three by default. Tasks in the same path run in order.</p>
+        <a class="more" href="guide.html#queues">Auto queue and To Do →</a>
+      </li>
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>No retyping after a limit</h3>
+        <p>A stopped task moves to Waiting for reset and continues in its session when the limit resets. The weekly limit works the same way.</p>
+        <a class="more" href="guide.html#limits">Limits: details →</a>
+      </li>
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/></svg>
+        <h3>Park it in To Do, link it as a chain</h3>
+        <p>Keep a rough idea in To Do and promote it to the Auto queue when it's ready. Chain a follow-up so it runs after the first task finishes.</p>
+        <a class="more" href="guide.html#chain">Chains: details →</a>
+      </li>
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+        <h3>One place to answer and look back</h3>
+        <p>Answer questions from many sessions in the Decision inbox. The menu bar shows remaining usage and progress.</p>
+        <a class="more" href="guide.html#decisions">Decision inbox →</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="how-it-works" class="band">
   <div class="wrap">
     <div class="sec-head">
       <h2>How it works</h2>
     </div>
-    <div class="grid2">
-      <div class="concept">
-        <h3>Auto queue and To Do</h3>
-        <p class="def">The <b>auto queue</b> runs from the top down: one task at a time per project, up to three projects at once by default.
-        <b>To Do</b> holds work that never runs on its own until you promote it.</p>
-      </div>
-      <div class="concept">
-        <h3>Path, Session, Interactive</h3>
-        <p class="def"><b>Path</b> starts a new session in a project folder. <b>Session</b> continues an existing conversation.
-        <b>Interactive</b> opens a terminal where you talk to Claude directly.</p>
-      </div>
-      <div class="concept">
-        <h3>Chains</h3>
-        <p class="def">Drag a task under another to chain it. The child runs in the parent's session after the parent finishes, and doesn't run if the parent fails.</p>
-      </div>
-      <div class="concept">
-        <h3>When you hit a limit</h3>
-        <p class="def">Running tasks and terminals switch to <b>Waiting for reset</b> and continue in the same session when the limit resets.
-        Interactive terminals resume as background terminals too, whether or not you opened them from a task. The weekly limit works the same way.</p>
-      </div>
-    </div>
-    <p class="more"><a href="guide.html#chain">Chains: details →</a></p>
-    <p class="more"><a href="guide.html#limits">Limits: details →</a></p>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">1</span>
+        <h3>Write the command</h3>
+        <p>In Workspace, click + Folder to open a project tab and type a command. <kbd>Enter</kbd> adds it to To Do and <kbd>⌘Enter</kbd> adds it to the auto queue. Choose Path for a new session, Session to continue a conversation, or Interactive for a terminal in the app.</p>
+        <a class="more" href="guide.html#add">Adding tasks: details →</a>
+        <img class="shot" src="../assets/landing/step-add-en.webp" width="1600" height="1000" loading="lazy" alt="Typing a command in the add bar, with the Path, Session and Interactive target toggle visible.">
+      </li>
+      <li class="step">
+        <span class="step-n">2</span>
+        <h3>The queue runs it in order</h3>
+        <p>The auto queue runs from the top down. A chained task picks up the parent's session when the parent finishes. Two tasks that edit files can each get an Isolated run.</p>
+        <a class="more" href="guide.html#queues">Queue and chains →</a>
+        <img class="shot" src="../assets/landing/step-run-en.webp" width="1600" height="1000" loading="lazy" alt="Two paths running together in the auto queue, with a chained follow-up indented under one task.">
+      </li>
+      <li class="step">
+        <span class="step-n">3</span>
+        <h3>It picks up where it stopped</h3>
+        <p>At a limit, tasks move to <span class="badge b-wait"><span class="dot" aria-hidden="true"></span><span aria-hidden="true">⏸</span>Waiting for reset</span> and continue after it. Questions waiting on you collect in the Decision inbox, and finished work stays on the Timeline.</p>
+        <a class="more" href="guide.html#limits">Limits and history →</a>
+        <img class="shot" src="../assets/landing/step-resume-en.webp" width="1600" height="1000" loading="lazy" alt="A task waiting for the reset and the reset countdown in the header.">
+      </li>
+    </ol>
   </div>
 </section>
-</div>
 
-<div class="panel" data-panel="usage">
-<!-- ══ Reading the screen ════════════════════════════ -->
-<section id="screen">
+<section id="screens">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Reading the screen</h2>
+      <h2>The app</h2>
+      <p>The screenshots and clip below show the app's screens with sample data.</p>
     </div>
-    <div class="table-wrap">
-      <table>
-        <caption class="vh">Item status</caption>
-        <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What happens next</th></tr></thead>
-        <tbody>
-          <tr><td><span class="badge b-queue"><span class="dot"></span>Queued</span></td><td class="def">Waiting its turn</td><td class="def">Starts when the task ahead of it in the same path finishes</td></tr>
-          <tr><td><span class="badge b-run"><span class="dot"></span>Running</span></td><td class="def">Claude Code is working on it</td><td class="def">Changes to Done or Failed</td></tr>
-          <tr><td><span class="badge b-wait"><span class="dot"></span>Waiting for reset</span></td><td class="def">Paused at the usage limit (not a failure)</td><td class="def">Continues in the same session after the reset</td></tr>
-          <tr><td><span class="badge b-done"><span class="dot"></span>Done</span></td><td class="def">Finished normally</td><td class="def">Its chained children run next</td></tr>
-          <tr><td><span class="badge b-err"><span class="dot"></span>Failed</span></td><td class="def">Ended with an error</td><td class="def">Its chained children don't run</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="card" style="margin-top:20px">
-      <h3>Menu bar</h3>
-      <p>
-        The window header and the menu bar icon show <b>5-hour window</b> and <b>Weekly limit</b> usage and the time to <b>Next reset</b>.
-        Closing the window keeps CmdQ running in the menu bar. Choose <b>Quit</b> from the menu to stop it.
-      </p>
-      <p>The dot on the icon shows state by shape, not color: an orange dot means unread notifications, a hollow dot means a task is waiting for the reset, and a solid dot means something is running. Notifications win when they overlap.</p>
-      <p>Click <b>$</b> in the header to see what queue runs cost over the last 30 days, by path and by day. Each card shows its own cost too. Set a threshold in Settings, and once weekly usage passes it, CmdQ drops to a cheaper model or stops starting runs on its own.</p>
-      <p class="more"><a href="guide.html#limits">Usage thresholds: details →</a></p>
-      <p><b>Insights report</b> in the menu bar menu looks back over your recent runs and puts them on one page: tasks that keep failing, paths whose timeout doesn't fit, commands you keep repeating, and where tasks sat waiting in the queue. The report is built and saved on your Mac.</p>
-      <p>When it spots a pattern, the report also suggests a fix: chain two commands you always run back to back, turn a command you keep typing into a skill, or move light tasks to a cheaper model. Click the button on a card and CmdQ shows you what it will do. Nothing runs until you confirm.</p>
-      <p class="more"><a href="guide.html#insights-report">Insights report: details →</a></p>
-    </div>
+    <figure class="demo">
+      <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="../assets/landing/demo-en.jpg" aria-label="CmdQ demo video">
+        <source src="../assets/landing/demo-en.mp4" type="video/mp4">
+      </video>
+      <figcaption>A queued task hits the usage limit, waits for the reset, then continues in the same session. (About 20 seconds) If the video does not play, <a href="../assets/landing/demo-en.mp4">download the mp4 file</a>. <a href="guide.html#limits">Details →</a></figcaption>
+    </figure>
+    <ul class="gallery" role="list">
+      <li><figure>
+        <img src="../assets/landing/ideas-en.webp" width="1600" height="1000" loading="lazy" alt="A conversation with claude in the Ideas tab, with the progress and collected documents rail on the right.">
+        <figcaption>Talk an idea through with claude in the Ideas tab before picking a project. <a class="more" href="guide.html#ideas">Details →</a></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="../assets/landing/schedule-en.webp" width="1600" height="1000" loading="lazy" alt="The rule list in the Schedule tab, with one time rule, one after-reset rule and one new-commit rule.">
+        <figcaption>Run a rule at a set time, right after the limit resets, or when a branch gets new commits. <a class="more" href="guide.html#schedule">Details →</a></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="../assets/landing/isolation-en.webp" width="1600" height="1000" loading="lazy" alt="A finished Isolated run card with the View diff, Merge and Keep as branch buttons.">
+        <figcaption>Runs in a separate git worktree. You choose whether to merge. <a class="more" href="guide.html#isolation">Details →</a></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="../assets/landing/decisions-en.webp" width="1600" height="1000" loading="lazy" alt="The Decision inbox with questions from two sessions, their options and a recommended choice.">
+        <figcaption>Answer questions from several sessions in one place, and each session continues in the queue. <a class="more" href="guide.html#decisions">Details →</a></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="../assets/landing/timeline-en.webp" width="1600" height="1000" loading="lazy" alt="The Timeline week view with session cards and a target date on the calendar.">
+        <figcaption>Queue runs and terminal conversations sit on a calendar, one card per session. <a class="more" href="guide.html#history">Details →</a></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="../assets/landing/terminal-en.webp" width="1600" height="1000" loading="lazy" alt="A conversation with claude in the app's interactive terminal.">
+        <figcaption>Continue in the app's terminal when a task needs back-and-forth. <a class="more" href="guide.html#terminal">Details →</a></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="../assets/landing/menubar-en.webp" width="1200" height="750" loading="lazy" alt="The menu opened from the menu bar icon, showing 5-hour and weekly usage and the auto queue status.">
+        <figcaption>Closing the window keeps CmdQ running in the menu bar. <a class="more" href="guide.html#layout">Details →</a></figcaption>
+      </figure></li>
+    </ul>
   </div>
 </section>
 
-<!-- ══ Controls ══════════════════════════════════════ -->
-<section id="controls">
+<section id="download" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Controls</h2>
-      <p>Drag a task to change its order, or drag it to the right to chain it under the task above. Hover over any card button to see its name.</p>
+      <h2>Download and start</h2>
     </div>
-    <div class="table-wrap">
-      <table>
-        <caption class="vh">Common card buttons</caption>
-        <thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
-        <tbody>
-          <tr><td><b>▶</b></td><td class="def">Run now, promote a To Do task to the auto queue, or re-run a failed task</td></tr>
-          <tr><td><b>⏸</b></td><td class="def">Stop the run and move the task back to To Do</td></tr>
-          <tr><td><b>💬</b></td><td class="def">View the response</td></tr>
-          <tr><td><b>⌘</b></td><td class="def">Run interactively in the app's terminal</td></tr>
-          <tr><td><b>☆</b></td><td class="def">Add the session to bookmarks</td></tr>
-          <tr><td><b>🗑</b></td><td class="def">Remove the task from the list right away, along with its chained children (its record stays on the timeline)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="more"><a href="guide.html#card-actions">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Attachments ═══════════════════════════════════ -->
-<section id="attachments">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Attachments</h2>
-    </div>
-    <div class="card">
-      <p>
-        Attach files, links, and notes with the <b>📎</b> button or by dropping files on the window. Attachments belong to a session and every command in it can use them.
-        When a command runs, claude gets a list of what's attached and opens only what it needs. To hand over the full contents up front, put <code>[첨부]</code> (the marker is Korean in every language) in the command. Type <code>#</code> in the command box to pick specific ones.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#attachments">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Interactive terminal ══════════════════════════ -->
-<section id="terminal">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Interactive terminal</h2>
-    </div>
-    <div class="card">
-      <p>
-        When a task needs back-and-forth, click <b>⌘</b> on a card or choose <b>Interactive</b> as the target to open a terminal in the app.
-        <b>Run in background</b> keeps it going after you close it, and <code>⇧⌘T</code> lists the terminals still running.
-        You get a notification when a terminal is waiting for input.
-        Click the session label in the terminal header to copy its resume command.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#terminal">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Bookmarks ═════════════════════════════════════ -->
-<section id="bookmarks">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Bookmarks</h2>
-    </div>
-    <div class="card">
-      <p>
-        Click <b>☆</b> to pin a session you want to return to, and open the list with <code>⇧⌘B</code>.
-        A bookmark stays after you delete the original task, so you can reopen the session in a terminal at any time.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#bookmarks">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Recurring schedules ═══════════════════════════ -->
-<section id="schedule">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Recurring schedules</h2>
-    </div>
-    <div class="card">
-      <p>
-        Turn routine work, like a morning build check, into a rule. It runs on its own at the time you set, and you check the results in the rule's run history. Scheduled runs stay out of your queue, so they never hold up the tasks you add yourself.
-        A rule can also run right after your usage limit resets, or whenever a branch gets new commits.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#schedule">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Timeline ══════════════════════════════════════ -->
-<section id="timeline">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Timeline</h2>
-    </div>
-    <div class="card">
-      <p>
-        Can't remember what you had claude do last week? Open the <b>Timeline</b> tab in the header. Queued tasks and the conversations you carried on in the app's terminal sit on a calendar, one card per session. Flip through by month or week, and click a card to open the response and session history from that run.
-        Finished tasks collect into a list by date that you can export as a Markdown file and paste straight into a weekly report. Removing a card from the queue doesn't remove it from here.
-        Have a deadline in mind? Give an idea chat or a project a <b>target date</b> and it shows on the same calendar. A target date that passes before you mark it done gets a ⚠. When a conversation settles on something like "let's finish this by Friday," a target date proposal comes up, and accepting it puts the date on the calendar.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#timeline">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Isolated runs ═════════════════════════════════ -->
-<section id="isolation">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Isolated runs</h2>
-    </div>
-    <div class="card">
-      <p>
-        Two tasks editing files in the same repository at once can overwrite each other.
-        Turn on <b>Isolated run</b> below the add bar before you add a task, and it runs in a separate git worktree next to the repository.
-        Nothing is merged for you. When the task finishes, you decide whether to merge it or keep it as a branch.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#isolation">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Ideas ═════════════════════════════════════════ -->
-<section id="ideas">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Ideas</h2>
-    </div>
-    <div class="card">
-      <p>
-        Not sure yet which project a thought belongs to? Talk it through with claude in the Ideas tab. It's the first screen you see when CmdQ opens. claude can look things up on the web here, but it can't touch your files.
-        Once you know what to do, send it to a workspace with <b>To queue →</b>, or accept a proposal claude makes. An answer that comes with a proposal stays hidden until you accept or reject it. Accept, and claude answers again once that work is done, results included. The rail next to the chat shows how far that work has got. When an answer mentions a document or PR to check back on, it's collected in the rail too, and flagged once that document changes.
-        When a chat runs long, click <b>Summary</b>. The conversation so far and the queue results that came back are rolled into one document. Each click keeps a new version, so it's easy to see what changed since last time, and a summary you like can go straight to the queue as the next task.
-        Need a report or a comparison table on its own? Ask for one. claude saves it as a file in the rail, and you can open it right there.
-        Give the chat a goal, and after every answer claude updates a roadmap in the rail: the steps left to reach it and where each one stands.
-        Once the goal is clear, click <b>Run in steps</b>. claude drafts a plan that breaks it into steps. Nothing is queued until you approve the plan. A step that depends on earlier ones picks up what they did, and steps that don't depend on each other run at the same time. If you hit a usage limit, the remaining steps pick up after the reset.
-        If the chat has drifted in several directions, click <b>Situation</b>. It boils things down to what's decided, what's stuck and what comes next.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#ideas">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Project materials ═════════════════════════════ -->
-<section id="materials">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Project materials</h2>
-    </div>
-    <div class="card">
-      <p>
-        Collect documents, folders, links, and notes for each project, and open them with <code>⇧⌘M</code>.
-        Ask a question and claude answers from those materials, citing its sources. Put <code>[자료]</code> (Korean in every language, like <code>[첨부]</code>) in a command and a queued task reads them before it starts.
-        claude never edits the materials itself. It suggests changes, and nothing changes until you approve.
-        The one exception is work you send to the queue from a materials chat: documents it writes under <code>docs/</code> go into the materials without approval once it finishes.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#materials">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Work across modules ═══════════════════════════ -->
-<section id="multi-module">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Work across modules</h2>
-    </div>
-    <div class="card">
-      <p>
-        If your project is split across repositories, like an app and its server, link them as modules. You still ask from one folder, and claude reads the linked modules' code too and lays out what has to change in each one.
-        claude doesn't edit the other modules itself. It posts a proposal for each one, and only the ones you accept become queue tasks in those modules. In a git repository they run as an <a href="#isolation">isolated run</a> by default, and a step that depends on another waits until that one finishes. If a repository you haven't linked yet needs changes, the proposal still comes in. One click on the card links the two projects and accepts it.
-        Linked modules show up one by one in the contents of the materials drawer (<code>⇧⌘M</code>). Pick one to see what it calls, what calls it, and how far each change you sent to other modules has got. If a step is stuck, that group comes first.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#multi-module">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Decision inbox and notifications ══════════════ -->
-<section id="decisions">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Decision inbox and notifications</h2>
-    </div>
-    <div class="card">
-      <p>
-        When claude stops in any session to wait for your answer, the question lands in the decision inbox (<code>⇧⌘C</code>).
-        Answer it there instead of opening each terminal, and the session picks up again in the queue.
-        Sometimes claude spots work worth handing to CmdQ, like "run this check every morning". It leaves that in Proposals (<code>⇧⌘V</code>) with its reasons, and only what you accept becomes a schedule or a queue item. An accepted queue item starts right away. In a git repository it runs as an <a href="#isolation">isolated run</a> by default, so it stays clear of the files you're working on (<a href="guide.html#proposals">more on Proposals</a>).
-        For tasks with <b>🔔</b> on, a popup in the corner of the screen or a widget at the top tells you when they finish or need input.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#decisions">Details →</a></p>
-  </div>
-</section>
-
-<!-- ══ Inbox ═════════════════════════════════════════ -->
-<section id="inbox">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Inbox</h2>
-    </div>
-    <div class="card">
-      <p>
-        CmdQ can pull in GitHub issues and Todoist tasks. They wait in a list and only go to the queue once you approve them. If you're already working on one in a card, you can link it to that card instead of making a new one.
-        Approved items stay in the <b>F/U</b> list, so you can see which card has them and how far it got. CmdQ reports back to the original issue only when you say the work is done. You often go back and forth in the same session, so you decide when it's finished.
-      </p>
-    </div>
-    <p class="more"><a href="guide.html#inbox">Details →</a></p>
-  </div>
-</section>
-</div>
-
-<div class="panel" data-panel="config">
-<!-- ══ Settings ══════════════════════════════════════ -->
-<section id="config">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Settings</h2>
-      <p>Open Settings with <code>⌘,</code>. These are the ones you're most likely to change. Other settings are described on the Settings screen.</p>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <caption class="vh">Common settings</caption>
-        <thead><tr><th scope="col">Setting</th><th scope="col">Description</th></tr></thead>
-        <tbody>
-          <tr><td>Language</td><td class="def">Follow System · 한국어 · English</td></tr>
-          <tr><td>Theme</td><td class="def">Dark (default) · Light</td></tr>
-          <tr><td>Terminal window width</td><td class="def">Default (up to 1000px) · Full width</td></tr>
-          <tr><td>Notification style</td><td class="def">How you're notified: Off · System only (default) · Popup · Top widget · Popup + widget</td></tr>
-          <tr><td>claude executable</td><td class="def">If empty, CmdQ looks for <code>~/.local/bin/claude</code>, then searches <code>PATH</code></td></tr>
-          <tr><td>Auto-queue concurrent runs</td><td class="def">How many projects the auto queue runs at once. Default 3</td></tr>
-          <tr><td>Concurrent runs per path</td><td class="def">Automatic plus manual runs in one project. Default 2. Use 1 if your tasks edit files</td></tr>
-          <tr><td>Start at login</td><td class="def">Opens CmdQ when you log in so the auto queue keeps going</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 style="margin:28px 0 12px">Shortcuts</h3>
-    <div class="table-wrap">
-      <table>
-        <caption class="vh">Default shortcuts</caption>
-        <thead><tr><th scope="col">Action</th><th scope="col">Default</th></tr></thead>
-        <tbody>
-          <tr><td>Add project</td><td><code>⌘O</code></td></tr>
-          <tr><td>Close current tab</td><td><code>⌘W</code></td></tr>
-          <tr><td>Activate left tab · Activate right tab</td><td><code>⌥⌘←</code> · <code>⌥⌘→</code></td></tr>
-          <tr><td>Select path · Select session · Select interactive</td><td><code>⌃1</code> · <code>⌃2</code> · <code>⌃3</code></td></tr>
-          <tr><td>Show all</td><td><code>⇧⌘A</code></td></tr>
-          <tr><td>Settings</td><td><code>⌘,</code></td></tr>
-          <tr><td>Bookmarks</td><td><code>⇧⌘B</code></td></tr>
-          <tr><td>Terminals</td><td><code>⇧⌘T</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:12px;color:var(--text-dim);font-size:14.5px">You can reassign these in the Shortcuts group in Settings.</p>
-    <p class="more"><a href="guide.html#settings">Settings: details →</a></p>
-    <p class="more"><a href="guide.html#shortcuts">Shortcuts: details →</a></p>
-  </div>
-</section>
-</div>
-
-<div class="panel" data-panel="trouble">
-<!-- ══ Troubleshooting ═══════════════════════════════ -->
-<section id="trouble">
-  <div class="wrap">
-    <div class="sec-head"><h2>Troubleshooting</h2></div>
-    <div class="table-wrap">
-      <table>
-        <caption class="vh">Symptoms and fixes</caption>
-        <thead><tr><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead>
-        <tbody>
-          <tr><td>CmdQ says it can't find the CLI</td><td class="def">Run <code>which claude</code> in Terminal and enter that path in <b>claude executable</b> in Settings</td></tr>
-          <tr><td>A command can't find a tool such as <code>node</code></td><td class="def">Quit CmdQ and add the tool's folder to <code>claude.extra_paths</code> in <code>~/Library/Application Support/com.doitasap.cmdq/config.toml</code></td></tr>
-          <tr><td>A task is stuck at “Waiting · the session is in use”</td><td class="def">Another terminal or task is using that session. Close it or wait for it to finish</td></tr>
-          <tr><td>Session history shows <b>Session file not found</b></td><td class="def">Claude Code deletes old sessions after its retention period (30 days by default). Use View the response to read CmdQ's log</td></tr>
-          <tr><td>macOS says the app is “damaged” or can't verify the developer</td><td class="def">Release builds are signed and notarized. Download the app again from <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">GitHub Releases</a></td></tr>
-          <tr><td>The interactive terminal goes blank</td><td class="def">Press <code>⇧⌘D</code> to save a diagnostic file and attach it to an issue. It contains terminal output, so review it before sharing</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="more"><a href="guide.html#trouble">Details →</a></p>
-  </div>
-</section>
-</div>
-
-<div class="panel" data-panel="policy">
-<!-- ══ How the app works ═════════════════════════════ -->
-<section id="policy">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>How the app works</h2>
-      <p>To comply with Anthropic's third-party policy, this section describes how CmdQ works.</p>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h3>What the app does</h3>
-        <ul class="list yes">
-          <li><b>Runs the official Claude Code CLI installed on your computer</b></li>
-          <li>Schedules and orders tasks across your projects</li>
-          <li>Checks for new versions, downloading release information only</li>
-          <li>Opens links you add as materials or attachments in a built-in webview, and saves page text to the materials folder on your Mac when you ask (a crawl that starts from a public address doesn't follow links to private addresses)</li>
-          <li>Only if you choose <b>Connect</b> when asked on first launch, points <code>statusLine</code> in <code>~/.claude/settings.json</code> to a wrapper that reads usage (your existing statusline display stays; <b>Later</b> leaves the file alone)</li>
-          <li>Writes a link file, <code>.cmdq/modules.json</code>, into each project you link to other modules, and keeps it out of commits with <code>.git/info/exclude</code>. If the project already has <code>.idea/modules.xml</code>, adds the linked modules there too. You can turn off either one in Settings.</li>
+    <div class="dl-grid">
+      <div>
+        <ul class="req-list" role="list">
+          <li><span>macOS 12 or later</span></li>
+          <li><span>The Claude Code CLI, installed and logged in. Without a login, queued tasks don't run and usage isn't shown.</span></li>
         </ul>
+        <div class="cmd"><code id="install-cmd">curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy" data-copy="install-cmd" type="button">Copy</button></div>
+        <a class="more" href="guide.html#start-cli">Install with brew or npm →</a>
       </div>
-      <div class="card">
-        <h3>What the app doesn't do</h3>
-        <ul class="list no">
-          <li>Access, store, or send credentials (OAuth tokens, API keys)</li>
-          <li>Send usage history, task content, or any user data anywhere</li>
-        </ul>
+      <div class="dl-side">
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/doitasap/cmd-queue-releases/releases/latest">Download for macOS (GitHub Releases)</a>
+        </div>
+        <p>Move CmdQ from the DMG to Applications and open it. On first launch you'll see this notice. Nothing runs until you click <b>Agree and start</b>. <a href="guide.html#start-app">Troubleshooting →</a></p>
+        <div class="callout warn" role="note">
+          <strong><span aria-hidden="true">⚠</span> Runs without permission prompts</strong>
+          <p>Queued tasks run Claude Code with --dangerously-skip-permissions. Claude Code will read, write, and delete files and run commands in the target folder without asking you first. Review what you queue, keep your work under version control, and use this app only on folders you are willing to let it change. You are responsible for the results of the tasks you run.</p>
+        </div>
+        <a class="more" href="guide.html#start-first-task">Add your first task →</a>
       </div>
-    </div>
-    <div class="callout">
-      Authentication and Claude calls are all <b>handled by the official Claude Code CLI</b>. The only network requests CmdQ makes itself are the update check and fetching links you added, through the webview. Beyond that, it only decides when and in what order to run the CLI.
     </div>
   </div>
 </section>
 
-<!-- ══ Privacy and platforms ═════════════════════════ -->
-<section id="privacy">
+<section id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Privacy and supported platforms</h2>
+      <h2>Frequently asked questions</h2>
     </div>
-    <div class="grid2">
-      <div class="card">
-        <h3>No data is collected</h3>
-        <p>CmdQ's own data stays in <code>~/Library/Application Support/com.doitasap.cmdq/</code>. Nothing is sent off your Mac or shared with third parties. When you link modules, CmdQ also writes the link list into those project folders (see "What the app does"). See the <a href="../privacy.html">Privacy Policy (Korean)</a> for details.</p>
-      </div>
-      <div class="card">
-        <h3>Supported platforms</h3>
-        <p>macOS 12 or later. For Windows or Linux support, let us know in a <a href="https://github.com/doitasap/cmd-queue-releases/issues/new/choose">GitHub issue</a>.</p>
-      </div>
+    <div class="faq">
+      <details>
+        <summary>What do I need?</summary>
+        <div class="answer"><p>A Mac on macOS 12 or later and the Claude Code CLI, logged in.</p><a class="more" href="guide.html#start-cli">Details →</a></div>
+      </details>
+      <details>
+        <summary>What happens at the usage limit?</summary>
+        <div class="answer"><p>Running tasks and terminals switch to Waiting for reset and continue in the same session at the reset. The weekly limit works the same way.</p><a class="more" href="guide.html#limits">Details →</a></div>
+      </details>
+      <details>
+        <summary>Does it change files without asking?</summary>
+        <div class="answer"><p>Yes. Queued tasks run Claude Code without permission prompts. Use it on folders under version control, and turn on an Isolated run when two tasks edit the same repository.</p><a class="more" href="guide.html#isolation">Details →</a></div>
+      </details>
+      <details>
+        <summary>Does CmdQ send my data or credentials?</summary>
+        <div class="answer"><p>No. The Claude Code CLI you installed handles sign-in and every Claude call. CmdQ itself only checks for updates and fetches links you add.</p><a class="more" href="guide.html#policy">Details →</a></div>
+      </details>
+      <details>
+        <summary>Does it overlap with hooks or plugins?</summary>
+        <div class="answer"><p>No. Hooks and plugins work inside a session. CmdQ works outside it, ordering and resuming sessions.</p><a class="more" href="guide.html#start-extensions">Details →</a></div>
+      </details>
+      <details>
+        <summary>Does it cost anything?</summary>
+        <div class="answer"><p>Every feature is free for now. Features marked Pro Preview move to a paid tier at the 1.0.0 release. Claude Code runs on your own account.</p><a class="more" href="guide.html#layout">Details →</a></div>
+      </details>
+      <details>
+        <summary>macOS says the app is damaged</summary>
+        <div class="answer"><p>Release builds don't show this warning. Download it again from <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">GitHub Releases</a>.</p><a class="more" href="guide.html#trouble">Details →</a></div>
+      </details>
     </div>
   </div>
 </section>
-</div>
 
-<!-- ══ Sponsor ═══════════════════════════════════════ -->
-<div class="panel" data-panel="sponsor">
-<section id="sponsor">
+<section id="support" class="band">
   <div class="wrap">
     <div class="sec-head">
       <h2>Sponsor</h2>
-      <p>If CmdQ helps your work, you can support its developer through GitHub Sponsors. Sponsorships go toward building and maintaining CmdQ.</p>
     </div>
+    <p>If CmdQ helps your work, you can support its developer through GitHub Sponsors. Sponsorships go toward building and maintaining CmdQ.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">Sponsor on GitHub</a>
+      <a class="btn btn-outline" href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">Sponsor on GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/doitasap/cmd-queue-releases">★ Star on GitHub</a>
     </div>
   </div>
 </section>
-</div>
 
-<footer>
+</main>
+
+<footer id="site-footer">
   <div class="wrap">
-    <span>Cmd<span class="brand-q">Q</span></span>
-    <a href="https://github.com/doitasap/cmd-queue-releases">GitHub</a>
-    <a href="https://github.com/doitasap/cmd-queue-releases/issues">Issues</a>
-    <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">Releases</a>
-    <a href="../privacy.html">Privacy Policy (Korean)</a>
-    <a href="https://github.com/doitasap/cmd-queue-releases/blob/master/LICENSE">License</a>
-  </div>
-  <div class="wrap legal">
-    <p>CmdQ is an independent product and is not affiliated with, endorsed by, or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC. Your use of Claude Code is governed by your own account and Anthropic's terms, including the Usage Policy.</p>
+    <div class="foot-links">
+      <span>Cmd<span class="brand-q">Q</span></span>
+      <a href="guide.html">Guide</a>
+      <a href="guide.html#policy">How the app works</a>
+      <a href="../privacy.html" hreflang="ko">Privacy Policy (Korean)</a>
+      <a href="https://github.com/doitasap/cmd-queue-releases">GitHub</a>
+      <a href="https://github.com/doitasap/cmd-queue-releases/issues">Issues</a>
+      <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">Releases</a>
+      <a href="https://github.com/doitasap/cmd-queue-releases/blob/master/LICENSE">License</a>
+    </div>
+    <p class="legal">CmdQ is an independent product and is not affiliated with, endorsed by, or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC. Your use of Claude Code is governed by your own account and Anthropic's terms, including the Usage Policy.</p>
   </div>
 </footer>
 
@@ -969,73 +486,6 @@ ol.list li{padding-left:4px}
   }
   sync();
   window.addEventListener('hashchange', sync);
-})();
-
-// scrollspy: 상단바 아래 기준선에 걸린 패널의 메뉴만 현재 표시한다. 페이지 끝이면 마지막 메뉴.
-(function(){
-  if (!('IntersectionObserver' in window)) return;
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
-  var links = document.querySelectorAll('.topnav a[data-panel]');
-  if (!panels.length) return;
-  var bar = document.querySelector('.topbar');
-  var anchor = panels[0].querySelector('[id]');
-  // 기준선은 앵커가 멈추는 자리(scroll-margin-top)와 상단바 아래 중 낮은 쪽 바로 밑이다.
-  // 상단바 높이로만 잡으면 둘 사이 띠에 앞 패널 끝이 남아 누른 메뉴의 앞 메뉴가 강조된다.
-  function measure(){
-    var h = bar ? bar.offsetHeight : 0;
-    var m = anchor ? parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0 : 0;
-    return Math.max(h, m) + 1;
-  }
-  var line = measure();
-  var seen = new Set();
-  var current = null;
-  var io = null;
-
-  function mark(name){
-    if (name === current) return;
-    current = name;
-    links.forEach(function(a){
-      if (a.getAttribute('data-panel') === name) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-  }
-
-  function update(){
-    var atEnd = window.scrollY > 0 &&
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (atEnd) return mark(panels[panels.length - 1].getAttribute('data-panel'));
-    for (var i = 0; i < panels.length; i++) {
-      if (seen.has(panels[i])) return mark(panels[i].getAttribute('data-panel'));
-    }
-    // 아직 첫 패널에 닿지 않았으면(hero 만 보임) 첫 로드와 같게 표시를 지운다.
-    if (panels[0].getBoundingClientRect().top > line) mark(null);
-  }
-
-  // 상단바 높이와 scroll-margin 은 브레이크포인트마다 달라지므로, 기준선이 바뀌면 새로 잡아 다시 관찰한다.
-  function observe(){
-    if (io) io.disconnect();
-    seen.clear();
-    io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
-      });
-      update();
-    }, { rootMargin: '-' + line + 'px 0px -60% 0px' });
-    panels.forEach(function(p){ io.observe(p); });
-  }
-
-  function onResize(){
-    var l = measure();
-    if (l === line) return;
-    line = l;
-    observe();
-  }
-
-  observe();
-  window.addEventListener('scroll', update, { passive: true });
-  // 바 높이가 그대로인 채 scroll-margin 만 바뀌어도 기준선을 다시 잡도록 창 크기 변화도 함께 본다.
-  if (bar && 'ResizeObserver' in window) new ResizeObserver(onResize).observe(bar);
-  window.addEventListener('resize', onResize);
 })();
 </script>
 </body>

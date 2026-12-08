@@ -24,6 +24,8 @@
   --text:#1B2430; --text-dim:#5C6675; --muted:#93A0B2; --accent:#C25E38;
   --run:#16A34A; --wait:#D08700; --queue:#64748B; --done:#94A3B8; --error:#DC2626;
   --on-accent:var(--surface);
+  /* 라이트 --accent 바탕은 흰 글자 대비 4.24:1 이라 15px 버튼은 테두리형으로 둔다(11-landing-redesign 대비 실측) */
+  --btn-sm-bg:var(--surface); --btn-sm-fg:var(--text);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -31,6 +33,7 @@
     --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#5C6675; --accent:#E0805B;
     --run:#4ADE80; --wait:#F5B544; --queue:#7C8AA5; --done:#556072; --error:#F87171;
     --on-accent:var(--bg);
+    --btn-sm-bg:var(--accent); --btn-sm-fg:var(--bg);
   }
 }
 :root[data-theme="dark"]{
@@ -38,6 +41,7 @@
   --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#5C6675; --accent:#E0805B;
   --run:#4ADE80; --wait:#F5B544; --queue:#7C8AA5; --done:#556072; --error:#F87171;
   --on-accent:var(--bg);
+  --btn-sm-bg:var(--accent); --btn-sm-fg:var(--bg);
 }
 /* ── 간격·글꼴: 4 기준 단계(4/8/12/16/24/32)와 그 배수만 쓴다 ── */
 :root{
@@ -75,7 +79,7 @@ code,kbd{font-family:var(--mono);font-size:.92em}
 .lang:hover{color:var(--text);background:var(--surface)}
 .tbtn{background:var(--surface);border:1px solid var(--border);color:var(--text-dim);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:grid;place-items:center}
 .tbtn:hover{color:var(--text);border-color:var(--accent)}
-.btn-sm{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px;padding:4px 12px;border-radius:8px;text-decoration:none;min-height:32px;display:flex;align-items:center;white-space:nowrap}
+.btn-sm{background:var(--btn-sm-bg);color:var(--btn-sm-fg);border:1px solid var(--accent);font-weight:700;font-size:15px;padding:4px 12px;border-radius:8px;text-decoration:none;min-height:32px;display:flex;align-items:center;white-space:nowrap}
 
 /* ── 버튼 ───────────────────────────────────────────── */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:8px;border:1px solid transparent;text-decoration:none;cursor:pointer}
@@ -267,7 +271,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <li class="card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
         <h3>멈춘 질문은 결정함에, 지난 일은 타임라인에</h3>
-        <p>여러 세션에서 답을 기다리는 질문을 결정함에서 한 번에 답합니다. 메뉴 막대에는 남은 한도와 진행 상황이 보입니다.</p>
+        <p>여러 세션에서 답을 기다리는 질문을 결정함에서 한 번에 답합니다. 끝난 작업과 터미널 대화는 타임라인에 세션별로 남습니다.</p>
         <a class="more" href="guide.html#decisions">결정함 →</a>
       </li>
     </ul>
@@ -283,7 +287,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <li class="step">
         <span class="step-n">1</span>
         <h3>명령을 적습니다</h3>
-        <p>워크스페이스에서 + 폴더로 프로젝트 탭을 열고 명령을 적습니다. <kbd>Enter</kbd> 는 To Do, <kbd>⌘Enter</kbd> 는 자동 큐입니다. 새 세션(경로), 기존 대화 이어 가기(세션), 앱 안 터미널(대화형) 가운데 고릅니다.</p>
+        <p>워크스페이스에서 + 폴더로 프로젝트 탭을 열고 명령을 적습니다. <kbd>Enter</kbd> 는 To Do, <kbd>⌘Enter</kbd> 는 자동 큐입니다. 새 세션(경로), 기존 대화 이어 가기(세션), 앱 안 터미널(대화형) 가운데 고릅니다. GitHub 이슈나 Todoist 작업을 받은 일감으로 가져와 승인하면 바로 큐에 들어갑니다.</p>
         <a class="more" href="guide.html#add">작업 등록 자세히 보기 →</a>
         <img class="shot" src="assets/landing/step-add-ko.webp" width="1600" height="1000" loading="lazy" alt="추가바에 명령을 적는 화면. 경로·세션·대화형 대상 토글이 보입니다.">
       </li>
@@ -407,7 +411,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       </details>
       <details>
         <summary>돈이 드나요?</summary>
-        <div class="answer"><p>지금은 모든 기능을 무료로 씁니다. Pro 미리보기 배지가 붙은 기능은 1.0.0 정식 출시부터 유료 티어로 옮겨집니다. Claude Code 사용에는 본인 계정이 쓰입니다.</p><a class="more" href="guide.html#layout">자세히 보기 →</a></div>
+        <div class="answer"><p>지금은 모든 기능을 무료로 씁니다. Pro 미리보기 배지가 붙은 기능은 1.0.0 정식 출시 뒤 유료로 바뀔 수 있습니다. Claude Code 사용에는 본인 계정이 쓰입니다.</p><a class="more" href="guide.html#layout">자세히 보기 →</a></div>
       </details>
       <details>
         <summary>「손상되었다」는 경고가 떠요</summary>
@@ -422,7 +426,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
     <div class="sec-head">
       <h2>후원</h2>
     </div>
-    <p>CmdQ가 작업에 도움이 되셨다면 GitHub Sponsors로 개발자를 응원해 주십시오. 후원금은 CmdQ 개발과 유지보수에 씁니다.</p>
+    <p>CmdQ가 작업에 도움이 됐다면 GitHub Sponsors로 후원해 주십시오. 후원금은 CmdQ 개발과 유지보수에 씁니다.</p>
     <div class="cta">
       <a class="btn btn-outline" href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">GitHub Sponsors로 후원하기</a>
       <a class="btn btn-ghost" href="https://github.com/doitasap/cmd-queue-releases">★ GitHub에서 Star 주기</a>

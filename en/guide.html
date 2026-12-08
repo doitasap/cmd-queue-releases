@@ -238,8 +238,9 @@ td.def{color:var(--text-dim)}
 .callout.warn{border-left-color:var(--wait)}
 
 /* ── 목록 ───────────────────────────────────────────── */
-.list{list-style:none;display:grid;gap:9px;margin-top:4px}
-.list li{padding-left:22px;position:relative;color:var(--text-dim);font-size:14.5px}
+/* 그리드 열은 기본 auto 라 「md·markdown·…」처럼 끊을 곳 없는 낱말이 열을 화면 밖까지 넓힌다. 열을 컨테이너 폭에 묶고 낱말 안에서도 줄을 바꾼다 */
+.list{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:4px}
+.list li{padding-left:22px;position:relative;color:var(--text-dim);font-size:14.5px;overflow-wrap:anywhere}
 .list li::before{position:absolute;left:0;font-weight:700}
 .yes li::before{content:"✓";color:var(--run)}
 .no li::before{content:"✕";color:var(--error)}
@@ -357,7 +358,7 @@ ol.list li{padding-left:4px}
   [id]{scroll-margin-top:72px}
 }
 .clip{margin:16px 0 24px;max-width:760px}
-.clip-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:#0B0E13}
+.clip-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
 .clip figcaption{font-size:13.5px;color:var(--text-dim);margin-top:10px}
 </style>
 </head>
@@ -1543,7 +1544,7 @@ ol.list li{padding-left:4px}
     <li>An interactive line shows only the session title and the number of inputs (<b>· N inputs</b>). The title is the one Claude Code gave the session, or the first line of the first input until there is one; once a title appears, the line switches to it. Hover over the line to see the count, the date and time of the last input, and the title.</li>
     <li>A queue line shows <code>#number</code>, the beginning of the first line of the command, and the result (<b>✓ Done</b>, <b>✕ Failed</b>, <b>⏸ Waiting for reset</b>, <b>▶ Running</b>, <b>… Queued</b>).</li>
   </ul>
-  <div class="tbl-wrap">
+  <div class="table-wrap">
     <table>
       <thead><tr><th>What you click</th><th>What opens</th></tr></thead>
       <tbody>
@@ -1569,7 +1570,7 @@ ol.list li{padding-left:4px}
     <li>A target date whose target is gone (a deleted idea chat, a folder that no longer exists) shows <b>Target missing</b>. You can still open its details and <b>Delete</b> it.</li>
     <li>The <b>Completed</b> tab does not show target dates. Like the rest of the Timeline, target dates are a Pro candidate with a <b>Pro preview</b> badge, free for everyone until the 1.0.0 release. Without Pro, target dates are not shown and proposals for them are not collected.</li>
   </ul>
-  <div class="tbl-wrap">
+  <div class="table-wrap">
     <table>
       <thead><tr><th>When the target date changes</th><th>History</th><th>Target date status</th></tr></thead>
       <tbody>

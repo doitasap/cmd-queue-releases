@@ -24,6 +24,8 @@
   --text:#1B2430; --text-dim:#5C6675; --muted:#93A0B2; --accent:#C25E38;
   --run:#16A34A; --wait:#D08700; --queue:#64748B; --done:#94A3B8; --error:#DC2626;
   --on-accent:var(--surface);
+  /* 라이트 --accent 바탕은 흰 글자 대비 4.24:1 이라 15px 버튼은 테두리형으로 둔다(11-landing-redesign 대비 실측) */
+  --btn-sm-bg:var(--surface); --btn-sm-fg:var(--text);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -31,6 +33,7 @@
     --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#5C6675; --accent:#E0805B;
     --run:#4ADE80; --wait:#F5B544; --queue:#7C8AA5; --done:#556072; --error:#F87171;
     --on-accent:var(--bg);
+    --btn-sm-bg:var(--accent); --btn-sm-fg:var(--bg);
   }
 }
 :root[data-theme="dark"]{
@@ -38,6 +41,7 @@
   --text:#E6EAF0; --text-dim:#9AA4B2; --muted:#5C6675; --accent:#E0805B;
   --run:#4ADE80; --wait:#F5B544; --queue:#7C8AA5; --done:#556072; --error:#F87171;
   --on-accent:var(--bg);
+  --btn-sm-bg:var(--accent); --btn-sm-fg:var(--bg);
 }
 /* ── 간격·글꼴: 4 기준 단계(4/8/12/16/24/32)와 그 배수만 쓴다 ── */
 :root{
@@ -75,7 +79,7 @@ code,kbd{font-family:var(--mono);font-size:.92em}
 .lang:hover{color:var(--text);background:var(--surface)}
 .tbtn{background:var(--surface);border:1px solid var(--border);color:var(--text-dim);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:grid;place-items:center}
 .tbtn:hover{color:var(--text);border-color:var(--accent)}
-.btn-sm{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px;padding:4px 12px;border-radius:8px;text-decoration:none;min-height:32px;display:flex;align-items:center;white-space:nowrap}
+.btn-sm{background:var(--btn-sm-bg);color:var(--btn-sm-fg);border:1px solid var(--accent);font-weight:700;font-size:15px;padding:4px 12px;border-radius:8px;text-decoration:none;min-height:32px;display:flex;align-items:center;white-space:nowrap}
 
 /* ── 버튼 ───────────────────────────────────────────── */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:8px;border:1px solid transparent;text-decoration:none;cursor:pointer}
@@ -267,7 +271,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <li class="card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
         <h3>One place to answer and look back</h3>
-        <p>Answer questions from many sessions in the Decision inbox. The menu bar shows remaining usage and progress.</p>
+        <p>Answer questions from many sessions in the Decision inbox. Finished runs and terminal chats stay on the Timeline, grouped by session.</p>
         <a class="more" href="guide.html#decisions">Decision inbox →</a>
       </li>
     </ul>
@@ -283,7 +287,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <li class="step">
         <span class="step-n">1</span>
         <h3>Write the command</h3>
-        <p>In Workspace, click + Folder to open a project tab and type a command. <kbd>Enter</kbd> adds it to To Do and <kbd>⌘Enter</kbd> adds it to the auto queue. Choose Path for a new session, Session to continue a conversation, or Interactive for a terminal in the app.</p>
+        <p>In Workspace, click + Folder to open a project tab and type a command. <kbd>Enter</kbd> adds it to To Do and <kbd>⌘Enter</kbd> adds it to the auto queue. Choose Path for a new session, Session to continue a conversation, or Interactive for a terminal in the app. You can also pull in GitHub issues or Todoist tasks as Inbox items and approve them into the queue.</p>
         <a class="more" href="guide.html#add">Adding tasks: details →</a>
         <img class="shot" src="../assets/landing/step-add-en.webp" width="1600" height="1000" loading="lazy" alt="Typing a command in the add bar, with the Path, Session and Interactive target toggle visible.">
       </li>
@@ -407,7 +411,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       </details>
       <details>
         <summary>Does it cost anything?</summary>
-        <div class="answer"><p>Every feature is free for now. Features marked Pro Preview move to a paid tier at the 1.0.0 release. Claude Code runs on your own account.</p><a class="more" href="guide.html#layout">Details →</a></div>
+        <div class="answer"><p>Every feature is free for now. Features marked Pro Preview may become paid at the 1.0.0 release. Claude Code runs on your own account.</p><a class="more" href="guide.html#layout">Details →</a></div>
       </details>
       <details>
         <summary>macOS says the app is damaged</summary>

@@ -238,8 +238,9 @@ td.def{color:var(--text-dim)}
 .callout.warn{border-left-color:var(--wait)}
 
 /* ── 목록 ───────────────────────────────────────────── */
-.list{list-style:none;display:grid;gap:9px;margin-top:4px}
-.list li{padding-left:22px;position:relative;color:var(--text-dim);font-size:14.5px}
+/* 그리드 열은 기본 auto 라 「md·markdown·…」처럼 끊을 곳 없는 낱말이 열을 화면 밖까지 넓힌다. 열을 컨테이너 폭에 묶고 낱말 안에서도 줄을 바꾼다 */
+.list{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:4px}
+.list li{padding-left:22px;position:relative;color:var(--text-dim);font-size:14.5px;overflow-wrap:anywhere}
 .list li::before{position:absolute;left:0;font-weight:700}
 .yes li::before{content:"✓";color:var(--run)}
 .no li::before{content:"✕";color:var(--error)}
@@ -351,7 +352,7 @@ ol.list li{padding-left:4px}
   .doc section{padding:32px 0}
 }
 .clip{margin:16px 0 24px;max-width:760px}
-.clip-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:#0B0E13}
+.clip-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
 .clip figcaption{font-size:13.5px;color:var(--text-dim);margin-top:10px}
 </style>
 </head>
@@ -1534,7 +1535,7 @@ ol.list li{padding-left:4px}
     <li>대화형 줄에는 세션 제목과 입력 건수(<b>· N건</b>)만 보입니다. 제목은 Claude Code 가 세션에 붙인 제목이고, 아직 없으면 첫 입력의 한 줄입니다. 나중에 제목이 생기면 그 제목으로 바뀝니다. 줄에 마우스를 올리면 건수·마지막 입력 날짜 시각·제목이 보입니다.</li>
     <li>큐 줄에는 <code>#번호</code>, 명령의 첫 줄 앞부분, 결과(<b>✓ 성공</b>·<b>✕ 실패</b>·<b>⏸ 리셋 대기</b>·<b>▶ 실행 중</b>·<b>… 대기</b>)가 나옵니다.</li>
   </ul>
-  <div class="tbl-wrap">
+  <div class="table-wrap">
     <table>
       <thead><tr><th>누르는 곳</th><th>열리는 것</th></tr></thead>
       <tbody>
@@ -1560,7 +1561,7 @@ ol.list li{padding-left:4px}
     <li>대상이 없어진 목표일(지운 아이디어 대화, 없어진 폴더)은 <b>대상 없음</b>으로 보입니다. 그래도 상세를 열어 <b>삭제</b>할 수 있습니다.</li>
     <li><b>완료 목록</b> 탭에는 목표일이 보이지 않습니다. 목표일은 타임라인과 같은 Pro 후보 기능이라 <b>Pro 미리보기</b> 배지가 붙어 있고, 1.0.0 정식 출시 전까지는 누구나 무료로 씁니다. Pro 가 아니면 목표일 표시와 제안 수집이 없습니다.</li>
   </ul>
-  <div class="tbl-wrap">
+  <div class="table-wrap">
     <table>
       <thead><tr><th>목표일이 바뀌는 상황</th><th>바뀐 기록</th><th>목표일 상태</th></tr></thead>
       <tbody>
@@ -2955,7 +2956,7 @@ ol.list li{padding-left:4px}
   <p>현재 <b>macOS 12 이상</b>만 지원합니다. 다른 플랫폼이 필요하면 <a href="https://github.com/doitasap/cmd-queue-releases/issues/new/choose">GitHub 이슈</a>로 알려 주십시오.</p>
 
   <h3 id="sponsor">GitHub Sponsors</h3>
-  <p>CmdQ가 작업에 도움이 되셨다면 <a href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">GitHub Sponsors</a>로 개발자를 응원해 주십시오. 메뉴 막대의 <b>도움말·지원 ▸ 후원하기…</b>로도 열립니다. 보내 주신 돈은 CmdQ 개발과 유지보수에 씁니다.</p>
+  <p>CmdQ가 작업에 도움이 됐다면 <a href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">GitHub Sponsors</a>로 후원해 주십시오. 메뉴 막대의 <b>도움말·지원 ▸ 후원하기…</b>로도 열립니다. 후원금은 CmdQ 개발과 유지보수에 씁니다.</p>
 </section>
 
 </main>

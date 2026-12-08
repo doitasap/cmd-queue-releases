@@ -1745,6 +1745,7 @@ ol.list li{padding-left:4px}
       <thead><tr><th scope="col">Limit</th><th scope="col">Value</th></tr></thead>
       <tbody>
         <tr><td>Attachments per session</td><td class="def">10</td></tr>
+        <tr><td>Run outputs per session</td><td class="def">30, counted separately from the 10. Past that they are skipped with a notice</td></tr>
         <tr><td>Materials per project</td><td class="def">100 (<a href="#materials">Project materials</a>)</td></tr>
         <tr><td>Size per file</td><td class="def">20 MB by default, up to 100 MB (<b>Max size per file</b>). The error has a <b>Change in settings</b> button</td></tr>
         <tr><td>Text preview</td><td class="def">2 MB</td></tr>
@@ -1753,6 +1754,44 @@ ol.list li{padding-left:4px}
       </tbody>
     </table>
   </div>
+
+  <h3>Run outputs</h3>
+  <p>Document files a card creates while it runs are attached to that card automatically when the run ends, marked <b>Output</b>. In the drawer they sit under <b>Run outputs</b>.</p>
+  <ul class="list">
+    <li>When: a headless run attaches them when it finishes successfully, and an interactive terminal attaches them when the terminal ends.</li>
+    <li>Which files: files with the extension <code>md</code>, <code>markdown</code>, <code>html</code>, <code>htm</code>, <code>txt</code>, <code>json</code>, <code>csv</code>, <code>tsv</code>, <code>yaml</code>, <code>yml</code> or <code>pdf</code>. Files created in a folder outside the project count too.</li>
+    <li>Left out: code files, anything under <code>/tmp</code>, <code>.git</code> and <code>node_modules</code> folders, <code>.claude/</code> in your home folder, the app data folder, and symbolic links.</li>
+    <li>The attachment is a copy of the original. Editing the same file again doesn't add another attachment; only the copy is replaced.</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">When run outputs are attached</caption>
+      <thead><tr><th scope="col">Situation</th><th scope="col">Attachment</th></tr></thead>
+      <tbody>
+        <tr><td>A file created or overwritten with Write</td><td class="def">Attached as an output. If the same original is already attached, only its copy is replaced</td></tr>
+        <tr><td>A file only changed with Edit</td><td class="def">Its copy is replaced only when an output for the same original is already attached. Otherwise nothing is attached, so an output you deleted doesn't come back from an edit alone</td></tr>
+        <tr><td>A left-out file</td><td class="def">Not attached</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="list">
+    <li>Outputs count separately from the 10 attachments you add yourself: up to 30 per session. Outputs past that, or past the file size limit, are skipped and an &ldquo;Outputs not attached &middot; item #id&rdquo; notice appears.</li>
+    <li>Turn off <b>Attach run outputs automatically</b> on the Data tab, in the <b>Attachments</b> card of Settings (on by default). Turning it off applies from the next run, and attachments already added stay.</li>
+  </ul>
+
+  <h3>Adding to materials</h3>
+  <p>Click <b>Add to materials</b> on an output row to open the <b>Where to add in materials</b> dialog. The button is in a card's 📎 drawer.</p>
+  <ul class="list">
+    <li>The 📎 attachment dialog in the interactive terminal header has the same button. The terminal popup window does not.</li>
+    <li>It shows only when the card has a project and <b>Select</b> mode is off.</li>
+  </ul>
+  <ul class="list">
+    <li>Pick a place in the <b>Current project</b> or <b>Linked module</b> section. CmdQ looks for materials with similar words and shows the place after them as <b>Suggested</b>. The rest are under <b>Other places</b>. Each place is &ldquo;After {title}&rdquo; or <b>At the end</b>.</li>
+    <li>Pick a place and click <b>Add</b> to add the file as a material.</li>
+    <li>If the same original is already in the materials, in any section, the dialog says &ldquo;This file is already in {section}. Confirming only replaces that copy.&rdquo; and the button becomes <b>Replace copy</b>. No new material is added and the order stays.</li>
+    <li>Materials you added stay even if you delete the card.</li>
+    <li>Past the limit of 100 materials per project, nothing is added and you get a message (<a href="#materials">Project materials</a>).</li>
+  </ul>
 
   <h3>Bulk delete and display names</h3>
   <p>The card and session attachment drawers also have <b>Select</b> in the list header, so you can pick several attachments and delete them at once (it works like bulk delete in <a href="#materials">Project materials</a>). Use ✎ on a row to change its display name (alias). The attachment dialog opened with 📎 in the interactive terminal header has the same ✎, so a link attachment can have a name instead of showing only its address. It starts as the name you registered; Enter or moving focus saves it, and <code>Esc</code> cancels. An empty name isn't saved.</p>
@@ -2701,6 +2740,7 @@ ol.list li{padding-left:4px}
         <tr><td>Session history retention (Claude Code)</td><td class="def">Shows Claude Code's <code>cleanupPeriodDays</code> from <code>~/.claude/settings.json</code>. Read-only</td></tr>
         <tr class="grp"><td colspan="2">Data — Attachments</td></tr>
         <tr><td>Max size per file</td><td class="def">Default 20 MB (1–100). Checked only when you add a file</td></tr>
+        <tr><td>Attach run outputs automatically</td><td class="def">On. Keeps document files a card run creates as that card's attachments. Turning it off applies from the next run; attachments already added stay</td></tr>
         <tr class="grp"><td colspan="2">Data — Logs</td></tr>
         <tr><td>Log folder ↻ (advanced)</td><td class="def">Empty: <code>logs</code> in the app data folder</td></tr>
         <tr><td>Log level ↻ (advanced)</td><td class="def">error · warn · info (default) · debug · trace. <code>RUST_LOG</code> wins when set</td></tr>

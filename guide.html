@@ -1726,6 +1726,7 @@ ol.list li{padding-left:4px}
       <thead><tr><th scope="col">항목</th><th scope="col">한도</th></tr></thead>
       <tbody>
         <tr><td>세션 하나의 첨부 수</td><td class="def">10개. 하나를 지우면 다시 붙일 수 있음</td></tr>
+        <tr><td>세션 하나의 실행 산출물 수</td><td class="def">30개. 첨부 10개와 따로 셈. 넘으면 건너뛰고 알림</td></tr>
         <tr><td>프로젝트 하나의 자료 수</td><td class="def">100개(<a href="#materials">프로젝트 자료</a>)</td></tr>
         <tr><td>파일 하나의 크기</td><td class="def">기본 20MB. 넘으면 <b>설정에서 바꾸기</b>로 상한을 올림(최대 100MB). 새로 붙일 때만 검사</td></tr>
         <tr><td>텍스트 미리보기</td><td class="def">2MB까지. 넘으면 <b>파일 위치 열기</b>로 다른 앱에서 확인</td></tr>
@@ -1735,6 +1736,44 @@ ol.list li{padding-left:4px}
     </table>
   </div>
   <p>한도로 멈췄다가 재개하는 것처럼 이미 실행한 카드나 체인 후속 카드에는 첨부 목록(목차)을 다시 넣지 않고 폴더만 다시 엽니다.</p>
+
+  <h3>실행 산출물</h3>
+  <p>카드가 실행하면서 만든 문서 파일은 실행이 끝날 때 그 카드의 첨부에 <b>산출물</b> 표시로 자동으로 붙고, 드로어에서는 <b>실행 산출물</b> 묶음에 모입니다.</p>
+  <ul class="list">
+    <li>붙는 시점: 헤드리스 실행은 성공으로 끝났을 때, 대화형 터미널은 터미널이 끝날 때입니다.</li>
+    <li>대상 파일: 확장자가 <code>md</code>·<code>markdown</code>·<code>html</code>·<code>htm</code>·<code>txt</code>·<code>json</code>·<code>csv</code>·<code>tsv</code>·<code>yaml</code>·<code>yml</code>·<code>pdf</code> 인 파일입니다. 프로젝트 밖 폴더에 만든 파일도 붙습니다.</li>
+    <li>제외: 코드 파일, <code>/tmp</code> 아래, <code>.git</code>·<code>node_modules</code> 폴더, 홈의 <code>.claude/</code> 아래, 앱 데이터 폴더 아래, 심볼릭 링크입니다.</li>
+    <li>첨부는 원본의 사본입니다. 같은 파일을 다시 고치면 첨부가 늘지 않고 사본만 바뀝니다.</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <caption class="vh">실행 산출물이 붙는 경우</caption>
+      <thead><tr><th scope="col">상황</th><th scope="col">첨부</th></tr></thead>
+      <tbody>
+        <tr><td>Write 로 새로 만들거나 덮어쓴 파일</td><td class="def">산출물로 붙음. 같은 원본이 이미 붙어 있으면 사본만 바뀜</td></tr>
+        <tr><td>Edit 으로 고치기만 한 파일</td><td class="def">같은 원본의 산출물이 이미 붙어 있을 때만 사본이 바뀜. 없으면 붙지 않음(지운 산출물이 고치기만 해서는 다시 붙지 않음)</td></tr>
+        <tr><td>제외 대상 파일</td><td class="def">붙지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="list">
+    <li>산출물은 사용자 첨부 10개 한도와 따로, 세션 하나에 최대 30개까지 붙습니다. 넘는 산출물과 파일 크기 한도를 넘는 산출물은 건너뛰고, 「첨부에 달지 못한 산출물 · 항목 #번호」 알림이 뜹니다.</li>
+    <li>설정의 <b>데이터</b> 탭 <b>첨부</b> 카드에서 <b>실행 산출물 자동 첨부</b>를 끌 수 있습니다(기본 켜짐). 끄면 이후 실행부터 적용되고, 이미 붙은 첨부는 그대로 남습니다.</li>
+  </ul>
+
+  <h3>자료함에 넣기</h3>
+  <p>산출물 행의 <b>자료함에 넣기</b>를 누르면 <b>자료함에 넣을 자리</b> 다이얼로그가 열립니다. 이 버튼은 카드의 📎 드로어에 있습니다.</p>
+  <ul class="list">
+    <li>대화형 터미널 헤더의 📎 첨부 다이얼로그에도 같은 버튼이 있습니다. 터미널 팝업 창에는 없습니다.</li>
+    <li>카드에 프로젝트가 있고 <b>선택</b> 모드가 아닐 때만 보입니다.</li>
+  </ul>
+  <ul class="list">
+    <li>자리는 <b>현재 프로젝트</b>와 <b>연결 모듈</b> 두 절에서 고릅니다. 비슷한 말이 든 자료를 찾아 그 뒤를 <b>제안</b>으로 먼저 보이고, 나머지는 <b>다른 자리</b>에 모입니다. 각 자리는 「{제목} 뒤」나 <b>맨 끝</b>입니다.</li>
+    <li>자리를 고르고 <b>넣기</b>를 누르면 자료로 들어갑니다.</li>
+    <li>같은 원본이 이미 자료함에 있으면 어느 절에 있든 「이미 {절}에 있는 자료입니다. 확인하면 그 자료의 사본만 바뀝니다.」가 보이고, 확정 버튼이 <b>사본 바꾸기</b>가 됩니다. 새 자료는 늘지 않고 순서도 그대로입니다.</li>
+    <li>카드를 지워도 자료함에 넣은 자료는 남습니다.</li>
+    <li>프로젝트 자료 100개 한도를 넘으면 넣지 않고 안내합니다(<a href="#materials">프로젝트 자료</a>).</li>
+  </ul>
 
   <h3>선택 삭제와 표시 이름</h3>
   <p>카드·세션 첨부 드로어에서도 목록 머리의 <b>선택</b>으로 여러 첨부를 골라 한꺼번에 지울 수 있습니다(방법은 <a href="#materials">프로젝트 자료</a>의 선택 삭제와 같습니다). 행의 ✎를 누르면 표시 이름(별칭)을 바꿀 수 있습니다. 대화형 터미널 헤더의 📎 첨부 다이얼로그에도 같은 ✎가 있어, 링크 첨부가 주소 그대로만 보이지 않게 이름을 붙일 수 있습니다. 처음에는 등록한 이름이 들어 있고, Enter나 포커스 이동으로 저장하며 <code>Esc</code>로 취소합니다. 빈 값은 저장하지 않습니다.</p>
@@ -2685,6 +2724,7 @@ ol.list li{padding-left:4px}
         <tr><td>세션 이력 보존 (Claude Code)</td><td class="def">—</td><td class="def">Claude Code의 <code>cleanupPeriodDays</code> 값을 보여 줌(기본 30일). 앱에서 바꾸지 않음. <code>~/.claude/settings.json</code>만 읽음</td></tr>
         <tr class="grp"><td colspan="3">데이터 — 첨부</td></tr>
         <tr><td>파일 하나의 최대 크기</td><td class="def">20MB</td><td class="def">새로 첨부할 때만 검사(1~100MB)</td></tr>
+        <tr><td>실행 산출물 자동 첨부</td><td class="def">켜짐</td><td class="def">카드 실행이 만든 문서 파일을 그 카드의 첨부로 남김. 끄면 이후 실행부터 적용되고 이미 붙은 첨부는 유지됨</td></tr>
         <tr class="grp"><td colspan="3">데이터 — 로그</td></tr>
         <tr><td>로그 폴더 ↻ (고급)</td><td class="def">비움</td><td class="def">비우면 앱 데이터 폴더의 <code>logs</code></td></tr>
         <tr><td>로그 레벨 ↻ (고급)</td><td class="def">info</td><td class="def">error · warn · info · debug · trace. <code>RUST_LOG</code> 환경변수가 있으면 그 값이 우선</td></tr>

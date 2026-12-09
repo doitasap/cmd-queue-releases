@@ -1534,8 +1534,20 @@ ol.list li{padding-left:4px}
 
   <h3>Path filter</h3>
   <ul class="list">
-    <li>Pick the paths to show with <b>Path filter</b> in the header. Picking none means <b>All</b>, and <b>Clear</b> empties the choice. The choice stays when you move to another period. If the chosen paths have no records in that period, "No records for the selected path in this period." shows.</li>
+    <li>Pick the paths to show with <b>Path filter</b> in the header. Picking none means <b>All</b>. The button at the top of the opened list reads <b>Select all</b> when nothing is picked and <b>Clear</b> once at least one path is picked. The choice stays when you move to another period. If the chosen paths have no records in that period, "No records for the selected path in this period." shows.</li>
     <li>Records from an <a href="#isolation">isolated run</a> worktree don't show as separate choices; they are grouped under the original project path. CmdQ groups them by the name rule (<code>name-cmdq-number</code>) first, then asks git and corrects them to the real main checkout. Picking the original path shows those worktree records too, and the Markdown export in <b>Completed</b> names projects the same way.</li>
+  </ul>
+
+  <h3 id="timeline-report">Work report</h3>
+  <ul class="list">
+    <li>In the month or week view, <b>Report</b> in the header builds the sessions of the period you pick into one HTML document and opens it in your browser. The report window starts with the month or week you are viewing. The <b>Completed</b> tab has no such button. It is a Pro candidate like the timeline, so it is free during the <b>Pro preview</b>.</li>
+    <li>Fill the period with <b>This week</b>, <b>Last week</b>, <b>This month</b> or <b>Last month</b>, or type <b>From</b> and <b>To</b>. <b>Pick on calendar</b> lets you click the start day ("Click the start day") and then the end day ("Click the end day") on the calendar.</li>
+    <li>The period, both ends included, is at most <b>62 days</b>. If the start is after the end or the period is longer, "Check the dates…" shows and no report is made.</li>
+    <li>The report follows the header <b>Path filter</b>. The window shows the current scope as "Path: …", and only sessions of the chosen paths go in. If the period has no sessions, "There are no sessions to report in this period." shows.</li>
+    <li>One period yields at most the 500 sessions with the most recent last command, and the oldest ones drop out when there are more (the same limit as the month and week views). When that happens, the completion notice ends with "Too many records; some of the oldest sessions may be missing from the report. Shorten the period and try again."</li>
+    <li>The report holds an overview of the period, a per-project table (queue and interactive session counts) and evidence links. Evidence links are Dooray, GitHub and similar addresses found in the session records, and you can click them in the document. The document is a single file that loads no external resources.</li>
+    <li>Turn on <b>AI summary (Claude CLI)</b> and the Claude CLI on this computer writes a summary of the whole period and groups sessions about the same work. <b>Session titles and inputs are sent to the Claude CLI</b> (the tooltip says so too) and use your usage limit. Off, the report only tidies the records. If the summary fails, the report is still made without it and "The AI summary was skipped: …" gives the reason (CLI not installed, timed out, usage limit reached, run failed, response unreadable).</li>
+    <li>Only one report is built at a time. While it runs the button reads <b>Generating…</b>, and asking for another shows "Another report is being generated…". When done you see "Report created and opened in your browser (N sessions · N evidence links)."</li>
   </ul>
 
   <h3>Cards</h3>
@@ -1653,7 +1665,7 @@ ol.list li{padding-left:4px}
         <tr><td><b>Always isolate</b></td><td class="def">—</td><td class="def">The add bar toggle starts on. Items that arrive without the add bar, such as recurring schedule runs, run isolated</td></tr>
         <tr><td><b>Files to copy</b></td><td class="def"><code>.env</code></td><td class="def">One per line, relative to the repository. Copied from the original repository into the worktree before the run. <code>..</code>, absolute paths, and files the repository already tracks are not allowed</td></tr>
         <tr><td><b>Leave out of auto-commit</b></td><td class="def"><code>.omc/</code></td><td class="def">One per line, relative to the repository. Defaults to <code>.omc/</code>. These paths stay only in the isolated folder and are left out of the end-of-run auto-commit and the changed file count. <code>..</code> and absolute paths are not allowed</td></tr>
-        <tr><td><b>Check before cleanup</b></td><td class="def"><code>.claude-context/</code></td><td class="def">One per line, relative to the repository. Defaults to <code>.claude-context/</code>. If a run ends without changing any file but leaves files under these paths (including files ignored by git, excluding Files to copy that still match the original), it isn't removed as <b>No changes</b> and stays <b>Awaiting decision</b>. Leave empty to skip this check. <code>..</code>, absolute paths, and <code>.git</code> are not allowed</td></tr>
+        <tr><td><b>Check before cleanup</b></td><td class="def"><code>.claude-context/</code></td><td class="def">One per line, relative to the repository. Defaults to <code>.claude-context/</code>. If a run ends without changing any file but leaves files under these paths (including files ignored by git, excluding Files to copy that still match the original), it isn't removed as <b>No changes</b> and stays <b>Awaiting decision</b>. Leave empty to skip this check. <code>..</code>, absolute paths, and <code>.git</code> are not allowed. Globs such as <code>*</code>, <code>?</code>, and <code>[</code> are not supported and won't save, so write exact file or folder paths</td></tr>
         <tr><td><b>Prepare command</b></td><td class="def"><code>npm ci</code></td><td class="def">Runs in a shell in the worktree before claude starts. If it fails or takes longer than 10 minutes, the item fails and the worktree is removed. If you stop the item while it runs, the command is ended, the worktree is removed, and the item moves back to To Do</td></tr>
       </tbody>
     </table>
@@ -2338,6 +2350,7 @@ ol.list li{padding-left:4px}
     <li>If you open the same terminal in the main window, an "Open in popup window — read-only" band shows and input is blocked. Typing there shows "Read-only. Type in the popup window." Click <b>Go to popup window</b> in the band to switch to it.</li>
     <li>The popup opens <b>📎 Attachments</b> and <b>🕐 History</b> as panels inside the window. Viewing the attachment list, adding notes and links, reordering, and reading the question history work in the popup. Adding files, viewing contents and deleting go through <b>Open in main window</b>. While a panel is open, keystrokes don't reach the terminal.</li>
     <li><b>🆔 Session ID</b> in the popup's bottom row copies this terminal's Claude session ID to the clipboard. The ID is set after the first question, so before that it says there is no session yet and copies nothing.</li>
+    <li><b>☆ Bookmark</b> in the popup's bottom row adds this session to your bookmarks and shows "Added to bookmarks". After that the button reads <b>★ Bookmarked</b>, and clicking it shows "This session is already bookmarked. You can remove it from the main window". You can't remove a bookmark in the popup, only in the main window. The path and alias follow the same rule as the ☆ in the main interactive terminal header.</li>
     <li><kbd>⌘W</kbd> closes only the popup. The terminal and its focus registration stay. After it closes, the app you were using right before closing comes to the front and the main window keeps its place in the order. If you opened the popup from the main window, the main window stays in front.</li>
   </ul>
 
@@ -2969,7 +2982,7 @@ ol.list li{padding-left:4px}
     <li>Send usage history, task content, or any user data anywhere</li>
     <li>Collect or analyze your data elsewhere (the insights report is built on your Mac only)</li>
   </ul>
-  <p>Authentication and Claude calls are all <b>handled by the official Claude Code CLI</b>. The only network requests CmdQ makes itself are the update check and fetching links you added, through the webview. Beyond that, it only decides when and in what order to run the CLI.</p>
+  <p>Authentication and Claude calls are all <b>handled by the official Claude Code CLI</b>. By default the only network requests CmdQ makes itself are the update check and fetching links you added, through the webview. Optional features you start or turn on (MCP hub search, MCP server connection checks, external integrations for incoming tasks) connect directly to the service involved; every destination is listed in the <a href="../privacy.html">Privacy Policy (Korean)</a>. Beyond that, it only decides when and in what order to run the CLI.</p>
 
   <h3 id="privacy">Privacy and supported platforms</h3>
   <p>No data is collected. CmdQ's own data stays in <code>~/Library/Application Support/com.doitasap.cmdq/</code>. Nothing is sent off your Mac or shared with third parties. When you link modules, CmdQ also writes the link list into those project folders (see "What the app does"). See the <a href="../privacy.html">Privacy Policy (Korean)</a> for details.</p>

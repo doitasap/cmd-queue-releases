@@ -1548,11 +1548,21 @@ ol.list li{padding-left:4px}
 <!-- ══ Timeline ═══════════════════════════════════ -->
 <section id="timeline">
   <h2>Timeline</h2>
-  <p>The <b>Timeline</b> main tab is the fourth in the header, to the right of Ideas, Workspace and Schedule. It lets you look back over queue items and interactive terminal use by session, month by month or week by week. This feature is a Pro candidate and carries a <b>Pro preview</b> badge. Until the 1.0.0 release it is free for everyone.</p>
+  <p>The <b>Timeline</b> main tab is the fourth in the header, to the right of Ideas, Workspace and Schedule. It lets you look back over queue items and interactive terminal use by session, day by day, week by week or month by month. This feature is a Pro candidate and carries a <b>Pro preview</b> badge. Until the 1.0.0 release it is free for everyone.</p>
+
+  <h3>Day view</h3>
+  <ul class="list">
+    <li>The sub-tabs are <b>Day</b>, <b>Week</b>, <b>Month</b> and <b>Completed</b>, in that order, and the tab that opens first is <b>Month</b>. The period of the <b>Day</b> tab is that one day, and <b>Previous</b> and <b>Next</b> move by one day while <b>Today</b> returns to today.</li>
+    <li>A one-line summary at the top reads "Queue done n · failed n · interactive sessions n (n inputs) · projects n". The numbers are counted after the <b>Path filter</b> is applied.</li>
+    <li>That day's session cards sit one per line from the earliest time, and everything recorded that day shows without expanding anything. Each line shows the time, a badge, the #number, the start of the command and a result phrase. A queue item shows on the day its last run finished, and an interactive session shows on the day of its last input; its input count covers the whole session, not only that day. One day shows at most 5,000 lines of records. A day with nothing shows "No records on this day."</li>
+    <li>In today's <b>Day</b> view, running, waiting and waiting-for-reset items of the automatic queue show too, along with items that finished today but whose record hasn't arrived yet. To Do queue items don't show. Running, waiting and waiting-for-reset items don't count in the summary numbers, while items that finished today count as done or failed. Other days get none of these extra items.</li>
+    <li>The <b>Path filter</b>, target-date marks and picking a <b>Work report</b> period work in the <b>Day</b> view the same way as in the month and week views.</li>
+    <li>Clicking a date number in the month or week view opens that day's <b>Day</b> view. While you are picking a report period it doesn't navigate and picks that day instead. When you arrive from the target-date mark of an idea conversation or a project tab and the <b>Day</b> tab is showing, it goes to that day.</li>
+  </ul>
 
   <h3>Month and week views</h3>
   <ul class="list">
-    <li>The sub-tabs are <b>Month</b>, <b>Week</b> and <b>Completed</b>; move the period with <b>Previous</b>, <b>Next</b> and <b>Today</b>. A week starts on Monday, and dates follow this device's time zone.</li>
+    <li>In the <b>Month</b> and <b>Week</b> tabs too, move the period with <b>Previous</b>, <b>Next</b> and <b>Today</b>. A week starts on Monday, and dates follow this device's time zone.</li>
     <li>A day cell holds one card for the <b>session that last received a command</b> that day. If you run the session again, the card moves to the new date and no longer stays on the earlier one.</li>
     <li>When a cell has many cards, only the first few show and <b>+N more</b> expands the rest. The same goes for a card with many lines.</li>
   </ul>
@@ -1565,7 +1575,7 @@ ol.list li{padding-left:4px}
 
   <h3 id="timeline-report">Work report</h3>
   <ul class="list">
-    <li>In the month or week view, <b>Report</b> in the header builds the sessions of the period you pick into one HTML document and opens it in your browser. The report window starts with the month or week you are viewing. The <b>Completed</b> tab has no such button. It is a Pro candidate like the timeline, so it is free during the <b>Pro preview</b>.</li>
+    <li>In the day, month or week view, <b>Report</b> in the header builds the sessions of the period you pick into one HTML document and opens it in your browser. The report window starts with the day, week or month you are viewing. The <b>Completed</b> tab has no such button. It is a Pro candidate like the timeline, so it is free during the <b>Pro preview</b>.</li>
     <li>Fill the period with <b>This week</b>, <b>Last week</b>, <b>This month</b> or <b>Last month</b>, or type <b>From</b> and <b>To</b>. <b>Pick on calendar</b> lets you click the start day ("Click the start day") and then the end day ("Click the end day") on the calendar.</li>
     <li>The period, both ends included, is at most <b>62 days</b>. If the start is after the end or the period is longer, "Check the dates…" shows and no report is made.</li>
     <li>The report follows the header <b>Path filter</b>. The window shows the current scope as "Path: …", and only sessions of the chosen paths go in. If the period has no sessions, "There are no sessions to report in this period." shows.</li>
@@ -1599,7 +1609,7 @@ ol.list li{padding-left:4px}
   <h3>Target dates</h3>
   <ul class="list">
     <li>A <b>Target date</b> is a date attached to one idea chat or to one project in the workspace. A target has only one target date. Queue cards don't get one, and there is no alert when a target date is near or has passed.</li>
-    <li>Target dates show in the day cells of the month and week views. You can page forward into upcoming periods with <b>Next</b>. A cell shows the target name and a status mark on one line; when there are many, only the first few show and <b>+N more</b> expands the rest.</li>
+    <li>Target dates show in the day cells of the month and week views and in the <b>Day</b> view. You can page forward into upcoming periods with <b>Next</b>. A cell shows the target name and a status mark on one line; when there are many, only the first few show and <b>+N more</b> expands the rest.</li>
     <li>To set one, click the <b>Add target date</b> button in a day cell. In the <b>Set a target date</b> window, choose the <b>Target type</b> (<b>Idea chat</b> or <b>Project</b>) and the <b>Target</b>, pick a <b>Date</b>, and click <b>Save</b>. Only the project tabs that are open right now can be chosen. If the target already has a target date, "Already set to ○. Saving changes the date." appears, and saving anyway counts as changing the date.</li>
     <li>Click a target date mark in a cell to open its details: <b>Target</b>, <b>Target date</b>, <b>Status</b> and the <b>History</b> (previous date → new date, when it changed, and <b>Edited by hand</b> or <b>Accepted proposal</b>). If it has never changed, you see <b>Never changed</b>.</li>
     <li>The details offer five actions: <b>Change date</b>, <b>Postpone</b> (you may fill in <b>Reason for postponing (optional)</b>), <b>Delete</b>, <b>Mark done</b>, and for a done one <b>Mark not done</b>. <b>Delete</b> first asks "Delete this target date? Its history is deleted too." and deletes only after you click <b>Delete</b> again; <b>Cancel</b> goes back. Setting, changing, postponing and deleting take effect as soon as you save.</li>

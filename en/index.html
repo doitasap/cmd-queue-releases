@@ -46,7 +46,6 @@
 /* ── 간격·글꼴: 4 기준 단계(4/8/12/16/24/32)와 그 배수만 쓴다 ── */
 :root{
   --space-section:calc(32px * 3);
-  --space-support:calc(32px * 2);
   --sans:Pretendard,-apple-system,system-ui,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;
   --lift:0 1px 0 var(--border);
@@ -88,7 +87,6 @@ code,kbd{font-family:var(--mono);font-size:.92em}
 .btn-primary:hover{opacity:.9}
 .btn-ghost{background:transparent;border-color:var(--border);color:var(--text);font-size:16px;font-weight:600}
 .btn-ghost:hover{border-color:var(--accent)}
-.btn-outline{background:transparent;border-color:var(--accent);color:var(--text);font-size:16px;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .more{display:inline-block;margin-top:12px;font-size:15px}
 
 /* ── 섹션 공통 ─────────────────────────────────────── */
@@ -109,36 +107,24 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.25;font-weight:700;letter-spacin
 .req{margin-top:16px;font-size:14px;color:var(--text-dim)}
 .shot{display:block;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
 
-/* ── 핵심 가치 ─────────────────────────────────────── */
-.values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.values .card{display:flex;flex-direction:column;gap:8px}
-.values svg{color:var(--accent);width:24px;height:24px}
-.values h3{font-size:18px;font-weight:600;line-height:1.45}
-.values p{color:var(--text-dim);font-size:15px;flex:1}
-.values .more{margin-top:4px}
-
-/* ── 작동 방식 ─────────────────────────────────────── */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;position:relative}
-.step{background:var(--elevated);border-radius:12px;box-shadow:var(--lift);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.step-n{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--queue);border-radius:8px;font-family:var(--mono);font-size:15px;color:var(--text)}
-.step h3{font-size:18px;font-weight:600;line-height:1.45}
-.step p{color:var(--text-dim);font-size:15px}
-.step .shot{margin-top:auto}
-.step .more{margin-top:0}
-
-/* ── 상태 배지: 색 점 + 아이콘 + 글자 3중으로 알린다 ── */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);white-space:nowrap;vertical-align:baseline}
-.badge .dot{width:8px;height:8px;border-radius:50%}
-.b-wait{border-color:var(--wait)} .b-wait .dot{background:var(--wait)}
-
-/* ── 화면 갤러리 ───────────────────────────────────── */
-.demo{margin-bottom:32px}
-.demo video{width:100%;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+/* ── 탭 섹션: 앱 헤더의 탭 4개를 차례로 소개한다 ── */
+.tab-name{display:inline-flex;align-items:center;gap:8px;color:var(--text-dim);font-size:15px;font-weight:600;margin-bottom:8px}
+.tab-n{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--queue);border-radius:8px;font-family:var(--mono);font-size:14px;color:var(--text)}
+.tab-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.tab-grid>*{min-width:0}
+.flip{grid-template-columns:7fr 5fr}
+.flip .shots{order:-1}
+.features{list-style:none;display:grid;gap:16px}
+.features .card{display:flex;flex-direction:column;gap:8px}
+.band .features .card{background:var(--bg)}
+.features h3{font-size:18px;font-weight:600;line-height:1.45}
+.features p{color:var(--text-dim);font-size:15px}
+.shots{display:grid;gap:24px}
+.shots figure{min-width:0}
+.shots img{border:1px solid var(--border);border-radius:12px;width:100%}
 figcaption{font-size:14px;line-height:1.6;color:var(--text-dim);margin-top:12px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none}
-.gallery figure{min-width:0}
-.gallery img{border:1px solid var(--border);border-radius:12px;width:100%}
-.gallery .more{margin-top:4px;font-size:14px}
+.tab-foot{margin-top:24px;font-size:15px;color:var(--text-dim)}
+.tab-foot .more{margin-top:0}
 
 /* ── 다운로드 ───────────────────────────────────────── */
 .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
@@ -156,21 +142,6 @@ figcaption{font-size:14px;line-height:1.6;color:var(--text-dim);margin-top:12px}
 .callout{border-left:4px solid var(--wait);background:color-mix(in srgb,var(--wait) 10%,transparent);border-radius:12px;padding:16px;color:var(--text);font-size:15px}
 .callout strong{display:block;margin-bottom:4px}
 
-/* ── FAQ ────────────────────────────────────────────── */
-.faq{max-width:760px;display:grid;gap:8px}
-.faq details{border:1px solid var(--border);border-radius:12px;background:var(--surface)}
-.faq summary{cursor:pointer;list-style:none;padding:16px;font-size:17px;font-weight:600;display:flex;gap:12px;align-items:baseline}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"▸";color:var(--text-dim);transition:transform .15s}
-.faq details[open] summary::before{transform:rotate(90deg)}
-.faq .answer{padding:0 16px 16px 40px;color:var(--text-dim)}
-.faq .answer .more{margin-top:8px}
-
-/* ── 후원 ───────────────────────────────────────────── */
-#support{padding:var(--space-support) 0}
-#support p{color:var(--text-dim);max-width:760px}
-#support .cta{margin-top:16px}
-
 /* ── 푸터 ───────────────────────────────────────────── */
 footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-height:1.6;color:var(--text-dim)}
 .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
@@ -180,8 +151,8 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
 /* ── 중간 너비 ─────────────────────────────────────── */
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr}
-  .values{grid-template-columns:repeat(2,1fr)}
-  .gallery{grid-template-columns:repeat(2,1fr)}
+  .tab-grid,.flip{grid-template-columns:1fr}
+  .flip .shots{order:0}
   .dl-grid{grid-template-columns:1fr}
 }
 /* ── 좁은 화면: 메뉴는 숨기지 않고 둘째 줄 가로 스크롤로 내린다 ── */
@@ -190,9 +161,6 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   .topbar .wrap{flex-wrap:wrap;gap:8px 12px}
   .tools{margin-left:auto}
   .topnav{order:3;flex-basis:100%;margin:0 -12px}
-  .values{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr}
   .cta .btn-primary{width:100%}
   .cta .btn-ghost{border:0;padding:0;min-height:32px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 }
@@ -208,9 +176,10 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   <div class="wrap">
     <span class="brand"><img class="brand-mark" src="../assets/cmdq-icon.png" alt="" width="24" height="24">Cmd<span class="brand-q">Q</span></span>
     <nav class="topnav" aria-label="Page menu">
-      <a href="#how-it-works">How it works</a>
-      <a href="#screens">Screens</a>
-      <a href="#faq">FAQ</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#workspace">Workspace</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#timeline">Timeline</a>
       <a href="guide.html">User guide</a>
     </nav>
     <div class="tools">
@@ -232,7 +201,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <p class="lede">A task that hits the usage limit doesn't fail. It continues in the same session after the reset.</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/doitasap/cmd-queue-releases/releases/latest">Download for macOS</a>
-        <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+        <a class="btn btn-ghost" href="#ideas">Tour the four tabs</a>
       </div>
       <p class="req">Requires macOS 12 or later and the Claude Code CLI, installed and logged in. CmdQ runs the CLI you installed and never calls Claude on its own. <a href="guide.html#start">Setup guide</a></p>
     </div>
@@ -243,114 +212,145 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   </div>
 </section>
 
-<section id="values">
+<section id="ideas" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Your Claude Code work keeps moving when you're away</h2>
-      <p>Leave the window juggling and limit waits to the queue. You decide what to ask for.</p>
+      <p class="tab-name"><span class="tab-n">1</span>Ideas</p>
+      <h2>Shape a thought in conversation, then hand the work off as a proposal</h2>
+      <p>Talk a topic through with claude before you decide which project it belongs to. When the work is clear, accept a proposal and it moves to the queue or a schedule.</p>
     </div>
-    <ul class="values" role="list">
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <h3>No window per project</h3>
-        <p>Tasks in different paths run together, up to three by default. Tasks in the same path run in order.</p>
-        <a class="more" href="guide.html#queues">Auto queue and To Do →</a>
-      </li>
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <h3>No retyping after a limit</h3>
-        <p>A stopped task moves to Waiting for reset and continues in its session when the limit resets. The weekly limit works the same way.</p>
-        <a class="more" href="guide.html#limits">Limits: details →</a>
-      </li>
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/></svg>
-        <h3>Park it in To Do, link it as a chain</h3>
-        <p>Keep a rough idea in To Do and promote it to the Auto queue when it's ready. Chain a follow-up so it runs after the first task finishes.</p>
-        <a class="more" href="guide.html#chain">Chains: details →</a>
-      </li>
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
-        <h3>One place to answer and look back</h3>
-        <p>Answer questions from many sessions in the Decision inbox. Finished runs and terminal chats stay on the Timeline, grouped by session.</p>
-        <a class="more" href="guide.html#decisions">Decision inbox →</a>
-      </li>
-    </ul>
+    <div class="tab-grid">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>Talk by topic, no project needed</h3>
+          <p>Conversations are organized by topic, not by path. The rail on the right collects progress, sources, and summaries in its Progress, Sources, and Notes tabs.</p>
+        </li>
+        <li class="card">
+          <h3>Accept a proposal to create a queue item or schedule</h3>
+          <p>When claude ends an answer with a proposal for a queue item, a new schedule, or a target date, it shows up as a card in Proposals. Accepting it creates the item the same way you would by hand. Nothing changes until you accept. You can also send an answer straight on with Continue in queue.</p>
+          <a class="more" href="guide.html#proposals">Proposals: details →</a>
+        </li>
+        <li class="card">
+          <h3>Run a goal in steps</h3>
+          <p>Write what done looks like in the Goal field and click Run in steps. claude drafts a step plan, and once you approve it the steps enter the queue as a chain.</p>
+          <a class="more" href="guide.html#goals">Goal breakdown: details →</a>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="../assets/landing/ideas-en.webp" width="1600" height="1000" loading="lazy" alt="A conversation with claude in the Ideas tab, with the progress and collected documents rail on the right.">
+          <figcaption>The conversation sits in the middle and the Progress, Sources, and Notes rail on the right.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot"><a class="more" href="guide.html#ideas">Ideas tab: details →</a></p>
   </div>
 </section>
 
-<section id="how-it-works" class="band">
+<section id="workspace">
   <div class="wrap">
     <div class="sec-head">
-      <h2>How it works</h2>
+      <p class="tab-name"><span class="tab-n">2</span>Workspace</p>
+      <h2>A queue for each project, with linked steps run in order</h2>
+      <p>Click + Folder to open a project tab and type a command. Tasks in different paths run together, and tasks in the same path run in order.</p>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-n">1</span>
-        <h3>Write the command</h3>
-        <p>In Workspace, click + Folder to open a project tab and type a command. <kbd>Enter</kbd> adds it to To Do and <kbd>⌘Enter</kbd> adds it to the auto queue. Choose Path for a new session, Session to continue a conversation, or Interactive for a terminal in the app. You can also pull in GitHub issues or Todoist tasks as Inbox items and approve them into the queue.</p>
-        <a class="more" href="guide.html#add">Adding tasks: details →</a>
-        <img class="shot" src="../assets/landing/step-add-en.webp" width="1600" height="1000" loading="lazy" alt="Typing a command in the add bar, with the Path, Session and Interactive target toggle visible.">
-      </li>
-      <li class="step">
-        <span class="step-n">2</span>
-        <h3>The queue runs it in order</h3>
-        <p>The auto queue runs from the top down. A chained task picks up the parent's session when the parent finishes. Two tasks that edit files can each get an Isolated run.</p>
-        <a class="more" href="guide.html#queues">Queue and chains →</a>
-        <img class="shot" src="../assets/landing/step-run-en.webp" width="1600" height="1000" loading="lazy" alt="Two paths running together in the auto queue, with a chained follow-up indented under one task.">
-      </li>
-      <li class="step">
-        <span class="step-n">3</span>
-        <h3>It picks up where it stopped</h3>
-        <p>At a limit, tasks move to <span class="badge b-wait"><span class="dot" aria-hidden="true"></span><span aria-hidden="true">⏸</span>Waiting for reset</span> and continue after it. Questions waiting on you collect in the Decision inbox, and finished work stays on the Timeline.</p>
-        <a class="more" href="guide.html#limits">Limits and history →</a>
-        <img class="shot" src="../assets/landing/step-resume-en.webp" width="1600" height="1000" loading="lazy" alt="A task waiting for the reset and the reset countdown in the header.">
-      </li>
-    </ol>
+    <div class="tab-grid flip">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>Auto queue and To Do</h3>
+          <p><kbd>⌘Enter</kbd> adds to the Auto queue and <kbd>Enter</kbd> adds to To Do. The Auto queue runs from the top, with up to three different paths at once by default. To Do never runs on its own. Promote a task to the Auto queue when it's ready.</p>
+          <a class="more" href="guide.html#queues">Auto queue and To Do →</a>
+        </li>
+        <li class="card">
+          <h3>Link steps with a chain</h3>
+          <p>Drag a card to the right to make a chain. When one step finishes, the next picks up its session. A task that hits the usage limit waits in Waiting for reset and continues in the same session after the reset.</p>
+          <a class="more" href="guide.html#chain">Chains: details →</a>
+        </li>
+        <li class="card">
+          <h3>Check the result and decide</h3>
+          <p>Open View the response on a card to read the result. An isolated run works in a separate git worktree. When it ends, you choose View diff, Merge, Keep as branch, or Discard.</p>
+          <a class="more" href="guide.html#isolation">Isolated runs: details →</a>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="../assets/landing/step-run-en.webp" width="1600" height="1000" loading="lazy" alt="Two paths running together in the auto queue, with a chained child task attached under one item.">
+          <figcaption>Two paths run together, and a chained child waits under its parent.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/landing/isolation-en.webp" width="1600" height="1000" loading="lazy" alt="A finished isolated-run card with View diff, Merge, and Keep as branch buttons.">
+          <figcaption>Decide whether to merge from the finished isolated-run card.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot">Pull in GitHub issues or Todoist tasks through the <a href="guide.html#inbox">Inbox</a>, and they go into the queue once you approve them. Keep a project's docs and links as <a href="guide.html#materials">Project materials</a>, and claude works from them. Attachments, the interactive terminal, and card actions are covered in the <a href="guide.html#add">guide</a>.</p>
   </div>
 </section>
 
-<section id="screens">
+<section id="schedule" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2>The app</h2>
-      <p>The screenshots and clip below show the app's screens with sample data.</p>
+      <p class="tab-name"><span class="tab-n">3</span>Schedule</p>
+      <h2>When a condition is met, a rule adds the task to the queue</h2>
+      <p>One rule creates queue items at the times you set or when something happens. Those items run in the same queue as the ones you add by hand.</p>
     </div>
-    <figure class="demo">
-      <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="../assets/landing/demo-en.jpg" aria-label="CmdQ demo video">
-        <source src="../assets/landing/demo-en.mp4" type="video/mp4">
-      </video>
-      <figcaption>A queued task hits the usage limit, waits for the reset, then continues in the same session. (About 20 seconds) If the video does not play, <a href="../assets/landing/demo-en.mp4">download the mp4 file</a>. <a href="guide.html#limits">Details →</a></figcaption>
-    </figure>
-    <ul class="gallery" role="list">
-      <li><figure>
-        <img src="../assets/landing/ideas-en.webp" width="1600" height="1000" loading="lazy" alt="A conversation with claude in the Ideas tab, with the progress and collected documents rail on the right.">
-        <figcaption>Talk an idea through with claude in the Ideas tab before picking a project. <a class="more" href="guide.html#ideas">Details →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="../assets/landing/schedule-en.webp" width="1600" height="1000" loading="lazy" alt="The rule list in the Schedule tab, with one time rule, one after-reset rule and one new-commit rule.">
-        <figcaption>Run a rule at a set time, right after the limit resets, or when a branch gets new commits. <a class="more" href="guide.html#schedule">Details →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="../assets/landing/isolation-en.webp" width="1600" height="1000" loading="lazy" alt="A finished Isolated run card with the View diff, Merge and Keep as branch buttons.">
-        <figcaption>Runs in a separate git worktree. You choose whether to merge. <a class="more" href="guide.html#isolation">Details →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="../assets/landing/decisions-en.webp" width="1600" height="1000" loading="lazy" alt="The Decision inbox with questions from two sessions, their options and a recommended choice.">
-        <figcaption>Answer questions from several sessions in one place, and each session continues in the queue. <a class="more" href="guide.html#decisions">Details →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="../assets/landing/timeline-en.webp" width="1600" height="1000" loading="lazy" alt="The Timeline week view with session cards and a target date on the calendar.">
-        <figcaption>Queue runs and terminal conversations sit on a calendar, one card per session. <a class="more" href="guide.html#history">Details →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="../assets/landing/terminal-en.webp" width="1600" height="1000" loading="lazy" alt="A conversation with claude in the app's interactive terminal.">
-        <figcaption>Continue in the app's terminal when a task needs back-and-forth. <a class="more" href="guide.html#terminal">Details →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="../assets/landing/menubar-en.webp" width="1200" height="750" loading="lazy" alt="The menu opened from the menu bar icon, showing 5-hour and weekly usage and the auto queue status.">
-        <figcaption>Closing the window keeps CmdQ running in the menu bar. <a class="more" href="guide.html#layout">Details →</a></figcaption>
-      </figure></li>
-    </ul>
+    <div class="tab-grid">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>Dates and repeats</h3>
+          <p>Pick Specific dates, Daily, Weekly, or Monthly and set as many times as you need. Next 5 runs in the editor previews when it will run.</p>
+        </li>
+        <li class="card">
+          <h3>Right after reset, git ref update, Connector</h3>
+          <p>These run when something happens instead of at a set time. Right after reset runs when the 5-hour limit resets on a weekday. git ref update runs when the ref you watch gets new commits. Connector runs when a matching item appears in a source you connected.</p>
+        </li>
+        <li class="card">
+          <h3>Where it goes, and in how many steps</h3>
+          <p>Send each run to the Auto queue to start right away, or create it in To Do. Add step turns the rule into a chain, and a rule that edits files can turn on Run isolated.</p>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="../assets/landing/schedule-en.webp" width="1600" height="1000" loading="lazy" alt="The rule list in the Schedule tab, with one time rule, one right-after-reset rule, and one new-commit rule.">
+          <figcaption>A time rule, a right-after-reset rule, and a git ref rule in one list.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot"><a class="more" href="guide.html#schedule">Schedules: details →</a></p>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tab-name"><span class="tab-n">4</span>Timeline</p>
+      <h2>See past runs and target dates on a calendar</h2>
+      <p>Look back over queue runs and interactive terminal use by month or week, one card per session, and check how close you are to the target dates you set.</p>
+    </div>
+    <div class="tab-grid flip">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>Run history by session</h3>
+          <p>Each day shows the sessions whose last command was sent that day, and each queue line shows its result. Click a line to open the response and the session history. Use Path filter to pick projects.</p>
+          <a class="more" href="guide.html#timeline">Timeline: details →</a>
+        </li>
+        <li class="card">
+          <h3>Target dates</h3>
+          <p>Give an idea conversation or a project a date to finish by. Use Change date or Postpone when plans shift, and Mark done when it's finished. A target date that passes before it's done shows ⚠ Overdue.</p>
+        </li>
+        <li class="card">
+          <h3>Completed list and reports</h3>
+          <p>Completed gathers finished work, and Report turns the sessions in a period you pick into a single HTML document.</p>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="../assets/landing/timeline-en.webp" width="1600" height="1000" loading="lazy" alt="The Timeline week view, with session cards and a target date on the calendar.">
+          <figcaption>Session cards and target dates share the week view.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot">Timeline, target dates, and goal breakdown are Pro Preview features and free for everyone until the 1.0.0 release.</p>
   </div>
 </section>
 
@@ -358,6 +358,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   <div class="wrap">
     <div class="sec-head">
       <h2>Download and start</h2>
+      <p>Smaller features such as attachments, the interactive terminal, card actions, and settings are covered in the <a href="guide.html">guide</a>.</p>
     </div>
     <div class="dl-grid">
       <div>
@@ -383,57 +384,6 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Frequently asked questions</h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>What do I need?</summary>
-        <div class="answer"><p>A Mac on macOS 12 or later and the Claude Code CLI, logged in.</p><a class="more" href="guide.html#start-cli">Details →</a></div>
-      </details>
-      <details>
-        <summary>What happens at the usage limit?</summary>
-        <div class="answer"><p>Running tasks and terminals switch to Waiting for reset and continue in the same session at the reset. The weekly limit works the same way.</p><a class="more" href="guide.html#limits">Details →</a></div>
-      </details>
-      <details>
-        <summary>Does it change files without asking?</summary>
-        <div class="answer"><p>Yes. Queued tasks run Claude Code without permission prompts. Use it on folders under version control, and turn on an Isolated run when two tasks edit the same repository.</p><a class="more" href="guide.html#isolation">Details →</a></div>
-      </details>
-      <details>
-        <summary>Does CmdQ send my data or credentials?</summary>
-        <div class="answer"><p>No. The Claude Code CLI you installed handles sign-in and every Claude call. By default CmdQ itself only checks for updates and fetches links you add. Optional features you start or turn on (MCP hub search, MCP server connection checks, external integrations for incoming tasks) connect directly to the service involved; every destination is listed in the <a href="../privacy.html">Privacy Policy (Korean)</a>.</p><a class="more" href="guide.html#policy">Details →</a></div>
-      </details>
-      <details>
-        <summary>Does it overlap with hooks or plugins?</summary>
-        <div class="answer"><p>No. Hooks and plugins work inside a session. CmdQ works outside it, ordering and resuming sessions.</p><a class="more" href="guide.html#start-extensions">Details →</a></div>
-      </details>
-      <details>
-        <summary>Does it cost anything?</summary>
-        <div class="answer"><p>Every feature is free for now. Features marked Pro Preview may become paid at the 1.0.0 release. Claude Code runs on your own account.</p><a class="more" href="guide.html#layout">Details →</a></div>
-      </details>
-      <details>
-        <summary>macOS says the app is damaged</summary>
-        <div class="answer"><p>Release builds don't show this warning. Download it again from <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">GitHub Releases</a>.</p><a class="more" href="guide.html#trouble">Details →</a></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section id="support" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Sponsor</h2>
-    </div>
-    <p>If CmdQ helps your work, you can support its developer through GitHub Sponsors. Sponsorships go toward building and maintaining CmdQ.</p>
-    <div class="cta">
-      <a class="btn btn-outline" href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">Sponsor on GitHub</a>
-      <a class="btn btn-ghost" href="https://github.com/doitasap/cmd-queue-releases">★ Star on GitHub</a>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer id="site-footer">
@@ -447,6 +397,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <a href="https://github.com/doitasap/cmd-queue-releases/issues">Issues</a>
       <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">Releases</a>
       <a href="https://github.com/doitasap/cmd-queue-releases/blob/master/LICENSE">License</a>
+      <a href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">Sponsor on GitHub</a>
     </div>
     <p class="legal">CmdQ is an independent product and is not affiliated with, endorsed by, or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC. Your use of Claude Code is governed by your own account and Anthropic's terms, including the Usage Policy.</p>
   </div>

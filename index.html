@@ -46,7 +46,6 @@
 /* ── 간격·글꼴: 4 기준 단계(4/8/12/16/24/32)와 그 배수만 쓴다 ── */
 :root{
   --space-section:calc(32px * 3);
-  --space-support:calc(32px * 2);
   --sans:Pretendard,-apple-system,system-ui,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;
   --lift:0 1px 0 var(--border);
@@ -88,7 +87,6 @@ code,kbd{font-family:var(--mono);font-size:.92em}
 .btn-primary:hover{opacity:.9}
 .btn-ghost{background:transparent;border-color:var(--border);color:var(--text);font-size:16px;font-weight:600}
 .btn-ghost:hover{border-color:var(--accent)}
-.btn-outline{background:transparent;border-color:var(--accent);color:var(--text);font-size:16px;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .more{display:inline-block;margin-top:12px;font-size:15px}
 
 /* ── 섹션 공통 ─────────────────────────────────────── */
@@ -109,36 +107,24 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.25;font-weight:700;letter-spacin
 .req{margin-top:16px;font-size:14px;color:var(--text-dim)}
 .shot{display:block;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
 
-/* ── 핵심 가치 ─────────────────────────────────────── */
-.values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.values .card{display:flex;flex-direction:column;gap:8px}
-.values svg{color:var(--accent);width:24px;height:24px}
-.values h3{font-size:18px;font-weight:600;line-height:1.45}
-.values p{color:var(--text-dim);font-size:15px;flex:1}
-.values .more{margin-top:4px}
-
-/* ── 작동 방식 ─────────────────────────────────────── */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;position:relative}
-.step{background:var(--elevated);border-radius:12px;box-shadow:var(--lift);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.step-n{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--queue);border-radius:8px;font-family:var(--mono);font-size:15px;color:var(--text)}
-.step h3{font-size:18px;font-weight:600;line-height:1.45}
-.step p{color:var(--text-dim);font-size:15px}
-.step .shot{margin-top:auto}
-.step .more{margin-top:0}
-
-/* ── 상태 배지: 색 점 + 아이콘 + 글자 3중으로 알린다 ── */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);white-space:nowrap;vertical-align:baseline}
-.badge .dot{width:8px;height:8px;border-radius:50%}
-.b-wait{border-color:var(--wait)} .b-wait .dot{background:var(--wait)}
-
-/* ── 화면 갤러리 ───────────────────────────────────── */
-.demo{margin-bottom:32px}
-.demo video{width:100%;aspect-ratio:16/9;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+/* ── 탭 섹션: 앱 헤더의 탭 4개를 차례로 소개한다 ── */
+.tab-name{display:inline-flex;align-items:center;gap:8px;color:var(--text-dim);font-size:15px;font-weight:600;margin-bottom:8px}
+.tab-n{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--queue);border-radius:8px;font-family:var(--mono);font-size:14px;color:var(--text)}
+.tab-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.tab-grid>*{min-width:0}
+.flip{grid-template-columns:7fr 5fr}
+.flip .shots{order:-1}
+.features{list-style:none;display:grid;gap:16px}
+.features .card{display:flex;flex-direction:column;gap:8px}
+.band .features .card{background:var(--bg)}
+.features h3{font-size:18px;font-weight:600;line-height:1.45}
+.features p{color:var(--text-dim);font-size:15px}
+.shots{display:grid;gap:24px}
+.shots figure{min-width:0}
+.shots img{border:1px solid var(--border);border-radius:12px;width:100%}
 figcaption{font-size:14px;line-height:1.6;color:var(--text-dim);margin-top:12px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none}
-.gallery figure{min-width:0}
-.gallery img{border:1px solid var(--border);border-radius:12px;width:100%}
-.gallery .more{margin-top:4px;font-size:14px}
+.tab-foot{margin-top:24px;font-size:15px;color:var(--text-dim)}
+.tab-foot .more{margin-top:0}
 
 /* ── 다운로드 ───────────────────────────────────────── */
 .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
@@ -156,21 +142,6 @@ figcaption{font-size:14px;line-height:1.6;color:var(--text-dim);margin-top:12px}
 .callout{border-left:4px solid var(--wait);background:color-mix(in srgb,var(--wait) 10%,transparent);border-radius:12px;padding:16px;color:var(--text);font-size:15px}
 .callout strong{display:block;margin-bottom:4px}
 
-/* ── FAQ ────────────────────────────────────────────── */
-.faq{max-width:760px;display:grid;gap:8px}
-.faq details{border:1px solid var(--border);border-radius:12px;background:var(--surface)}
-.faq summary{cursor:pointer;list-style:none;padding:16px;font-size:17px;font-weight:600;display:flex;gap:12px;align-items:baseline}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"▸";color:var(--text-dim);transition:transform .15s}
-.faq details[open] summary::before{transform:rotate(90deg)}
-.faq .answer{padding:0 16px 16px 40px;color:var(--text-dim)}
-.faq .answer .more{margin-top:8px}
-
-/* ── 후원 ───────────────────────────────────────────── */
-#support{padding:var(--space-support) 0}
-#support p{color:var(--text-dim);max-width:760px}
-#support .cta{margin-top:16px}
-
 /* ── 푸터 ───────────────────────────────────────────── */
 footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-height:1.6;color:var(--text-dim)}
 .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
@@ -180,8 +151,8 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
 /* ── 중간 너비 ─────────────────────────────────────── */
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr}
-  .values{grid-template-columns:repeat(2,1fr)}
-  .gallery{grid-template-columns:repeat(2,1fr)}
+  .tab-grid,.flip{grid-template-columns:1fr}
+  .flip .shots{order:0}
   .dl-grid{grid-template-columns:1fr}
 }
 /* ── 좁은 화면: 메뉴는 숨기지 않고 둘째 줄 가로 스크롤로 내린다 ── */
@@ -190,9 +161,6 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   .topbar .wrap{flex-wrap:wrap;gap:8px 12px}
   .tools{margin-left:auto}
   .topnav{order:3;flex-basis:100%;margin:0 -12px}
-  .values{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr}
   .cta .btn-primary{width:100%}
   .cta .btn-ghost{border:0;padding:0;min-height:32px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 }
@@ -208,9 +176,10 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   <div class="wrap">
     <span class="brand"><img class="brand-mark" src="assets/cmdq-icon.png" alt="" width="24" height="24">Cmd<span class="brand-q">Q</span></span>
     <nav class="topnav" aria-label="페이지 메뉴">
-      <a href="#how-it-works">작동 방식</a>
-      <a href="#screens">화면</a>
-      <a href="#faq">FAQ</a>
+      <a href="#ideas">아이디어</a>
+      <a href="#workspace">워크스페이스</a>
+      <a href="#schedule">스케줄</a>
+      <a href="#timeline">타임라인</a>
       <a href="guide.html">사용 가이드</a>
     </nav>
     <div class="tools">
@@ -232,7 +201,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <p class="lede">사용 한도에 걸린 작업은 실패로 끝나지 않고, 리셋되면 같은 세션에서 이어 갑니다.</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/doitasap/cmd-queue-releases/releases/latest">macOS용 다운로드</a>
-        <a class="btn btn-ghost" href="#how-it-works">작동 방식 보기</a>
+        <a class="btn btn-ghost" href="#ideas">탭 4개 둘러보기</a>
       </div>
       <p class="req">macOS 12 이상 · Claude Code CLI 설치·로그인 필요. CmdQ는 설치된 CLI를 실행할 뿐 Claude를 직접 호출하지 않습니다. <a href="guide.html#start">설치 안내</a></p>
     </div>
@@ -243,114 +212,145 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   </div>
 </section>
 
-<section id="values">
+<section id="ideas" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2>자리를 비워도 큐가 이어 갑니다</h2>
-      <p>창을 오가고 한도를 기다리는 시간은 큐에 맡기고, 사람은 무엇을 시킬지만 정합니다.</p>
+      <p class="tab-name"><span class="tab-n">1</span>아이디어</p>
+      <h2>생각은 대화로 다듬고, 할 일은 제안으로 넘깁니다</h2>
+      <p>어느 프로젝트에서 할지 정하기 전에 주제만 가지고 claude와 이야기합니다. 할 일이 보이면 제안을 수락해 큐나 스케줄로 넘깁니다.</p>
     </div>
-    <ul class="values" role="list">
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <h3>프로젝트마다 창을 열지 않습니다</h3>
-        <p>경로가 다르면 기본 세 곳까지 함께, 같은 경로는 차례대로 실행합니다.</p>
-        <a class="more" href="guide.html#queues">자동 큐와 To Do →</a>
-      </li>
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <h3>한도에 걸려도 다시 입력하지 않습니다</h3>
-        <p>멈춘 작업은 리셋 대기로 남았다가 리셋 시각에 그 세션에서 이어 실행됩니다. 주간 한도도 같습니다.</p>
-        <a class="more" href="guide.html#limits">한도 처리 자세히 보기 →</a>
-      </li>
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/></svg>
-        <h3>떠오른 일은 To Do, 이어질 일은 체인</h3>
-        <p>아직 애매한 명령은 To Do 에 적어 두고 준비되면 자동 큐로 승격합니다. 후속 작업은 체인으로 묶어 앞 작업이 끝난 뒤 실행되게 합니다.</p>
-        <a class="more" href="guide.html#chain">체인 자세히 보기 →</a>
-      </li>
-      <li class="card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
-        <h3>멈춘 질문은 결정함에, 지난 일은 타임라인에</h3>
-        <p>여러 세션에서 답을 기다리는 질문을 결정함에서 한 번에 답합니다. 끝난 작업과 터미널 대화는 타임라인에 세션별로 남습니다.</p>
-        <a class="more" href="guide.html#decisions">결정함 →</a>
-      </li>
-    </ul>
+    <div class="tab-grid">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>프로젝트 없이 주제로 대화합니다</h3>
+          <p>대화는 경로와 상관없이 주제로 나눕니다. 오른쪽 레일의 진행·자료·정리 탭에 진행 상황과 모은 자료, 요약이 쌓입니다.</p>
+        </li>
+        <li class="card">
+          <h3>제안을 수락하면 큐 항목이나 스케줄이 됩니다</h3>
+          <p>claude가 답 끝에 큐 항목·새 스케줄·목표일 제안을 남기면 제안함에 카드로 뜹니다. 수락하면 직접 만들 때와 같은 경로로 만들어지고, 수락하기 전에는 아무것도 바뀌지 않습니다. 답 아래 큐로 이어가기로 바로 보낼 수도 있습니다.</p>
+          <a class="more" href="guide.html#proposals">제안함 자세히 보기 →</a>
+        </li>
+        <li class="card">
+          <h3>목표를 단계로 나눠 실행합니다</h3>
+          <p>목표 칸에 끝났다고 볼 기준을 적고 단계로 나눠 실행을 누르면 claude가 단계 계획을 세웁니다. 계획을 승인하면 단계가 체인으로 큐에 들어갑니다.</p>
+          <a class="more" href="guide.html#goals">목표 분해 자세히 보기 →</a>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="assets/landing/ideas-ko.webp" width="1600" height="1000" loading="lazy" alt="아이디어 탭에서 claude와 대화하는 화면과 오른쪽의 진행 상태·모은 문서 레일.">
+          <figcaption>가운데는 대화, 오른쪽은 진행·자료·정리 레일입니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot"><a class="more" href="guide.html#ideas">아이디어 탭 자세히 보기 →</a></p>
   </div>
 </section>
 
-<section id="how-it-works" class="band">
+<section id="workspace">
   <div class="wrap">
     <div class="sec-head">
-      <h2>세 단계로 움직입니다</h2>
+      <p class="tab-name"><span class="tab-n">2</span>워크스페이스</p>
+      <h2>프로젝트마다 큐를 두고, 이어진 단계까지 차례로 실행합니다</h2>
+      <p>+ 폴더로 프로젝트 탭을 열고 명령을 적습니다. 경로가 다르면 함께, 같은 경로는 차례대로 실행합니다.</p>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-n">1</span>
-        <h3>명령을 적습니다</h3>
-        <p>워크스페이스에서 + 폴더로 프로젝트 탭을 열고 명령을 적습니다. <kbd>Enter</kbd> 는 To Do, <kbd>⌘Enter</kbd> 는 자동 큐입니다. 새 세션(경로), 기존 대화 이어 가기(세션), 앱 안 터미널(대화형) 가운데 고릅니다. GitHub 이슈나 Todoist 작업을 받은 일감으로 가져와 승인하면 바로 큐에 들어갑니다.</p>
-        <a class="more" href="guide.html#add">작업 등록 자세히 보기 →</a>
-        <img class="shot" src="assets/landing/step-add-ko.webp" width="1600" height="1000" loading="lazy" alt="추가바에 명령을 적는 화면. 경로·세션·대화형 대상 토글이 보입니다.">
-      </li>
-      <li class="step">
-        <span class="step-n">2</span>
-        <h3>큐가 순서대로 실행합니다</h3>
-        <p>자동 큐는 위에서부터 실행합니다. 체인으로 묶은 작업은 앞 작업이 끝나면 그 세션을 이어받습니다. 파일을 고치는 작업 둘은 격리 실행으로 따로 둘 수 있습니다.</p>
-        <a class="more" href="guide.html#queues">큐와 체인 →</a>
-        <img class="shot" src="assets/landing/step-run-ko.webp" width="1600" height="1000" loading="lazy" alt="자동 큐에서 두 경로가 함께 실행 중이고, 한 항목 아래에 체인 하위 작업이 붙어 있는 화면.">
-      </li>
-      <li class="step">
-        <span class="step-n">3</span>
-        <h3>멈춰도 이어 갑니다</h3>
-        <p>한도에 걸리면 <span class="badge b-wait"><span class="dot" aria-hidden="true"></span><span aria-hidden="true">⏸</span>리셋 대기</span>로 남았다가 리셋 뒤 이어집니다. 답을 기다리는 질문은 결정함에 모이고, 끝난 일은 타임라인에 남습니다.</p>
-        <a class="more" href="guide.html#limits">한도와 기록 →</a>
-        <img class="shot" src="assets/landing/step-resume-ko.webp" width="1600" height="1000" loading="lazy" alt="리셋 대기 항목과 헤더의 리셋 카운트다운이 보이는 화면.">
-      </li>
-    </ol>
+    <div class="tab-grid flip">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>자동 큐와 To Do</h3>
+          <p><kbd>⌘Enter</kbd> 는 자동 큐, <kbd>Enter</kbd> 는 To Do 입니다. 자동 큐는 위에서부터 실행하고, 경로가 다르면 기본 세 곳까지 함께 실행합니다. To Do 는 저절로 실행되지 않으며 준비되면 자동 큐로 승격합니다.</p>
+          <a class="more" href="guide.html#queues">자동 큐와 To Do →</a>
+        </li>
+        <li class="card">
+          <h3>체인으로 단계를 잇습니다</h3>
+          <p>카드를 오른쪽으로 끌면 체인이 됩니다. 앞 단계가 끝나면 다음 단계가 그 세션을 이어받아 실행됩니다. 한도에 걸린 작업은 리셋 대기로 남았다가 리셋 뒤 같은 세션에서 이어 갑니다.</p>
+          <a class="more" href="guide.html#chain">체인 자세히 보기 →</a>
+        </li>
+        <li class="card">
+          <h3>결과를 보고 고릅니다</h3>
+          <p>카드의 응답 보기로 결과를 읽습니다. 격리 실행한 작업은 별도 git worktree 에서 실행되고, 끝나면 diff 보기·병합·브랜치로 남기기·버리기 가운데 사람이 고릅니다.</p>
+          <a class="more" href="guide.html#isolation">격리 실행 자세히 보기 →</a>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="assets/landing/step-run-ko.webp" width="1600" height="1000" loading="lazy" alt="자동 큐에서 두 경로가 함께 실행 중이고, 한 항목 아래에 체인 하위 작업이 붙어 있는 화면.">
+          <figcaption>두 경로가 함께 실행되고, 체인 하위 작업이 부모 아래에 붙어 기다립니다.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/landing/isolation-ko.webp" width="1600" height="1000" loading="lazy" alt="격리 실행이 끝난 카드와 diff 보기·병합·브랜치로 남기기 버튼.">
+          <figcaption>격리 실행이 끝난 카드에서 병합할지 고릅니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot">GitHub 이슈나 Todoist 작업은 <a href="guide.html#inbox">받은 일감</a>으로 가져와 승인하면 큐에 들어갑니다. 프로젝트 문서와 링크를 <a href="guide.html#materials">프로젝트 자료</a>로 모아 두면 claude가 그 자료를 근거로 답하고 작업합니다. 첨부·대화형 터미널·카드 조작은 <a href="guide.html#add">상세 가이드</a>에서 봅니다.</p>
   </div>
 </section>
 
-<section id="screens">
+<section id="schedule" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2>앱 화면</h2>
-      <p>아래 화면과 영상은 앱 화면을 예시 데이터로 찍은 것입니다.</p>
+      <p class="tab-name"><span class="tab-n">3</span>스케줄</p>
+      <h2>조건이 되면 규칙이 큐에 작업을 넣습니다</h2>
+      <p>규칙 하나로 정한 시각마다, 또는 일이 생길 때마다 큐 항목을 만듭니다. 만들어진 항목은 직접 넣은 항목과 같은 큐에서 실행됩니다.</p>
     </div>
-    <figure class="demo">
-      <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="assets/landing/demo-ko.jpg" aria-label="CmdQ 데모 영상">
-        <source src="assets/landing/demo-ko.mp4" type="video/mp4">
-      </video>
-      <figcaption>작업을 등록하고 실행하다 한도에 걸리면 리셋 대기로 남았다가, 리셋 뒤 같은 세션에서 이어 실행됩니다. (약 20초) 영상을 재생할 수 없으면 <a href="assets/landing/demo-ko.mp4">mp4 파일을 내려받으십시오</a>. <a href="guide.html#limits">자세히 보기 →</a></figcaption>
-    </figure>
-    <ul class="gallery" role="list">
-      <li><figure>
-        <img src="assets/landing/ideas-ko.webp" width="1600" height="1000" loading="lazy" alt="아이디어 탭에서 claude와 대화하는 화면과 오른쪽의 진행 상태·모은 문서 레일.">
-        <figcaption>어느 프로젝트에서 할지 모르는 생각은 아이디어 탭에서 claude와 먼저 이야기합니다. <a class="more" href="guide.html#ideas">자세히 보기 →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="assets/landing/schedule-ko.webp" width="1600" height="1000" loading="lazy" alt="스케줄 탭의 규칙 목록. 시각 규칙, 리셋 직후 규칙, 새 커밋 규칙이 하나씩 있습니다.">
-        <figcaption>정한 시각, 한도 리셋 직후, 새 커밋이 올라왔을 때 규칙으로 실행합니다. <a class="more" href="guide.html#schedule">자세히 보기 →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="assets/landing/isolation-ko.webp" width="1600" height="1000" loading="lazy" alt="격리 실행이 끝난 카드와 diff 보기·병합·브랜치로 남기기 버튼.">
-        <figcaption>별도 git worktree 에서 실행하고, 병합할지는 사람이 고릅니다. <a class="more" href="guide.html#isolation">자세히 보기 →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="assets/landing/decisions-ko.webp" width="1600" height="1000" loading="lazy" alt="결정함에 두 세션의 질문과 선택지, 권장 표시가 있는 화면.">
-        <figcaption>여러 세션의 질문에 한곳에서 답하면 그 세션이 큐에서 이어 실행됩니다. <a class="more" href="guide.html#decisions">자세히 보기 →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="assets/landing/timeline-ko.webp" width="1600" height="1000" loading="lazy" alt="타임라인 주 보기. 세션 카드와 목표일이 달력에 놓여 있습니다.">
-        <figcaption>큐 작업과 터미널 대화가 세션마다 달력에 놓입니다. <a class="more" href="guide.html#history">자세히 보기 →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="assets/landing/terminal-ko.webp" width="1600" height="1000" loading="lazy" alt="앱 안 대화형 터미널에서 claude와 대화하는 화면.">
-        <figcaption>주고받을 일이 있으면 앱 안 터미널에서 직접 이어 갑니다. <a class="more" href="guide.html#terminal">자세히 보기 →</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <img src="assets/landing/menubar-ko.webp" width="1200" height="750" loading="lazy" alt="메뉴 막대 아이콘을 눌러 펼친 메뉴. 5시간·주간 사용률과 자동 큐 현황이 보입니다.">
-        <figcaption>창을 닫아도 메뉴 막대에 남아 큐를 계속 실행합니다. <a class="more" href="guide.html#layout">자세히 보기 →</a></figcaption>
-      </figure></li>
-    </ul>
+    <div class="tab-grid">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>날짜와 반복</h3>
+          <p>특정일·매일·매주·매월 가운데 고르고 시각을 여러 개 둡니다. 편집기의 다음 5회 실행에서 언제 시작되는지 미리 봅니다.</p>
+        </li>
+        <li class="card">
+          <h3>리셋 직후·git ref 갱신·커넥터</h3>
+          <p>정해진 시각 없이 일이 생길 때 실행합니다. 리셋 직후는 평일 5시간 한도가 리셋될 때, git ref 갱신은 지켜보는 ref 에 새 커밋이 생겼을 때, 커넥터는 연결한 소스에 조건에 맞는 항목이 생겼을 때입니다.</p>
+        </li>
+        <li class="card">
+          <h3>넣을 곳과 단계</h3>
+          <p>회차를 자동 큐에 넣어 바로 실행하거나 To Do 에 만들어 둡니다. 단계 추가로 체인을 만들고, 파일을 고치는 규칙은 격리 실행을 켭니다.</p>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="assets/landing/schedule-ko.webp" width="1600" height="1000" loading="lazy" alt="스케줄 탭의 규칙 목록. 시각 규칙, 리셋 직후 규칙, 새 커밋 규칙이 하나씩 있습니다.">
+          <figcaption>시각 규칙, 리셋 직후 규칙, git ref 갱신 규칙이 한 목록에 있습니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot"><a class="more" href="guide.html#schedule">반복 스케줄 자세히 보기 →</a></p>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tab-name"><span class="tab-n">4</span>타임라인</p>
+      <h2>실행 기록과 목표일을 달력에서 봅니다</h2>
+      <p>큐 작업과 대화형 터미널 사용을 세션 단위로 월·주별로 돌아보고, 정해 둔 목표일까지 얼마나 왔는지 확인합니다.</p>
+    </div>
+    <div class="tab-grid flip">
+      <ul class="features" role="list">
+        <li class="card">
+          <h3>세션별 실행 기록</h3>
+          <p>날짜 칸마다 그날 마지막으로 명령을 보낸 세션이 카드로 놓이고, 큐 줄마다 결과가 보입니다. 줄을 누르면 응답과 세션 이력을 엽니다. 경로 필터로 볼 프로젝트를 고릅니다.</p>
+          <a class="more" href="guide.html#timeline">타임라인 자세히 보기 →</a>
+        </li>
+        <li class="card">
+          <h3>목표일</h3>
+          <p>아이디어 대화나 프로젝트에 끝낼 날짜를 붙입니다. 날짜가 바뀌면 날짜 수정이나 연기를, 끝나면 완료로 표시를 누릅니다. 날짜가 지났는데 끝나지 않은 목표일에는 ⚠ 지남이 붙습니다.</p>
+        </li>
+        <li class="card">
+          <h3>완료 목록과 리포트</h3>
+          <p>완료 목록에서 끝난 작업을 모아 보고, 리포트로 고른 기간의 세션을 HTML 문서 한 장으로 만듭니다.</p>
+        </li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="assets/landing/timeline-ko.webp" width="1600" height="1000" loading="lazy" alt="타임라인 주 보기. 세션 카드와 목표일이 달력에 놓여 있습니다.">
+          <figcaption>주 보기에 세션 카드와 목표일이 함께 놓입니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="tab-foot">타임라인·목표일·목표 분해는 Pro 미리보기 기능이며, 1.0.0 정식 출시 전까지 누구나 무료로 씁니다.</p>
   </div>
 </section>
 
@@ -358,6 +358,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   <div class="wrap">
     <div class="sec-head">
       <h2>받고 시작하기</h2>
+      <p>첨부·대화형 터미널·카드 조작·설정 같은 세부 기능은 <a href="guide.html">상세 가이드</a>에 정리했습니다.</p>
     </div>
     <div class="dl-grid">
       <div>
@@ -383,57 +384,6 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>자주 묻는 질문</h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>무엇이 필요한가요?</summary>
-        <div class="answer"><p>macOS 12 이상과, 로그인까지 마친 Claude Code CLI가 필요합니다.</p><a class="more" href="guide.html#start-cli">자세히 보기 →</a></div>
-      </details>
-      <details>
-        <summary>한도에 걸리면 작업은 어떻게 되나요?</summary>
-        <div class="answer"><p>실행 중이던 항목과 터미널이 리셋 대기로 바뀌고, 리셋 시각에 그 세션에서 이어 실행됩니다. 주간 한도도 같습니다.</p><a class="more" href="guide.html#limits">자세히 보기 →</a></div>
-      </details>
-      <details>
-        <summary>확인 없이 파일을 고치나요?</summary>
-        <div class="answer"><p>네. 큐 작업은 Claude Code를 확인 없이 실행합니다. 버전 관리 중인 폴더에서 쓰고, 같은 저장소를 고치는 작업이 겹치면 격리 실행을 켜십시오.</p><a class="more" href="guide.html#isolation">자세히 보기 →</a></div>
-      </details>
-      <details>
-        <summary>내 데이터나 인증 정보를 보내나요?</summary>
-        <div class="answer"><p>보내지 않습니다. 인증과 Claude 호출은 설치된 Claude Code CLI가 맡습니다. CmdQ가 직접 하는 통신은 새 버전 확인과 사용자가 넣은 링크를 받는 일이 기본입니다. 사용자가 시작하거나 켠 선택 기능(MCP 허브 검색, MCP 서버 연결 확인, 받은 일감 외부 연계)은 해당 서비스에 직접 연결하며, 대상은 <a href="privacy.html">개인정보 처리방침</a>에 모두 적혀 있습니다.</p><a class="more" href="guide.html#policy">자세히 보기 →</a></div>
-      </details>
-      <details>
-        <summary>훅·플러그인과 겹치나요?</summary>
-        <div class="answer"><p>겹치지 않습니다. 훅과 플러그인은 세션 안에서, CmdQ는 세션 밖에서 순서와 재개를 맡습니다.</p><a class="more" href="guide.html#start-extensions">자세히 보기 →</a></div>
-      </details>
-      <details>
-        <summary>돈이 드나요?</summary>
-        <div class="answer"><p>지금은 모든 기능을 무료로 씁니다. Pro 미리보기 배지가 붙은 기능은 1.0.0 정식 출시 뒤 유료로 바뀔 수 있습니다. Claude Code 사용에는 본인 계정이 쓰입니다.</p><a class="more" href="guide.html#layout">자세히 보기 →</a></div>
-      </details>
-      <details>
-        <summary>「손상되었다」는 경고가 떠요</summary>
-        <div class="answer"><p>정식 배포본에는 이 경고가 뜨지 않습니다. <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">GitHub 릴리스</a>에서 다시 받으십시오.</p><a class="more" href="guide.html#trouble">자세히 보기 →</a></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section id="support" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>후원</h2>
-    </div>
-    <p>CmdQ가 작업에 도움이 됐다면 GitHub Sponsors로 개발자를 응원해 주십시오. 보내 주신 돈은 CmdQ 개발과 유지보수에 씁니다.</p>
-    <div class="cta">
-      <a class="btn btn-outline" href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">GitHub Sponsors로 후원하기</a>
-      <a class="btn btn-ghost" href="https://github.com/doitasap/cmd-queue-releases">★ GitHub에서 Star 주기</a>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer id="site-footer">
@@ -447,6 +397,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <a href="https://github.com/doitasap/cmd-queue-releases/issues">이슈</a>
       <a href="https://github.com/doitasap/cmd-queue-releases/releases/latest">릴리스</a>
       <a href="https://github.com/doitasap/cmd-queue-releases/blob/master/LICENSE">라이선스</a>
+      <a href="https://github.com/sponsors/doitasap" target="_blank" rel="noopener">GitHub Sponsors로 후원하기</a>
     </div>
     <p class="legal">CmdQ는 독립 제품이며 Anthropic과 제휴 관계가 없고, Anthropic의 보증이나 후원을 받지 않았습니다. Claude와 Claude Code는 Anthropic, PBC의 상표입니다. Claude Code 사용에는 사용자 본인 계정과 Usage Policy를 포함한 Anthropic 약관이 적용됩니다.</p>
   </div>

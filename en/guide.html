@@ -503,7 +503,7 @@ ol.list li{padding-left:4px}
     CmdQ keeps running in the menu bar after you close the window, and the auto queue keeps going. Choose <b>Quit</b> (<kbd>⌘Q</kbd>) in the menu to stop it.
   </p>
   <p>
-    Click the icon for a menu showing your plan, both usage figures with a usage ring, each reset countdown right below its figure, a line with the check interval and last update time, and an auto queue summary (<code>Auto queue · N queued · N running · N interactive · N terminal(s) awaiting reset</code>). The last figure counts terminals that were pulled back by a usage limit and are waiting for the reset; it is not added to the queued count. The usage ring fills in 5% steps, and each menu item name starts with an emoji. Below that: <b>Refresh usage</b>, <b>Open window</b>, <b>Settings…</b>, <b>Open log folder</b>, <b>📊 Insights report… (Pro preview)</b>, a <b>Help &amp; Support</b> submenu and <b>Quit</b>. <b>Help &amp; Support</b> holds <b>About</b>, <b>Check for Updates…</b>, <b>Report a bug</b>, <b>Request a feature</b>, <b>Support CmdQ — Star on GitHub</b> and <b>Sponsor…</b>.
+    Click the icon for a menu showing your plan, both usage figures with a usage ring, each reset countdown right below its figure, a line with the check interval and last update time, and an auto queue summary (<code>Auto queue · N queued · N running · N interactive · N terminal(s) awaiting reset</code>). The last figure counts terminals that were pulled back by a usage limit and are waiting for the reset; it is not added to the queued count. The usage ring fills in 5% steps, and each menu item name starts with an emoji. Below that: <b>Refresh usage</b>, <b>Open window</b>, <b>Quick Ask</b> (opens the <a href="#ideas-quick-ask">Quick Ask window</a> without bringing up the main window), <b>Settings…</b>, <b>Open log folder</b>, <b>📊 Insights report… (Pro preview)</b>, a <b>Help &amp; Support</b> submenu and <b>Quit</b>. <b>Help &amp; Support</b> holds <b>About</b>, <b>Check for Updates…</b>, <b>Report a bug</b>, <b>Request a feature</b>, <b>Support CmdQ — Star on GitHub</b> and <b>Sponsor…</b>.
     <b>Report a bug</b> opens a prefilled GitHub issue in your browser with the app version, macOS version and CPU type. Nothing is sent until you submit it.
   </p>
   <p>
@@ -742,6 +742,16 @@ ol.list li{padding-left:4px}
     <li>In questions with the MCP toggle off, it can use web lookups (WebFetch and WebSearch) to read an address or search before answering.</li>
   </ul>
 
+  <h3 id="ideas-brief">Work briefs and interview cards</h3>
+  <ul class="list">
+    <li>When the chat settles on actual work or a direction, claude adds a five-part brief to its reply: <b>purpose</b> (why, and who uses it), <b>floor</b> (what must hold, and how to check it), <b>ceiling</b> (where it may do better), <b>do not touch</b> (out of scope; suggest only, don't change), and <b>done check</b> (what shows it is finished). Simple questions such as fact checks or explanations get no brief.</li>
+    <li>Parts you didn't state, or that claude filled in by guessing, are marked as needing confirmation, and only those parts are asked in an <b>interview card</b> under the reply. A card has up to 3 questions with 2 to 4 options each, and the recommended option comes first, marked &ldquo;(Recommended)&rdquo;. When every part is settled there is no card.</li>
+    <li>Click an option (questions that allow several picks show &ldquo;You can pick more than one&rdquo;). If none fits, write in the <b>Type your own</b> box under the question, then press <b>Send answers</b>; <code>Enter</code> in that box also sends. Your answers go out as the next question, starting with &ldquo;Interview answers:&rdquo;. Unanswered questions are left out.</li>
+    <li>A card you answered shows <b>Answers sent</b> with the text that was sent. If you sent a different question from the chat box instead, the card stays dimmed with &ldquo;Closed: a different question was sent.&rdquo; Reopening the chat shows the same state. If the answers can't be sent because a reply is still in progress, the card shows &ldquo;Couldn't send the answers&hellip;&rdquo; and stays open.</li>
+    <li>When claude proposes a queue item, it writes the command in the same five-part form. A reply that waits for queue results (&ldquo;Waiting for results&rdquo;) gets no interview card.</li>
+    <li>If claude breaks the card format (too many or too long questions or options, for example), the reply shows without a card. Interview answers sent in a turn that ended on a limit or error stay as <b>Answers sent</b>; to ask again, use the chat box.</li>
+  </ul>
+
   <h3>Sending to the queue</h3>
   <ul class="list">
     <li>There are three entry points, and all of them open the same sheet.
@@ -806,6 +816,19 @@ ol.list li{padding-left:4px}
     <li>If you delete an item from the queue, its row does not disappear but becomes <b>Deleted item</b>.</li>
     <li>Deleting an idea chat does not delete the queue items or workspaces made from it. Only the link marks disappear.</li>
     <li>One idea can produce several workspaces, and several ideas can link to one workspace. The Workspace tab has no mark for this link.</li>
+  </ul>
+
+  <h3 id="ideas-quick-ask">Quick Ask window</h3>
+  <ul class="list">
+    <li>Ask from a small window while you work in another app. Click <b>Quick Ask</b> in the menu bar menu, or press the global shortcut you set in Settings, and the window opens at the top center of the screen. It also appears over full-screen apps, and the CmdQ main window stays where it is.</li>
+    <li>There is no global shortcut at first. In Settings › <b>Shortcuts</b>, use the <b>Quick Ask window (works in other apps)</b> group at the top: click the key field, press the combination, then save. It needs <kbd>⌃</kbd>, <kbd>⌥</kbd> or <kbd>⌘</kbd>; Shift alone and combinations such as <kbd>⌘C</kbd> or <kbd>⌘V</kbd> are refused. If another app already uses the combination, settings are not saved and the reason appears at the top of Settings. Pressing the shortcut again closes the window.</li>
+    <li>Type a question and press <kbd>Enter</kbd> to send (<kbd>Shift+Enter</kbd> adds a new line). The answer appears in the same window as it arrives.</li>
+    <li>If the clipboard holds text when the window opens, a <b>Clipboard</b> chip appears under the box. With the chip on, that text is sent after your question. Click the chip to turn it off or on. Text longer than the question limit is cut and the chip shows <b>partial</b>. With an empty clipboard or no text, there is no chip.</li>
+    <li>Each question starts a new idea chat, which stays in the Ideas tab list. The model and effort are the idea chat defaults from Settings.</li>
+    <li><b>Copy</b> (<kbd>⇧⌘C</kbd>) puts the whole answer on the clipboard. <b>Continue in conversation</b> (<kbd>⌘J</kbd>) brings up the main window, opens that chat in the Ideas tab and closes the Quick Ask window. If the answer is still coming, the main chat picks it up.</li>
+    <li>If the answer made proposals, the window shows a single line, "N proposals, review them in the conversation". Handle them in that chat and in <a href="#proposals">Proposals</a>.</li>
+    <li>Clicking outside hides the window, but the answer keeps coming. Open it again and the last question and answer are still there. <kbd>Esc</kbd> closes the window and, once the answer is complete, also clears the question and answer. Links in an answer don't open in this window; use <b>Continue in conversation</b> and open them in the main window.</li>
+    <li>If Claude Code isn't installed or the first-run consent hasn't been given, the window shows the reason. Usage limits work the same as for idea chats below.</li>
   </ul>
 
   <h3>Usage limit</h3>
@@ -1860,6 +1883,9 @@ ol.list li{padding-left:4px}
     <li>Turn off <b>Attach run outputs automatically</b> on the Data tab, in the <b>Attachments</b> card of Settings (on by default). Turning it off applies from the next run, and attachments already added stay.</li>
   </ul>
 
+  <h3>Showing in Finder</h3>
+  <p>Click <b>Finder</b> on an output row to show the file selected in Finder. It shows the original the run created first. If the original was deleted (for example, cleaned out of <code>/tmp</code>), it shows the copy CmdQ keeps. If neither exists, a notice appears. The button is in a card's 📎 drawer and in the 📎 attachments dialog of an interactive terminal.</p>
+
   <h3>Adding to materials</h3>
   <p>Click <b>Add to materials</b> on an output row to open the <b>Where to add in materials</b> dialog. The button is in a card's 📎 drawer.</p>
   <ul class="list">
@@ -2894,6 +2920,7 @@ ol.list li{padding-left:4px}
   </p>
   <ul class="list">
     <li>A combination needs <kbd>⌘</kbd>, <kbd>⌥</kbd> or <kbd>⌃</kbd>.</li>
+    <li>The <b>Quick Ask window (works in other apps)</b> group at the top holds one global shortcut that also works outside the app. It has no default and is registered when you save; if another app already uses the combination, settings are not saved (<a href="#ideas-quick-ask">Quick Ask window</a>).</li>
     <li>A combination already in use is refused with the name of the action that has it.</li>
     <li>If you had already assigned <kbd>⌘K</kbd> to another action, Search starts as <b>None</b>. Assign it a combination in Settings to use it.</li>
     <li>If you saved shortcut settings before, <kbd>⌘1</kbd> stays on Workspace and <kbd>⌘2</kbd> on Schedule, and <b>Switch to Ideas</b> starts as <b>None</b>. Assign it a combination under <b>Shortcuts</b> in Settings to use it.</li>
@@ -2902,7 +2929,7 @@ ol.list li{padding-left:4px}
   </ul>
   <h3>When shortcuts work</h3>
   <ul class="list">
-    <li>Only while the CmdQ window has focus.</li>
+    <li>Only while the CmdQ window has focus. The Quick Ask window global shortcut is the one exception and works while you use other apps.</li>
     <li>In a text field, only combinations with <kbd>⌘</kbd>, <kbd>⌥</kbd> or <kbd>⌃</kbd> fire.</li>
     <li>With a full-screen view open (terminal, history, settings), only Settings, Search, Add snippet, Back and Forward work. Decision inbox also works over an interactive terminal or session history.</li>
     <li>Terminals closes the terminal list when it's open. With an interactive terminal open, it puts the terminal in the background like <b>Run in background</b>: a terminal opened from the list goes back to the list, and one opened elsewhere goes back to the main window.</li>

@@ -1840,6 +1840,7 @@ ol.list li{padding-left:4px}
     <li>When: a headless run attaches them when it finishes successfully, and an interactive terminal attaches them when the terminal ends.</li>
     <li>Which files: files with the extension <code>md</code>, <code>markdown</code>, <code>html</code>, <code>htm</code>, <code>txt</code>, <code>json</code>, <code>csv</code>, <code>tsv</code>, <code>yaml</code>, <code>yml</code> or <code>pdf</code>. Files created in a folder outside the project count too.</li>
     <li>Left out: code files, anything under <code>/tmp</code>, <code>.git</code> and <code>node_modules</code> folders, <code>.claude/</code> in your home folder, the app data folder, and symbolic links.</li>
+    <li>Files named in the final answer: document files the run's final answer names by absolute path (including <code>~/</code>) are attached too, such as a report a script wrote or a skill report kept under <code>/tmp</code>. For these, <code>/tmp</code> is allowed but the other exclusions still apply, and only files changed after the run started are attached.</li>
     <li>The attachment is a copy of the original. Editing the same file again doesn't add another attachment; only the copy is replaced.</li>
   </ul>
   <div class="table-wrap">
@@ -1849,6 +1850,7 @@ ol.list li{padding-left:4px}
       <tbody>
         <tr><td>A file created or overwritten with Write</td><td class="def">Attached as an output. If the same original is already attached, only its copy is replaced</td></tr>
         <tr><td>A file only changed with Edit</td><td class="def">Its copy is replaced only when an output for the same original is already attached. Otherwise nothing is attached, so an output you deleted doesn't come back from an edit alone</td></tr>
+        <tr><td>A file only named in the final answer</td><td class="def">Attached as an output if it changed after the run started. A file that was already there is not attached</td></tr>
         <tr><td>A left-out file</td><td class="def">Not attached</td></tr>
       </tbody>
     </table>

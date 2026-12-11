@@ -946,7 +946,7 @@ ol.list li{padding-left:4px}
     <li>When the auto queue picks the next item, <b>Waiting for reset</b> items come first, then resumed items whose session last ran within 59 minutes, so they run while the prompt cache is still alive and cost less (session-first runs, <b>Pro Preview</b>). Everything else runs from the top.</li>
     <li><b>Move to To Do</b> on a waiting or failed auto queue card moves it back.</li>
     <li>Drag a <b>Queued</b> or <b>Waiting for reset</b> card up or down to change the order. Running and finished cards stay put.</li>
-    <li>When two or more auto queue cards target the same session, they are grouped under one card, placed where the first of them to run sits; finished cards ahead of it move into the group. Replies you add with <b>Send to queue</b> in the decision inbox join the path card that first ran that session, starting with the first reply. The front card is the running one, otherwise the queued one that runs next, otherwise the one that finished running most recently. Path cards follow the same order. Click <b>N more in session</b> to show the rest below it; while the group is collapsed, the button also counts the running and queued cards inside (for example <b>1 more in session · 1 queued</b>). Those cards can't be dragged. Dragging the front card moves the whole group and keeps its run order, even when the front card has finished, as long as the group still has a queued card; dragging any other card moves only that card. Either way, the cards you didn't drag keep their run order, and a card dropped right below a group doesn't become its child even if you drag it to the right.</li>
+    <li>Linked cards fold under one card: child commands, cards that use the same session, split-bundle step cards and their original request card, continuations, and cards joined by a prerequisite all fold the same way, in both the auto queue and To Do. Child commands always move with their parent. The group is placed where the first of them to run sits; finished cards ahead of it move into the group. Replies you add with <b>Send to queue</b> in the decision inbox join the path card that first ran that session, starting with the first reply. The front card is the running one, otherwise the queued one that runs next, otherwise the one that finished running most recently. Path cards follow the same order. Groups start collapsed; click <b>N more linked</b> to show the rest below it. While the group is collapsed, the button also counts the running, queued and failed cards inside (for example <b>1 more linked · 1 queued</b>), and an expanded group stays expanded after a restart. Child commands are indented with a solid line, other linked cards with a dashed one. Going to a folded card from the relations panel expands its group, and while a relation or bundle filter or <b>Running</b> is on, every group stays expanded. In a group that holds only child commands you can drag a child to reorder it; cards inside a group linked to other cards can't be dragged. Dragging the front card moves the whole group and keeps its run order, even when the front card has finished, as long as the group still has a queued card; dragging any other card moves only that card. Either way, the cards you didn't drag keep their run order, and a card dropped right below a group doesn't become its child even if you drag it to the right.</li>
   </ul>
 
   <h3>Status badges</h3>
@@ -1001,7 +1001,7 @@ ol.list li{padding-left:4px}
     <li>Chains go one level deep. A card that already has children can't become a child.</li>
     <li>Only <b>Queued</b> or <b>Waiting for reset</b> cards can be dragged. This works in both the auto queue and To Do.</li>
     <li>Dragging is locked while <b>Show all</b> is on. Pick a single tab first.</li>
-    <li>Use ▾ / ▸ on the parent to expand or collapse its children.</li>
+    <li>Use <b>N more linked</b> / <b>Collapse</b> on the parent to expand or collapse its children.</li>
   </ul>
 
   <h3>How a chain runs</h3>
@@ -1067,7 +1067,7 @@ ol.list li{padding-left:4px}
       <thead><tr><th scope="col">Link</th><th scope="col">Axis</th><th scope="col">Created by</th><th scope="col">Effect on the run</th><th scope="col">Where the card shows it</th></tr></thead>
       <tbody>
         <tr><td><b>Chain child</b></td><td class="def">Order, conversation, folder</td><td class="def">Dragging right, an add-bar chain, a proposal with chain steps, a "continue after this session" proposal for an isolated session</td><td class="def">Starts after the parent and earlier children are Done, resumes the parent's session, and shares the parent's worktree if it is isolated (<a href="#chain">Chains</a>)</td><td class="def">Indented under the parent; <b>Run order</b> in the links panel</td></tr>
-        <tr><td><b>Same-session card</b></td><td class="def">Conversation</td><td class="def">Session-target cards, <b>Send to queue</b> in the Decision inbox, a "continue after this session" proposal for a non-isolated session</td><td class="def">Resumes that session and waits while another run holds it. Order follows queue position</td><td class="def">The folded <b>N more in session</b>; <b>Same conversation (session)</b> in the panel</td></tr>
+        <tr><td><b>Same-session card</b></td><td class="def">Conversation</td><td class="def">Session-target cards, <b>Send to queue</b> in the Decision inbox, a "continue after this session" proposal for a non-isolated session</td><td class="def">Resumes that session and waits while another run holds it. Order follows queue position</td><td class="def">The folded <b>N more linked</b>; <b>Same conversation (session)</b> in the panel</td></tr>
         <tr><td><b>Predecessor wait</b></td><td class="def">Order</td><td class="def">Goal branches (<a href="#goals">Goal breakdown</a>)</td><td class="def">Starts only after every listed card is Done and its isolated changes reached the original folder</td><td class="def"><b>Waiting on #n</b> chip; <b>Run order</b> in the panel</td></tr>
         <tr><td><b>Bundle step</b></td><td class="def">Tracking (+ order)</td><td class="def">Accepting a queue-item proposal that carries a bundle key (changes in other modules, task splitting)</td><td class="def">The bundle itself doesn't affect runs. If the step lists <b>steps that must finish first</b>, it waits under the same rule as a predecessor wait</td><td class="def">🔗 bundle chip; <b>Bundle #n · x/y done</b> in the panel</td></tr>
         <tr><td><b>Continuation</b></td><td class="def">Tracking</td><td class="def">A card created by accepting a proposal from another card</td><td class="def">None</td><td class="def"><code>→ #n</code> chip; <b>Continuations</b> in the panel</td></tr>
@@ -1757,7 +1757,7 @@ ol.list li{padding-left:4px}
   <div class="sec-head">
     <h2>Card buttons</h2>
     <p>Which buttons appear depends on the item's queue and status. Main actions (<b>Stop</b>, <b>Run now</b>, <b>Run again</b>, <b>To auto queue</b>, <b>Result</b>) are text buttons; hover an icon button to see its name.</p>
-    <p>Buttons sit in two groups. On the left are the frequent ones (text buttons, then View progress, Edit, Move to To Do, Detach, Full session history, Run interactively). Past a faint divider on the right are the rare ones (bookmark, revert, 📎, 🔔, Delete), with Delete always last. When the queue is narrow, the button row drops below the chips with the left group on the left and the right group at the right edge; narrower still, only the right group moves to a second line. A group never wraps inside itself.</p>
+    <p>Buttons sit in two groups. On the left are the frequent ones (text buttons, then Read-only terminal, Edit, Move to To Do, Detach, Full session history, Run interactively). Past a faint divider on the right are the rare ones (bookmark, revert, 📎, 🔔, Delete), with Delete always last. When the queue is narrow, the button row drops below the chips with the left group on the left and the right group at the right edge; narrower still, only the right group moves to a second line. A group never wraps inside itself.</p>
   </div>
   <div class="table-wrap">
     <table>
@@ -1768,7 +1768,7 @@ ol.list li{padding-left:4px}
         <tr><td><b>Promote to the auto queue</b></td><td>▶ To auto queue</td><td class="def">To Do</td><td class="def">Moves the item (and its chain) to the end of the auto queue</td></tr>
         <tr><td><b>Re-run</b></td><td>▶ Run again</td><td class="def">Failed</td><td class="def">Runs it again</td></tr>
         <tr><td><b>Stop (move back to queued)</b></td><td>Stop</td><td class="def">Running</td><td class="def">Stops the process and moves the item, with its chain, to To Do. Until it exits the button locks as <b>Stopping…</b> and a <b>Stopping</b> tag shows</td></tr>
-        <tr><td><b>View progress (read-only)</b></td><td>👁</td><td class="def">Running</td><td class="def">Opens the live log (<a href="#history">Progress and history</a>)</td></tr>
+        <tr><td><b>Read-only terminal</b></td><td>▭</td><td class="def">Running</td><td class="def">Opens a read-only terminal with the run output and action items (<a href="#history">Progress and history</a>)</td></tr>
         <tr><td><b>Move to To Do</b></td><td>→]</td><td class="def">Auto queue, waiting or failed</td><td class="def">Moves the item back to To Do</td></tr>
         <tr><td><b>View the response</b></td><td>Result</td><td class="def">Done</td><td class="def">Shows claude's reply as <b>Markdown</b> or <b>Raw text</b></td></tr>
         <tr><td><b>Full session history</b></td><td>≡</td><td class="def">Has a session</td><td class="def">Every question in the session, including what you typed in interactive terminals</td></tr>
@@ -2230,6 +2230,27 @@ ol.list li{padding-left:4px}
     </table>
   </div>
 
+  <h3 id="materials-browser-extension">Browser extension CmdQ Clipper</h3>
+  <p>CmdQ Clipper is a Chrome side panel extension. It adds the tabs you pick as link materials of a project in one go, and it summarizes, suggests on, or analyzes the page you are viewing and saves the result as a memo material. The extension only draws the screen. CmdQ does the saving and runs claude, receiving requests on a port that opens only inside this PC (<code>127.0.0.1</code>). The extension's screens are in Korean only for now.</p>
+  <ul class="list">
+    <li><b>Install</b>: It is not on the Chrome Web Store. Run <code>npm install &amp;&amp; npm run build</code> in <code>extensions/cmdq-clipper</code> of the repository, turn on Developer mode in Chrome <code>chrome://extensions</code>, and load the <code>dist</code> folder with "Load unpacked".</li>
+    <li><b>Turn the link on</b>: <a href="#settings">Settings</a> → General tab → <b>Browser extension link</b>. It is off by default and applies as soon as you switch it (independent of the <b>Save</b> button at the bottom). When on, the <b>Port</b> and the <b>Pairing code</b> (64 hexadecimal characters, 0-9 and a-f) appear. The port may change each time you turn it on.</li>
+    <li><b>Pairing</b>: <b>Open extension options</b> copies the code and opens the extension options tab in Chrome with the port filled in. Paste the code and press 「연결 확인 후 저장」 (check and save). The extension checks the connection before saving.</li>
+    <li><b>Adding tabs</b>: In 「탭 담기」 (add tabs) of the side panel, check http and https tabs of the current window, pick a project, and add them. Up to 50 at a time. The result shows counts for added, duplicate, over the limit, and rejected. An address already in the project is a duplicate, and anything past the 100-material limit of a project is skipped as over the limit.</li>
+    <li><b>Summary, suggestion, analysis</b>: In 「요약·제안·분석」, pick a mode (요약 summary, 제안 suggestion, 분석 analysis) and press 「실행」 (run). For a site it has not read before, Chrome asks for access to that site. The first 60,000 characters of the page body are sent.
+      <ul>
+        <li>A summary comes back in the order conclusion first → basics → understanding → in depth → sources. Up to 180 seconds.</li>
+        <li>A suggestion runs only after you write the direction you want (up to 2,000 characters). Up to 180 seconds.</li>
+        <li>An analysis turns the page into a draft implementation spec. If you pick a project in 「참고할 프로젝트」 (project to refer to), Claude reads that project, its linked modules, and its materials folder read-only. Up to 10 minutes.</li>
+        <li>Only one runs at a time. If one is running in another tab, you see a message that one is already running. 「중지」 (stop) cancels it.</li>
+      </ul>
+    </li>
+    <li><b>Results</b>: Results are drawn as text only (no scripts or images from the page are loaded). Only mermaid diagrams are drawn as pictures, in an isolated page inside the extension. You can copy the result, open it in a popup, save it as a memo material of the chosen project (the first line keeps the source address), or continue it in a new <a href="#ideas">idea chat</a>, which receives the result as an attachment.</li>
+    <li><b>Security</b>: The link opens only inside this PC. CmdQ handles a request only when its address (Host) is <code>127.0.0.1:&lt;port&gt;</code>, its origin (Origin) is this extension, and the pairing code matches. If you suspect the code leaked, press <b>Regenerate</b>. The old code stops working at once. The code is stored in <code>[browser_bridge]</code> of <code>config.toml</code>, so take care when you back up or sync that file.</li>
+    <li><b>Status</b>: Settings shows the <b>Last connected</b> time and the number of <b>Rejected requests</b>. If rejected requests keep rising, another program is calling this port.</li>
+    <li><b>When it won't connect</b>: If the side panel says CmdQ or the link is off, check that CmdQ is running, the link is on, and the port in the extension options matches the port in Settings. On a work PC, Chrome policies (<code>chrome://policy</code>) may block unpacked extensions or requests to <code>127.0.0.1</code>, and a local proxy or security program that changes request headers can also block the connection.</li>
+  </ul>
+
   <h3>[자료] in queued commands</h3>
   <div class="table-wrap">
     <table>
@@ -2409,7 +2430,7 @@ ol.list li{padding-left:4px}
       <caption class="vh">History views</caption>
       <thead><tr><th scope="col">View</th><th scope="col">Open with</th><th scope="col">Shows</th></tr></thead>
       <tbody>
-        <tr><td>Live log</td><td class="def">👁 on a running card</td><td class="def">What the queue run is doing, read-only. It doesn't attach a terminal. When the run ends, the log says how it ended</td></tr>
+        <tr><td>Read-only terminal</td><td class="def">▭ on a running card</td><td class="def">The queue run's output, streamed into a terminal you can't type in. The latest <b>action items</b> (to-do list) the task set up stay pinned at the top by stage, with the done count and the item in progress. It doesn't attach an interactive terminal, so the run isn't affected, and terminal control characters in the output are removed. It first draws the last 200 output records; read earlier output in the response view or session history after the run. When the run ends, the terminal says how it ended</td></tr>
         <tr><td>Response</td><td class="def">💬 on a done card</td><td class="def">The command and claude's reply, as <b>Markdown</b> or <b>Raw text</b>. Images and video in the reply aren't loaded; their markup shows as code</td></tr>
         <tr><td>Session history</td><td class="def">≡ on a card, 🕐 <b>History</b>, 🕐 in a bookmark, 🕐 in the terminal header</td><td class="def">Every question in the session, with replies one click away</td></tr>
         <tr><td>Question search</td><td class="def">🔍 in the header (<kbd>⌘K</kbd>)</td><td class="def">Finds your questions across all sessions and opens that question's reply in session history. A result row's <b>Terminal</b> (<kbd>⌘Enter</kbd>) continues it right away</td></tr>
@@ -2421,7 +2442,7 @@ ol.list li{padding-left:4px}
     <li>Press <kbd>⌘F</kbd> in the response window or session history to open a <b>Find in text</b> bar. Matches are highlighted as you type (case doesn't matter), and <kbd>Enter</kbd>, <kbd>F3</kbd> or the up and down buttons on the bar move between them; <kbd>Shift+Enter</kbd> goes to the previous match. When the text changes, the same query is counted again. <kbd>Esc</kbd> once closes only the find bar and clears the query; a second <kbd>Esc</kbd> closes the window.</li>
     <li>On a reply, <b>⧉ Copy</b> copies it and <b>← Back</b> (<kbd>⌃←</kbd>) returns to the list. In a card's <b>💬</b> response window, <b>⧉ Copy</b> is always in the action row at the bottom.</li>
     <li>For an answer you sent from the decision inbox, a collapsed <b>Questions answered</b> section sits above the question. Expand it to see the summary, questions and choices of the reply it answered. The same goes for a reply opened from header search. An answer to a single text question carries no marker, so it shows as an ordinary question.</li>
-    <li>Run logs are what the response and live log read. Settings controls when they're compressed and deleted. Session history comes from Claude Code's own files, which Claude Code deletes on its own schedule (<a href="#trouble">Troubleshooting</a>).</li>
+    <li>Run logs are what the response view and the read-only terminal read. Settings controls when they're compressed and deleted. Session history comes from Claude Code's own files, which Claude Code deletes on its own schedule (<a href="#trouble">Troubleshooting</a>).</li>
   </ul>
 
   <h3>Question search</h3>
@@ -2462,7 +2483,7 @@ ol.list li{padding-left:4px}
     <li>If a queue run ends by asking in plain text without a block, CmdQ still guesses it is a text question and collects it, looking for several questions and recommended marks too. These cards are marked <b>Guess</b>, and a choice that includes (Recommended) is also marked <b>Recommended</b>. Conditional closings such as "let me know if you need anything else" aren't treated as questions.</li>
     <li>When there are several questions, you answer them step by step, as with interviews. For text questions, only the answers are sent, one per line as <code>A1: …</code>, <code>A2: …</code>, without quoting the questions.</li>
     <li>Like text questions, queue questions aren't sent to an interactive terminal. If the session is open in an interactive terminal in CmdQ, the card says "Queue questions aren't sent to an interactive terminal. Answer in that terminal".</li>
-    <li>Session history and the response view don't show the decision block. Only the summary, questions and choices written before it remain. If the reply is only a block, or the block is one the inbox can't read, it is shown as is. The live log you watch during a run shows the block as written.</li>
+    <li>Session history and the response view don't show the decision block. Only the summary, questions and choices written before it remain. If the reply is only a block, or the block is one the inbox can't read, it is shown as is. The read-only terminal you watch during a run shows the block as written.</li>
   </ul>
 
   <h3>Answering</h3>
@@ -2671,7 +2692,7 @@ ol.list li{padding-left:4px}
     <li><b>Set target date</b> and <b>Postpone target date</b> proposals come from Ideas chats, auto-queue runs, interactive terminals opened in CmdQ, and the general session scan. They appear when a conversation decides or postpones the date for finishing something and the target (an idea chat or a project) can be determined; if it can't, nothing appears (<a href="#timeline">Target dates in the Timeline</a>).</li>
     <li><b>Create workspace</b> proposals come only from an Ideas chat. A block of the same form found in the answer of an auto-queue run or by the general session scan is not posted.</li>
     <li>If you delete an idea, the proposal cards that came from its chat stay. Clicking <b>Go to chat</b> then doesn't open a chat; the card only shows "This idea conversation has been deleted."</li>
-    <li>Session history and the response view hide proposal blocks. The live log you watch during a run shows them as written.</li>
+    <li>Session history and the response view hide proposal blocks. The read-only terminal you watch during a run shows them as written.</li>
   </ul>
 
   <h3>What a card shows</h3>
@@ -2819,6 +2840,7 @@ ol.list li{padding-left:4px}
         <tr><td>Theme</td><td class="def">Dark (default) · Light</td></tr>
         <tr><td>Terminal window width</td><td class="def">Default (up to 1000px) · Full width. Applies to an open terminal right away</td></tr>
         <tr><td>Start at login</td><td class="def">Starts CmdQ in the menu bar when you log in so the auto queue keeps going</td></tr>
+        <tr><td>Browser extension link</td><td class="def">Off by default. When on, a port reachable only from this PC opens so the browser extension CmdQ Clipper can send links, notes, and summary requests. Applies as soon as you switch it. Port, pairing code, Regenerate, Open extension options (<a href="#materials-browser-extension">Browser extension CmdQ Clipper</a>)</td></tr>
         <tr class="grp"><td colspan="2">Notifications</td></tr>
         <tr><td>Notification style</td><td class="def">How you're notified: <b>Off</b> · <b>System only</b> (default) · <b>Popup</b> · <b>Top widget</b> · <b>Popup + widget</b>. <b>Off</b> silences everything, including decision requests (<a href="#notify">Notifications</a>)</td></tr>
         <tr><td>Decision requests</td><td class="def">On by default. Alerts when a new decision request arrives. Card 🔔 doesn't apply (except sessions with 🔔 turned off)</td></tr>

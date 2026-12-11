@@ -223,22 +223,19 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <ul class="features" role="list">
         <li class="card">
           <h3>Talk by topic, no project needed</h3>
-          <p>Conversations are organized by topic, not by path. The rail on the right collects progress, sources, and summaries in its Progress, Sources, and Notes tabs. Once the work takes shape, claude writes it up as a brief and asks only about the parts you haven't decided.</p>
-        </li>
-        <li class="card">
-          <h3>Accept a proposal to create a queue item or schedule</h3>
-          <p>When claude ends an answer with a proposal for a queue item, a new schedule, or a target date, it shows up as a card in Proposals. Accepting it creates the item the same way you would by hand. Nothing changes until you accept. You can also send an answer straight on with Continue in queue.</p>
-          <a class="more" href="guide.html#proposals">Proposals: details →</a>
-        </li>
-        <li class="card">
-          <h3>Run a goal in steps</h3>
-          <p>Write what done looks like in the Goal field and click Run in steps. claude drafts a step plan, and once you approve it the steps enter the queue as a chain.</p>
-          <a class="more" href="guide.html#goals">Goal breakdown: details →</a>
-        </li>
-        <li class="card">
-          <h3>Ask from any app</h3>
-          <p>Click Quick Ask in the menu bar, or press a shortcut you set, and a small window opens. Ask there without bringing up the main window. To keep the conversation going, click Continue in conversation and it moves to the Ideas tab.</p>
+          <p>Conversations are organized by topic, not by path. From any app, click Quick Ask in the menu bar or press a shortcut you set to ask in a small window, then click Continue in conversation to carry it into the Ideas tab. The rail on the right collects progress, sources, and summaries in its Progress, Sources, and Notes tabs. Once the work takes shape, claude writes it up as a brief and asks only about the parts you haven't decided.</p>
           <a class="more" href="guide.html#ideas-quick-ask">Quick Ask: details →</a>
+        </li>
+        <li class="card">
+          <h3>Ask for ideas, and it checks what exists first</h3>
+          <p>Ask for ideas or a way around a problem, and claude first searches the web for similar services and cases and opens them. It then gives you a few ideas and the strongest case against them, citing what it opened. Ask it to build a service, and it designs in stages, from security to infrastructure.</p>
+          <a class="more" href="guide.html#ideas-thinking">How answers are framed: details →</a>
+        </li>
+        <li class="card">
+          <h3>Accept a proposal or split a goal to hand work to the queue</h3>
+          <p>When claude ends an answer with a proposal for a queue item, a new schedule, or a target date, it shows up as a card in Proposals. Accepting it creates the item the same way you would by hand. Nothing changes until you accept. You can also send an answer straight on with Continue in queue. For bigger work, write what done looks like in the Goal field and click Run in steps. Once you approve the step plan claude drafts, the steps enter the queue as a chain.</p>
+          <a class="more" href="guide.html#proposals">Proposals: details →</a>
+          <a class="more" href="guide.html#goals">Goal breakdown: details →</a>
         </li>
       </ul>
       <div class="shots">
@@ -273,7 +270,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
         </li>
         <li class="card">
           <h3>Check the result and decide</h3>
-          <p>Open View the response on a card to read the result. An isolated run works in a separate git worktree. When it ends, you choose View diff, Merge, Keep as branch, or Discard.</p>
+          <p>While a task runs, watch it in a read-only terminal that looks the same as Claude Code. Afterwards, open View the response to read the result. An isolated run works in a separate git worktree. When it ends, you choose View diff, Merge, Keep as branch, or Discard.</p>
           <a class="more" href="guide.html#isolation">Isolated runs: details →</a>
         </li>
       </ul>
@@ -288,7 +285,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
         </figure>
       </div>
     </div>
-    <p class="tab-foot">Pull in GitHub issues or Todoist tasks through the <a href="guide.html#inbox">Inbox</a>, and they go into the queue once you approve them. Keep a project's docs and links as <a href="guide.html#materials">Project materials</a>, and claude works from them. Attachments, the interactive terminal, and card actions are covered in the <a href="guide.html#add">guide</a>.</p>
+    <p class="tab-foot">Pull in GitHub issues or Todoist tasks through the <a href="guide.html#inbox">Inbox</a>, and they go into the queue once you approve them. Keep a project's docs and links as <a href="guide.html#materials">Project materials</a>, and claude works from them. Make a summary once and the materials are sorted into chapters by topic, so they read like a book: summary, contents, then chapters. Attachments, the interactive terminal, and card actions are covered in the <a href="guide.html#add">guide</a>.</p>
   </div>
 </section>
 
@@ -330,13 +327,13 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
     <div class="sec-head">
       <p class="tab-name"><span class="tab-n">4</span>Timeline</p>
       <h2>See past runs and target dates on a calendar</h2>
-      <p>Look back over queue runs and interactive terminal use by month or week, one card per session, and check how close you are to the target dates you set.</p>
+      <p>Look back over queue runs and interactive terminal use by day, week or month, one card per session, and check how close you are to the target dates you set.</p>
     </div>
     <div class="tab-grid flip">
       <ul class="features" role="list">
         <li class="card">
           <h3>Run history by session</h3>
-          <p>Each day shows the sessions whose last command was sent that day, and each queue line shows its result. Click a line to open the response and the session history. Use Path filter to pick projects. Cards are grouped by project, and each group shows the cost and tokens it used in that period.</p>
+          <p>Each day shows the sessions whose last command was sent that day, and each queue line shows its result. Click a line to open the response and the session history. Use Path filter to pick projects. Cards are grouped by project, and each group shows the cost and tokens it used in that period. The Day view lays out one day's work in time order under a one-line summary.</p>
           <a class="more" href="guide.html#timeline">Timeline: details →</a>
         </li>
         <li class="card">

@@ -223,22 +223,19 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
       <ul class="features" role="list">
         <li class="card">
           <h3>프로젝트 없이 주제로 대화합니다</h3>
-          <p>대화는 경로와 상관없이 주제로 나눕니다. 오른쪽 레일의 진행·자료·정리 탭에 진행 상황과 모은 자료, 요약이 쌓입니다. 할 일이 정해지면 claude가 작업 지시서로 정리하고, 아직 정하지 않은 부분만 되묻습니다.</p>
-        </li>
-        <li class="card">
-          <h3>제안을 수락하면 큐 항목이나 스케줄이 됩니다</h3>
-          <p>claude가 답 끝에 큐 항목·새 스케줄·목표일 제안을 남기면 제안함에 카드로 뜹니다. 수락하면 직접 만들 때와 같은 경로로 만들어지고, 수락하기 전에는 아무것도 바뀌지 않습니다. 답 아래 큐로 이어가기로 바로 보낼 수도 있습니다.</p>
-          <a class="more" href="guide.html#proposals">제안함 자세히 보기 →</a>
-        </li>
-        <li class="card">
-          <h3>목표를 단계로 나눠 실행합니다</h3>
-          <p>목표 칸에 끝났다고 볼 기준을 적고 단계로 나눠 실행을 누르면 claude가 단계 계획을 세웁니다. 계획을 승인하면 단계가 체인으로 큐에 들어갑니다.</p>
-          <a class="more" href="guide.html#goals">목표 분해 자세히 보기 →</a>
-        </li>
-        <li class="card">
-          <h3>다른 앱을 쓰다가도 바로 묻습니다</h3>
-          <p>메뉴 막대에서 빠른 질문을 누르거나 직접 정한 단축키를 쓰면 작은 창이 열립니다. 메인 창을 열지 않고 그 창에서 묻습니다. 이야기를 더 이어 가려면 대화에서 계속을 눌러 아이디어 탭으로 옮깁니다.</p>
+          <p>대화는 경로와 상관없이 주제로 나눕니다. 다른 앱을 쓰다가도 메뉴 막대의 빠른 질문이나 직접 정한 단축키로 작은 창을 열어 묻고, 대화에서 계속을 누르면 아이디어 탭으로 이어집니다. 오른쪽 레일의 진행·자료·정리 탭에 진행 상황과 모은 자료, 요약이 쌓입니다. 할 일이 정해지면 claude가 작업 지시서로 정리하고, 아직 정하지 않은 부분만 되묻습니다.</p>
           <a class="more" href="guide.html#ideas-quick-ask">빠른 질문 창 자세히 보기 →</a>
+        </li>
+        <li class="card">
+          <h3>아이디어를 물으면 근거부터 찾아 답합니다</h3>
+          <p>방법이나 아이디어를 물으면 claude가 먼저 웹에서 비슷한 서비스와 사례를 찾아 열어 봅니다. 열어 본 원문을 근거로 달고 아이디어 몇 가지와 반론을 냅니다. 서비스를 만들자고 하면 보안부터 인프라까지 단계로 나눠 설계합니다.</p>
+          <a class="more" href="guide.html#ideas-thinking">답의 틀 자세히 보기 →</a>
+        </li>
+        <li class="card">
+          <h3>제안을 수락하거나 목표를 나눠 큐로 넘깁니다</h3>
+          <p>claude가 답 끝에 큐 항목·새 스케줄·목표일 제안을 남기면 제안함에 카드로 뜹니다. 수락하면 직접 만들 때와 같은 경로로 만들어지고, 수락하기 전에는 아무것도 바뀌지 않습니다. 답 아래 큐로 이어가기로 바로 보낼 수도 있습니다. 큰 일은 목표 칸에 끝났다고 볼 기준을 적고 단계로 나눠 실행을 누릅니다. claude가 세운 단계 계획을 승인하면 단계가 체인으로 큐에 들어갑니다.</p>
+          <a class="more" href="guide.html#proposals">제안함 자세히 보기 →</a>
+          <a class="more" href="guide.html#goals">목표 분해 자세히 보기 →</a>
         </li>
       </ul>
       <div class="shots">
@@ -273,7 +270,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
         </li>
         <li class="card">
           <h3>결과를 보고 고릅니다</h3>
-          <p>카드의 응답 보기로 결과를 읽습니다. 격리 실행한 작업은 별도 git worktree 에서 실행되고, 끝나면 diff 보기·병합·브랜치로 남기기·버리기 가운데 사람이 고릅니다.</p>
+          <p>실행 중에는 읽기 전용 터미널에서 Claude Code 화면 그대로 지켜봅니다. 끝난 뒤에는 응답 보기로 결과를 읽습니다. 격리 실행한 작업은 별도 git worktree 에서 실행되고, 끝나면 diff 보기·병합·브랜치로 남기기·버리기 가운데 사람이 고릅니다.</p>
           <a class="more" href="guide.html#isolation">격리 실행 자세히 보기 →</a>
         </li>
       </ul>
@@ -288,7 +285,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
         </figure>
       </div>
     </div>
-    <p class="tab-foot">GitHub 이슈나 Todoist 작업은 <a href="guide.html#inbox">받은 일감</a>으로 가져와 승인하면 큐에 들어갑니다. 프로젝트 문서와 링크를 <a href="guide.html#materials">프로젝트 자료</a>로 모아 두면 claude가 그 자료를 근거로 답하고 작업합니다. 첨부·대화형 터미널·카드 조작은 <a href="guide.html#add">상세 가이드</a>에서 봅니다.</p>
+    <p class="tab-foot">GitHub 이슈나 Todoist 작업은 <a href="guide.html#inbox">받은 일감</a>으로 가져와 승인하면 큐에 들어갑니다. 프로젝트 문서와 링크를 <a href="guide.html#materials">프로젝트 자료</a>로 모아 두면 claude가 그 자료를 근거로 답하고 작업합니다. 요약을 한 번 만들면 자료가 주제별 장으로 묶여 요약·목차·장 순서로 책처럼 읽힙니다. 첨부·대화형 터미널·카드 조작은 <a href="guide.html#add">상세 가이드</a>에서 봅니다.</p>
   </div>
 </section>
 
@@ -330,13 +327,13 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
     <div class="sec-head">
       <p class="tab-name"><span class="tab-n">4</span>타임라인</p>
       <h2>실행 기록과 목표일을 달력에서 봅니다</h2>
-      <p>큐 작업과 대화형 터미널 사용을 세션 단위로 월·주별로 돌아보고, 정해 둔 목표일까지 얼마나 왔는지 확인합니다.</p>
+      <p>큐 작업과 대화형 터미널 사용을 하루·한 주·한 달 단위로 돌아보고, 정해 둔 목표일까지 얼마나 왔는지 확인합니다.</p>
     </div>
     <div class="tab-grid flip">
       <ul class="features" role="list">
         <li class="card">
           <h3>세션별 실행 기록</h3>
-          <p>날짜 칸마다 그날 마지막으로 명령을 보낸 세션이 카드로 놓이고, 큐 줄마다 결과가 보입니다. 줄을 누르면 응답과 세션 이력을 엽니다. 경로 필터로 볼 프로젝트를 고릅니다. 카드는 프로젝트별로 묶이고, 묶음마다 그 기간에 쓴 비용과 토큰이 붙습니다.</p>
+          <p>날짜 칸마다 그날 마지막으로 명령을 보낸 세션이 카드로 놓이고, 큐 줄마다 결과가 보입니다. 줄을 누르면 응답과 세션 이력을 엽니다. 경로 필터로 볼 프로젝트를 고릅니다. 카드는 프로젝트별로 묶이고, 묶음마다 그 기간에 쓴 비용과 토큰이 붙습니다. 일 보기를 열면 그날 한 일이 요약 한 줄 아래 시간순으로 놓입니다.</p>
           <a class="more" href="guide.html#timeline">타임라인 자세히 보기 →</a>
         </li>
         <li class="card">

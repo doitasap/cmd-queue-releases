@@ -1554,8 +1554,8 @@ ol.list li{padding-left:4px}
   <h3>Day view</h3>
   <ul class="list">
     <li>The sub-tabs are <b>Day</b>, <b>Week</b>, <b>Month</b> and <b>Completed</b>, in that order, and the tab that opens first is <b>Month</b>. The period of the <b>Day</b> tab is that one day, and <b>Previous</b> and <b>Next</b> move by one day while <b>Today</b> returns to today.</li>
-    <li>A one-line summary at the top reads "Queue done n · failed n · interactive sessions n (n inputs) · projects n". The numbers are counted after the <b>Path filter</b> is applied.</li>
-    <li>That day's session cards sit one per line from the earliest time, and everything recorded that day shows without expanding anything. Each line shows the time, a badge, the #number, the start of the command and a result phrase. A queue item shows on the day its last run finished, and an interactive session shows on the day of its last input; its input count covers the whole session, not only that day. One day shows at most 5,000 lines of records. A day with nothing shows "No records on this day."</li>
+    <li>A one-line summary at the top reads "Queue done n · failed n · interactive sessions n (n inputs) · projects n". The numbers are counted after the <b>Path filter</b> is applied. Below the summary line, that day's cost and token totals show (see "Path groups and totals" below).</li>
+    <li>That day's session cards sit one per line inside their path groups, from the earliest time, and everything recorded that day shows without expanding anything. Each line shows the time, a badge, the #number, the start of the command and a result phrase. A queue item shows on the day its last run finished, and an interactive session shows on the day of its last input; its input count covers the whole session, not only that day. One day shows at most 5,000 lines of records. A day with nothing shows "No records on this day."</li>
     <li>In today's <b>Day</b> view, running, waiting and waiting-for-reset items of the automatic queue show too, along with items that finished today but whose record hasn't arrived yet. To Do queue items don't show. Running, waiting and waiting-for-reset items don't count in the summary numbers, while items that finished today count as done or failed. Other days get none of these extra items.</li>
     <li>The <b>Path filter</b>, target-date marks and picking a <b>Work report</b> period work in the <b>Day</b> view the same way as in the month and week views.</li>
     <li>Clicking a date number in the month or week view opens that day's <b>Day</b> view. While you are picking a report period it doesn't navigate and picks that day instead. When you arrive from the target-date mark of an idea conversation or a project tab and the <b>Day</b> tab is showing, it goes to that day.</li>
@@ -1564,8 +1564,8 @@ ol.list li{padding-left:4px}
   <h3>Month and week views</h3>
   <ul class="list">
     <li>In the <b>Month</b> and <b>Week</b> tabs too, move the period with <b>Previous</b>, <b>Next</b> and <b>Today</b>. A week starts on Monday, and dates follow this device's time zone.</li>
-    <li>A day cell holds one card for the <b>session that last received a command</b> that day. If you run the session again, the card moves to the new date and no longer stays on the earlier one.</li>
-    <li>When a cell has many cards, only the first few show and <b>+N more</b> expands the rest. The same goes for a card with many lines.</li>
+    <li>A day cell holds one card for each <b>session that last received a command</b> that day, and each card sits in a path group inside the cell. If you run the session again, the card moves to the new date and no longer stays on the earlier one.</li>
+    <li>When a cell has many cards, only the first few show and <b>+N more</b> expands the rest. The same goes for a card with many lines. When a month cell hides cards, the path group headers and their totals still show.</li>
   </ul>
 
   <h3>Path filter</h3>
@@ -1573,6 +1573,42 @@ ol.list li{padding-left:4px}
     <li>Pick the paths to show with <b>Path filter</b> in the header. Picking none means <b>All</b>. The button at the top of the opened list reads <b>Select all</b> when nothing is picked and <b>Clear</b> once at least one path is picked. The choice stays when you move to another period. If the chosen paths have no records in that period, "No records for the selected path in this period." shows.</li>
     <li>Records from an <a href="#isolation">isolated run</a> worktree don't show as separate choices; they are grouped under the original project path. CmdQ groups them by the name rule (<code>name-cmdq-number</code>) first, then asks git and corrects them to the real main checkout. Picking the original path shows those worktree records too, and the Markdown export in <b>Completed</b> names projects the same way.</li>
   </ul>
+
+  <h3>Path groups and totals</h3>
+  <ul class="list">
+    <li>In the day, week and month views, cards are grouped by their original project path. A group holds session cards, and a card holds lines.</li>
+    <li>Worktree records from isolated runs go into the original path's group, by the same rule as the <b>Path filter</b>. Records without a path go into the <b>No path</b> group.</li>
+    <li>A group header shows the folder name, and hovering over it shows the full path. The name sits on the left on one line and is shortened with "…" when it is long.</li>
+    <li>Groups follow the card order of the view, placed where each group's first card falls. There is no way to collapse or re-sort groups.</li>
+    <li>Each group header shows that group's cost and token totals at the right end of the same line as the name. In a narrow cell, the totals wrap onto several lines while staying on the right. The top of the view shows the totals for the whole period; in the <b>Day</b> view they sit below the summary line. The period totals are the sum of the group totals drawn on screen.</li>
+    <li>A totals line shows <b>Cost</b> and <b>Est. cost</b> in USD, plus <b>In</b>, <b>Out</b> and <b>Cache</b> tokens. <b>Cache</b> combines reads and writes; hovering over it splits them as "Cache read n · cache write n".</li>
+    <li>In the month and week views, a group total adds the lines of the cards in that cell that fall inside the week or month you are viewing. Lines outside the period still show in the card but are left out of the total. A group in a previous- or next-month cell of the month grid draws no totals when it has no lines from this month, and counts only those lines when it has some. Lines of cards hidden in a month cell still count.</li>
+    <li>Totals count the lines of the cards placed on screen. A session card sits on the date of its last command, so if you continue the same session after a period ends, the earlier period's cost also counts in the later period's totals.</li>
+    <li>In the <b>Day</b> view, running, waiting and waiting-for-reset items show in their cards but are left out of the totals.</li>
+    <li>With a <b>Path filter</b> set, both the group totals and the period totals count only the chosen paths.</li>
+    <li>The cost and tokens of a queue line are the values claude reported when the run finished, and they add up as <b>Cost</b>. For an interactive line, the tokens are counted from the session file and the cost is estimated from a model price table, so it adds up separately as <b>Est. cost</b>. The two costs are never merged.</li>
+    <li>The price table is copied from Anthropic's price list as of 2026-12-11, and estimates use each model's standard rates. An interactive session that used a model missing from the table adds its tokens only and leaves the cost empty.</li>
+    <li>An interactive session's tokens gather on its one session line. That line sits on the day of the last input, so a session that spans several days counts all its tokens on the last input date.</li>
+    <li>Parts run by the queue are left out of the interactive tokens because the queue line already holds them, so the same usage is never counted twice. Tokens used by subagents are stored apart from the session file and are not counted.</li>
+    <li>The queue line of a card started in an interactive terminal has a cost and tokens of 0. That conversation's tokens count on the interactive line, so the queue line is not counted in <b>Rows without cost: N</b>.</li>
+    <li>Lines without a cost or token value are left out of the totals and show up in the totals line as <b>Rows without cost: N</b> and <b>Rows without tokens: N</b>. When the two counts are equal, they merge into one <b>Rows without metrics: N</b> piece. A line whose value is 0 adds 0 and is counted apart from a line with no value.</li>
+    <li>On the first scan after the update, CmdQ reads already registered interactive sessions again from the start to count their tokens, and recounts their input counts using only inputs inside the current retention period. A session whose file is already deleted can't be recounted and stays in <b>Rows without tokens: N</b>.</li>
+    <li>Timeline totals count the day, week or month you are viewing. The <b>Cost, last 30 days</b> panel always counts the last 30 days.</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Line</th><th>Cost</th><th>Tokens</th></tr></thead>
+      <tbody>
+        <tr><td>Queue line</td><td class="def">Measured when the run finished (<b>Cost</b>)</td><td class="def">Measured in the same run</td></tr>
+        <tr><td>Interactive line</td><td class="def">Calculated from the price table (<b>Est. cost</b>)</td><td class="def">Counted from the session file</td></tr>
+        <tr><td>Queue line of a card started in an interactive terminal</td><td class="def">0 (the conversation's cost is the interactive line's <b>Est. cost</b>)</td><td class="def">0 (the conversation's tokens count on the interactive line)</td></tr>
+        <tr><td>Interactive line that used a model missing from the price table</td><td class="def">None (counted in <b>Rows without cost: N</b>)</td><td class="def">Counted from the session file</td></tr>
+        <tr><td>Interactive line whose session file is already deleted</td><td class="def">None</td><td class="def">None (counted in <b>Rows without tokens: N</b>)</td></tr>
+        <tr><td>Queue line of a card deleted from the queue before the update</td><td class="def">None</td><td class="def">None</td></tr>
+        <tr><td>Older queue run that didn't record cost or tokens</td><td class="def">None</td><td class="def">None</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <h3 id="timeline-report">Work report</h3>
   <ul class="list">
@@ -1615,7 +1651,7 @@ ol.list li{padding-left:4px}
     <li>Click a target date mark in a cell to open its details: <b>Target</b>, <b>Target date</b>, <b>Status</b> and the <b>History</b> (previous date → new date, when it changed, and <b>Edited by hand</b> or <b>Accepted proposal</b>). If it has never changed, you see <b>Never changed</b>.</li>
     <li>The details offer five actions: <b>Change date</b>, <b>Postpone</b> (you may fill in <b>Reason for postponing (optional)</b>), <b>Delete</b>, <b>Mark done</b>, and for a done one <b>Mark not done</b>. <b>Delete</b> first asks "Delete this target date? Its history is deleted too." and deletes only after you click <b>Delete</b> again; <b>Cancel</b> goes back. Setting, changing, postponing and deleting take effect as soon as you save.</li>
     <li>The status is <b>Open</b> or <b>Done</b>, and you mark done by hand. A target date whose day has passed and that isn't <b>Done</b> is marked with a ⚠ symbol and the word <b>Overdue</b>, so it is not told apart by color alone. The day itself is not overdue. "Today" is this device's today.</li>
-    <li>A target date whose target is gone (a deleted idea chat, a folder that no longer exists) shows <b>Target missing</b>. You can still open its details and <b>Delete</b> it.</li>
+    <li>Deleting an idea chat or a goal also deletes its target date. A project target date whose folder no longer exists shows <b>Target missing</b>; you can open its details and <b>Delete</b> it.</li>
     <li>The <b>Completed</b> tab does not show target dates. Like the rest of the Timeline, target dates are a Pro candidate with a <b>Pro preview</b> badge, free for everyone until the 1.0.0 release. Without Pro, target dates are not shown and proposals for them are not collected.</li>
   </ul>
   <div class="table-wrap">
@@ -1659,8 +1695,8 @@ ol.list li{padding-left:4px}
   <h3>Retention</h3>
   <ul class="list">
     <li>Records also leave the timeline once the <b>Delete finished run logs</b> period in Settings (90 days by default) has passed. The basis is the time of the session's last command. With 0, they stay indefinitely (<a href="#settings">Settings</a>).</li>
-    <li>If you delete a card from the queue, its timeline record and run log stay and are cleaned up only after the same retention period. There is no separate action that frees the disk right now.</li>
-    <li>The beginning of each queue command (up to 3 lines and 200 characters) and, for interactive sessions, only the session title (or the first line of the first input when there is no title, up to 80 characters) are stored unmasked in the app database. The text of interactive input is not stored. Stored values are cleaned up according to the <b>Delete finished run logs</b> period above; with 0 they stay indefinitely, so keep this in mind if your first input contained a secret such as a password or token.</li>
+    <li>If you delete a card from the queue, its timeline record and run log stay and are cleaned up only after the same retention period. The cost and token record of that line stays too and still counts in the totals. Cards deleted before this feature arrived can't get their cost and tokens back, so their lines stay without values. There is no separate action that frees the disk right now.</li>
+    <li>The beginning of each queue command (up to 3 lines and 200 characters) and, for interactive sessions, only the session title (or the first line of the first input when there is no title, up to 80 characters) are stored unmasked in the app database. The cost and token counts of queue lines and the token counts and estimated cost of interactive session lines are stored too. The text of interactive input is not stored. Stored values are cleaned up according to the <b>Delete finished run logs</b> period above; with 0 they stay indefinitely, so keep this in mind if your first input contained a secret such as a password or token.</li>
       <li>Target dates and their history are not cleaned up by the <b>Delete finished run logs</b> period above. Even if the target disappears, they stay until you <b>Delete</b> them yourself.</li>
   </ul>
 </section>
@@ -1688,7 +1724,7 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li>The worktree is created beside the repository folder as <code>../{repository folder}-cmdq-{item number}</code>. For example, item 12 in <code>~/work/app</code> runs in <code>~/work/app-cmdq-12</code>.</li>
     <li>The branch is named <code>cmdq/item-{item number}</code> and starts from the current HEAD of the original repository.</li>
-    <li>When the run ends, CmdQ commits whatever is left in the worktree as <code>[cmdq] item #number</code>. The <b>Files to copy</b> and the paths in <b>Leave out of auto-commit</b> below are left out of that commit.</li>
+    <li>When the run ends, CmdQ commits whatever is left in the worktree as <code>[cmdq] #number summary</code>. The summary is a one-line shortening of the card's command; if none can be made, the commit is <code>[cmdq] item #number</code>. The <b>Files to copy</b> and the paths in <b>Leave out of auto-commit</b> below are left out of that commit.</li>
   </ul>
 
   <h3>Preparing each path</h3>
@@ -1717,7 +1753,7 @@ ol.list li{padding-left:4px}
       <thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Watch out</th></tr></thead>
       <tbody>
         <tr><td><b>View diff</b></td><td class="def">Opens a window in CmdQ with the changed files (added and deleted line counts per file) on the left and the diff text on the right. Click a file name in the list to see only that file's diff; click it again or click <b>All files</b> to see everything. Long paths are shortened from the front so the file name stays visible. Like <code>git diff</code>, added lines and removed lines are colored differently. Uncommitted changes show too</td><td class="def">Long diff text is cut at a size limit. Files after the cut can't be viewed on their own</td></tr>
-        <tr><td><b>Merge</b></td><td class="def">Creates a merge commit on the current branch of the original repository (<code>--no-ff</code>)</td><td class="def">Refused when tracked files in the original repository have uncommitted changes or it is on a commit instead of a branch (detached HEAD). Untracked files are ignored. On a conflict, the merge is cancelled, the result is kept as a branch, and you get a notification</td></tr>
+        <tr><td><b>Merge</b></td><td class="def">Creates a merge commit on the current branch of the original repository (<code>--no-ff</code>). The merge commit title is <code>[cmdq] merge #number summary</code> (<code>[cmdq] merge item #number</code> when no summary can be made); for a chained card, the body lists a summary for each step</td><td class="def">Refused when tracked files in the original repository have uncommitted changes or it is on a commit instead of a branch (detached HEAD). Untracked files are ignored. On a conflict, the merge is cancelled, the result is kept as a branch, and you get a notification</td></tr>
         <tr><td><b>Discard</b></td><td class="def">Deletes the worktree and the branch</td><td class="def">Can't be undone</td></tr>
         <tr><td><b>Keep as branch</b></td><td class="def">Deletes only the worktree folder and keeps the <code>cmdq/item-number</code> branch. Leftover changes are committed first</td><td class="def">Merge or delete the branch yourself later</td></tr>
       </tbody>
@@ -2243,7 +2279,11 @@ ol.list li{padding-left:4px}
         <li>A summary comes back in the order conclusion first → basics → understanding → in depth → sources. Up to 180 seconds.</li>
         <li>A suggestion runs only after you write the direction you want (up to 2,000 characters). Up to 180 seconds.</li>
         <li>An analysis turns the page into a draft implementation spec. If you pick a project in 「참고할 프로젝트」 (project to refer to), Claude reads that project, its linked modules, and its materials folder read-only. Up to 10 minutes.</li>
-        <li>Only one runs at a time. If one is running in another tab, you see a message that one is already running. 「중지」 (stop) cancels it.</li>
+        <li>Each tab can run on its own, up to 3 at the same time. Run the same tab again only after it finishes. Pressing it in the same tab shows a message that this tab is already running. Starting a 4th shows a message that all 3 allowed runs are in use and asks you to try again after another tab's run finishes. 「중지」 (stop) cancels only the run of the tab you are viewing.</li>
+        <li>A run is tied to the tab you were viewing when you pressed 「실행」 (run). Moving to another tab does not move the run. The side panel shows the status and result of the tab you are viewing now. If you press it right after switching tabs, you see a message that the tab information is being updated, and nothing runs. Press it again a moment later.</li>
+        <li>The run list at the bottom right of the side panel shows the runs started in this window, one line per tab (tab title, mode, elapsed time, status). Pressing a line switches to the result screen and moves to that tab. If the tab is already closed, you see a message that the tab is already closed. If the tab exists but the move fails, the line stays and you see a message asking you to press it again a moment later. Closing a tab removes its line.</li>
+        <li>A tab that is running gets a ● badge on the extension icon and 🟢 before its title. The status is also shown with a symbol and a word, not color alone (● running, ✓ done, ✕ error, ■ stopped). The badge and the dot disappear when the run ends or is stopped.</li>
+        <li>Results are kept only until you close the browser and are gone after you reopen it. Closing the side panel stops the runs in progress and clears the badge and the dot on a best-effort basis. When you reopen the panel, finished and failed results are still there, and runs that were in progress show as stopped.</li>
       </ul>
     </li>
     <li><b>Results</b>: Results are drawn as text only (no scripts or images from the page are loaded). Only mermaid diagrams are drawn as pictures, in an isolated page inside the extension. You can copy the result, open it in a popup, save it as a memo material of the chosen project (the first line keeps the source address), or continue it in a new <a href="#ideas">idea chat</a>, which receives the result as an attachment.</li>

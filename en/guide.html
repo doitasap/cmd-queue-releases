@@ -400,6 +400,7 @@ ol.list li{padding-left:4px}
     <li><a href="#inbox">Inbox (external integrations)</a></li>
     <li><a href="#proposals">Proposals</a></li>
     <li><a href="#bookmarks">Bookmarks</a></li>
+    <li><a href="#apps">App bar (Todoist and Google Calendar)</a></li>
     <li><a href="#settings">Settings</a></li>
     <li><a href="#shortcuts">Shortcuts</a></li>
     <li><a href="#config-toml">config.toml</a></li>
@@ -754,7 +755,7 @@ ol.list li{padding-left:4px}
 
   <h3 id="ideas-brief">Work briefs and interview cards</h3>
   <ul class="list">
-    <li>When the chat settles on actual work or a direction, claude adds a five-part brief to its reply: <b>purpose</b> (why, and who uses it), <b>floor</b> (what must hold, and how to check it, including operating conditions such as deployment, servers, the database and external systems, not just the code), <b>ceiling</b> (where it may do better), <b>do not touch</b> (out of scope; suggest only, don't change), and <b>done check</b> (what shows it is finished). Simple questions such as fact checks or explanations get no brief.</li>
+    <li>When the chat settles on actual work or a direction, claude adds a five-part brief to its reply: <b>purpose</b> (why, and who uses it), <b>floor</b> (what must hold, and how to check it, including operating conditions such as deployment, servers, the database and external systems as well as the code), <b>ceiling</b> (where it may do better), <b>do not touch</b> (out of scope; suggest only, don't change), and <b>done check</b> (what shows it is finished). Simple questions such as fact checks or explanations get no brief.</li>
     <li>Parts you didn't state, or that claude filled in by guessing, are marked as needing confirmation, and only those parts are asked in an <b>interview card</b> under the reply. A card has up to 3 questions with 2 to 4 options each, and the recommended option comes first, marked &ldquo;(Recommended)&rdquo;. When every part is settled there is no card. An undecided policy value (allowed attempts, lifetime, etc.) gets &ldquo;proposed value &hellip;, needs confirmation&rdquo;, and that value comes as the recommended option. Things to check with an owner or a server rather than with you appear in the reply's &ldquo;Additional information needed&rdquo; list instead of the card.</li>
     <li>Click an option (questions that allow several picks show &ldquo;You can pick more than one&rdquo;). If none fits, write in the <b>Type your own</b> box under the question, then press <b>Send answers</b>; <code>Enter</code> in that box also sends. Your answers go out as the next question, starting with &ldquo;Interview answers:&rdquo;. Unanswered questions are left out.</li>
     <li>A card you answered shows <b>Answers sent</b> with the text that was sent. If you sent a different question from the chat box instead, the card stays dimmed with &ldquo;Closed: a different question was sent.&rdquo; Reopening the chat shows the same state. If the answers can't be sent because a reply is still in progress, the card shows &ldquo;Couldn't send the answers&hellip;&rdquo; and stays open.</li>
@@ -2890,7 +2891,7 @@ ol.list li{padding-left:4px}
         <tr><td><b>Queue item</b></td><td class="def"><b>Add to queue now</b></td><td class="def">Adds it to the auto queue with the proposed command, model and effort, so it starts right away: accepting already means you want it done. Whether it runs isolated follows the card's <b>Run isolated (separate work folder)</b> toggle. If the path can be isolated, the toggle starts on and you can turn it off before accepting. If it can't (for example the path isn't a git repository), the toggle is off and locked with the reason shown. The item then runs without isolation. The card goes into the tab for the proposal's path, and that tab is opened and made active if it isn't open yet. Chain steps, if any, are added as cards that continue in the same session (<a href="#chain">Chains</a>). If the path isn't absolute or doesn't exist, <b>Accept</b> is disabled; if it is outside the open projects, accepting opens a tab for that path and adds the card there.<br>A proposal that must continue in the same session after that session's current work gets a <b>↪ after #N</b> chip on its row and <b>Runs in the same session after #N finishes</b> in the expanded body (<b>↪ after session</b> without a number if CmdQ doesn't know that session's item). Such a proposal is not added to the auto queue on its own; it is attached after that session. It is accepted even while the session is still running, and it runs only after the earlier work finishes. For an isolated run it is added as a step at the end of that chain and uses the same worktree; if that chain was already merged, discarded or kept as a branch, it goes to a new conversation in the original path.<br>When one reply proposes several queue items for the same path, the expanded card also shows <b>Accept as one chain (N)</b>. It makes one chain in block order, with the first proposal as the root and the rest as the following steps. Proposals with a different model or effort, proposals whose quick add is blocked, and proposals that continue after a session are not grouped</td></tr>
         <tr><td><b>Continue session</b></td><td class="def"><b>Tell this session to proceed</b></td><td class="def">Sends <code>제안 '제목' 수락, 진행하십시오</code> (proposal accepted, please proceed; the title goes in the quotes) to that session, by the same route as a decision inbox answer (see where answers go in the <a href="#decisions">Decision inbox</a>). If the session is in an open interactive terminal in CmdQ, nothing is sent. The card says "This session is in an open terminal in the app. Continue there directly." and shows a <b>Go to that terminal</b> button. The proposal stays unhandled</td></tr>
         <tr><td><b>Create workspace</b></td><td class="def"><b>Create the workspace at the chosen path</b></td><td class="def">After you settle on a path and accept, CmdQ creates the folder, registers it as a workspace tab and puts the first queue items in (<a href="#proposals">Create-workspace proposals</a>)</td></tr>
-        <tr><td><b>Note</b></td><td class="def"><b>Just record it</b></td><td class="def">Runs nothing and only records that you accepted it</td></tr>
+        <tr><td><b>Note</b></td><td class="def"><b>Record only</b></td><td class="def">Runs nothing and only records that you accepted it</td></tr>
       </tbody>
     </table>
   </div>
@@ -2944,6 +2945,44 @@ ol.list li{padding-left:4px}
     </table>
   </div>
   <p>To find questions in a session you haven't bookmarked, use 🔍 in the header (<a href="#history">Question search</a>).</p>
+</section>
+
+<!-- ══ App bar ════════════════════════════════════════ -->
+<section id="apps">
+  <div class="sec-head"><h2>App bar (Todoist and Google Calendar)</h2></div>
+  <p>The column of icons at the right edge of the window is the app bar. Click an icon to open that app in a popup that covers the window, like the interactive terminal. Click the same icon again, click outside the popup, or press Esc to close it.</p>
+  <p>Anything an app changes in Todoist or Google Calendar (completing a task, creating, editing or deleting an event) needs your approval in a confirmation box inside the popup. While that box is open, Esc doesn't close the popup.</p>
+
+  <h3 id="apps-todoist">Todoist</h3>
+  <ul class="list">
+    <li>Click <b>Log in to Todoist</b> to sign in through your system browser. Use <b>Cancel</b> to stop while it waits. There's nothing to install and no API key: CmdQ connects to the remote server Todoist runs.</li>
+    <li>Switch views with the tabs at the top: <b>Today</b> (includes overdue tasks), <b>Next 7 days</b> and <b>Overdue</b>.</li>
+    <li>The task list is the screen Todoist's server provides. A completion only reaches Todoist after you click <b>Apply</b> in the confirmation box.</li>
+    <li><b>Log out</b> removes the saved sign-in.</li>
+  </ul>
+
+  <h3 id="apps-calendar">Google Calendar</h3>
+  <p>Google Calendar signs in with an OAuth client you create in your own Google Cloud project. The first time you open it, the popup lists the steps.</p>
+  <ol class="list">
+    <li>Create or pick a project in the Google Cloud console (<b>Open Google Cloud console</b>).</li>
+    <li>Under "APIs &amp; Services → Library", enable both the <b>Google Calendar API</b> and the <b>Calendar MCP API</b>. Without the Calendar MCP API you can sign in, but events can't be read.</li>
+    <li>Set up the OAuth consent screen as External in testing mode, add yourself as a test user and add the <code>calendar.events</code> scope.</li>
+    <li>Under Credentials → OAuth client ID, create a client of type "Desktop app".</li>
+    <li>Enter the <b>Client ID</b> and <b>Client secret</b> in the popup and click <b>Save</b>. The fields clear right away and the values are never shown again.</li>
+  </ol>
+  <p>Then click <b>Sign in with Google</b>. Because the client is in testing mode, the browser may warn that the app isn't verified. If it's the client you created, continue.</p>
+  <ul class="list">
+    <li>Switch between <b>Week</b> and <b>Month</b> and move with <b>Previous</b>, <b>Today</b> and <b>Next</b>. Weeks run Monday to Sunday, and times use this Mac's time zone.</li>
+    <li>A month cell shows up to three events, then <b>+N more</b>. Click a date to see that day's events and <b>New event on this day</b>.</li>
+    <li><b>New event</b>, <b>Edit</b> and <b>Delete</b> reach Google Calendar only after you click <b>Create</b>, <b>Update</b> or <b>Delete</b> in the confirmation box. Deleting can't be undone.</li>
+    <li>Clearing the location in the edit form doesn't remove a location that's already saved. Editing a multi-day all-day event turns it into a one-day event on its first day. The form can't create an event that runs past midnight.</li>
+    <li><b>Log out</b> removes the sign-in. <b>Remove client</b> removes the saved client ID and secret along with the sign-in.</li>
+    <li>On Google Cloud's default tier there's no charge. The Calendar MCP API allows 5,000 requests per project per day.</li>
+    <li>If you see "couldn't connect to the Google Calendar server or read its response", check that the Calendar MCP API is enabled. Right after enabling it, it can take a few minutes to apply.</li>
+  </ul>
+
+  <h3 id="apps-storage">What's stored</h3>
+  <p>Sign-ins and the Google client ID and secret are stored only in the macOS Keychain. They don't appear on screen or in logs. Sign-in happens in the browser and returns to a 127.0.0.1 address on this Mac, which closes as soon as the response arrives.</p>
 </section>
 
 <!-- ══ Settings ════════════════════════════════════════ -->
@@ -3164,6 +3203,7 @@ ol.list li{padding-left:4px}
     <li>Opens links you add as materials or attachments in a built-in webview, and saves page text to the materials folder on your Mac when you ask (a crawl that starts from a public address doesn't follow links to private addresses)</li>
     <li>Only if you choose <b>Connect</b> when asked on first launch, points <code>statusLine</code> in <code>~/.claude/settings.json</code> to a wrapper that reads usage (your existing statusline display stays; <b>Later</b> leaves the file alone; see <a href="#limits">Usage limits and auto-resume</a>)</li>
     <li>Writes a link file, <code>.cmdq/modules.json</code>, into each project you link to other modules, and keeps it out of commits with <code>.git/info/exclude</code>. If the project already has <code>.idea/modules.xml</code>, adds the linked modules there too. You can turn off either one in Settings (<a href="#multi-module-files">Link files and IntelliJ</a>).</li>
+    <li>Only when you use Todoist or Google Calendar in the app bar, connects to Todoist's remote server and Google Calendar's server to read tasks and events, and sends only changes you approve in a confirmation box. Sign-ins are kept only in the Keychain (<a href="#apps">App bar</a>)</li>
   </ul>
 
   <h3 id="policy-does-not">What the app doesn't do</h3>

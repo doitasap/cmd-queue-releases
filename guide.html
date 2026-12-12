@@ -396,6 +396,7 @@ ol.list li{padding-left:4px}
       <li><a href="#inbox">받은 일감 (외부 연계)</a></li>
       <li><a href="#proposals">제안함</a></li>
       <li><a href="#bookmarks">즐겨찾기</a></li>
+      <li><a href="#apps">앱바 (Todoist·Google 캘린더)</a></li>
       <li><a href="#settings">설정</a></li>
       <li><a href="#shortcuts">단축키</a></li>
       <li><a href="#config-toml">config.toml</a></li>
@@ -447,7 +448,7 @@ ol.list li{padding-left:4px}
 <!-- ══ 1. 화면 구성 ══ -->
 <section id="layout">
   <h2>화면 구성</h2>
-  <p>창은 위에서부터 헤더, 프로젝트 탭, 추가바, 두 개의 큐 순서입니다.</p>
+  <p>창은 위에서부터 헤더, 프로젝트 탭, 추가바, 두 개의 큐 순서입니다. 창 오른쪽 끝에는 앱 아이콘 줄이 있습니다(<a href="#apps">앱바</a>).</p>
 
   <h3>헤더의 사용량</h3>
   <ul class="list">
@@ -2926,6 +2927,44 @@ ol.list li{padding-left:4px}
   <p>즐겨찾기에 넣지 않은 세션의 질문은 헤더의 🔍 검색으로 찾습니다(<a href="#history">질문 검색</a>).</p>
 </section>
 
+<!-- ══ 앱바 ══ -->
+<section id="apps">
+  <h2>앱바 (Todoist·Google 캘린더)</h2>
+  <p>창 오른쪽 끝의 세로 아이콘 줄이 앱바입니다. 아이콘을 누르면 대화형 터미널처럼 화면을 덮는 팝업에 그 앱이 열립니다. 같은 아이콘을 다시 누르거나, 팝업 바깥을 누르거나, Esc를 누르면 닫힙니다.</p>
+  <p>앱이 Todoist나 Google 캘린더를 바꾸는 일(할 일 완료, 일정 만들기·수정·삭제)은 팝업 안 확인 창에서 승인해야 반영됩니다. 확인 창이 떠 있는 동안은 Esc로 팝업이 닫히지 않습니다.</p>
+
+  <h3 id="apps-todoist">Todoist</h3>
+  <ul class="list">
+    <li><b>Todoist 로그인</b>을 누르면 시스템 브라우저에서 Todoist에 로그인합니다. 기다리는 동안에는 <b>취소</b>로 멈출 수 있습니다. 따로 설치할 것이나 API 키는 없습니다. CmdQ는 Todoist 가 운영하는 원격 서버에 연결합니다.</li>
+    <li>위쪽 탭으로 보기를 바꿉니다: <b>오늘</b>(밀린 일 포함), <b>다가오는 7일</b>, <b>밀린 일</b>.</li>
+    <li>할 일 목록은 Todoist 서버가 주는 화면을 그대로 보여 줍니다. 완료 체크는 확인 창에서 <b>반영</b>을 눌러야 Todoist에 들어갑니다.</li>
+    <li><b>로그아웃</b>은 저장된 로그인을 지웁니다.</li>
+  </ul>
+
+  <h3 id="apps-calendar">Google 캘린더</h3>
+  <p>Google 캘린더는 본인 Google Cloud 프로젝트에서 만든 OAuth 클라이언트로 로그인합니다. 처음 열면 만드는 순서가 나옵니다.</p>
+  <ol class="list">
+    <li>Google Cloud 콘솔에서 프로젝트를 만들거나 고릅니다(<b>Google Cloud 콘솔 열기</b>).</li>
+    <li>「API 및 서비스 → 라이브러리」에서 <b>Google Calendar API</b>와 <b>Calendar MCP API</b>를 둘 다 사용 설정합니다. Calendar MCP API를 켜지 않으면 로그인은 되지만 일정을 읽지 못합니다.</li>
+    <li>「OAuth 동의 화면」을 외부(External)·테스트 상태로 만들고, 본인 계정을 테스트 사용자로 넣고, 범위 <code>calendar.events</code>를 넣습니다.</li>
+    <li>「사용자 인증 정보 → OAuth 클라이언트 ID」에서 유형을 「데스크톱 앱」으로 만듭니다.</li>
+    <li>받은 <b>클라이언트 ID</b>와 <b>클라이언트 보안 비밀</b>을 팝업 칸에 넣고 <b>저장</b>합니다. 저장하면 칸은 바로 비워지고 값은 다시 보이지 않습니다.</li>
+  </ol>
+  <p>그다음 <b>Google 로그인</b>을 누릅니다. 테스트 상태의 클라이언트라 브라우저에 「확인되지 않은 앱」 경고가 뜰 수 있습니다. 본인이 만든 클라이언트면 계속하면 됩니다.</p>
+  <ul class="list">
+    <li><b>주</b>·<b>월</b> 탭으로 보기를 바꾸고 <b>이전</b>·<b>오늘</b>·<b>다음</b>으로 넘깁니다. 주는 월요일부터 일요일까지이고, 시각은 이 맥의 시간대로 보입니다.</li>
+    <li>월 보기 칸에는 일정이 세 개까지 보이고 넘치면 <b>+N개 더</b>가 붙습니다. 날짜를 누르면 그날 일정 목록과 <b>이 날 새 일정</b>이 열립니다.</li>
+    <li><b>새 일정</b>·<b>수정</b>·<b>삭제</b>는 폼을 채운 뒤 확인 창에서 <b>만들기</b>·<b>고치기</b>·<b>지우기</b>를 눌러야 Google 캘린더에 반영됩니다. 삭제는 되돌릴 수 없습니다.</li>
+    <li>수정 폼에서 장소 칸을 비워도 이미 저장된 장소는 지워지지 않습니다. 여러 날에 걸친 종일 일정을 수정하면 첫날 하루짜리로 바뀝니다. 자정을 넘는 일정은 폼으로 만들 수 없습니다.</li>
+    <li><b>로그아웃</b>은 로그인을 지우고, <b>클라이언트 지우기</b>는 저장한 클라이언트 ID·보안 비밀과 로그인을 함께 지웁니다.</li>
+    <li>Google Cloud 기본 등급에서는 비용이 들지 않습니다. Calendar MCP API는 프로젝트마다 하루 5,000건까지 쓸 수 있습니다.</li>
+    <li>「Google 캘린더 서버에 연결하지 못했거나 응답을 읽지 못했습니다」가 나오면 Calendar MCP API를 켰는지 확인하십시오. 켠 직후에는 반영까지 몇 분 걸릴 수 있습니다.</li>
+  </ul>
+
+  <h3 id="apps-storage">저장되는 것</h3>
+  <p>로그인 정보와 Google 클라이언트 ID·보안 비밀은 macOS 키체인에만 저장합니다. 화면과 로그에는 나오지 않습니다. 로그인은 이 맥의 127.0.0.1 주소로 돌아오는 브라우저 로그인이고, 응답을 받으면 그 주소를 바로 닫습니다.</p>
+</section>
+
 <!-- ══ 12. 설정 ══ -->
 <section id="settings">
   <h2>설정</h2>
@@ -3145,6 +3184,7 @@ ol.list li{padding-left:4px}
     <li>사용자가 자료나 첨부로 넣은 링크를 앱 안 웹뷰로 열고 원하면 그 페이지 본문을 이 맥의 자료 폴더에 저장(공개 주소에서 시작한 수집은 사설 주소로 가는 링크를 따라가지 않음)</li>
     <li>첫 실행 때 묻고 <b>연결</b>을 고른 경우에만 <code>~/.claude/settings.json</code>의 <code>statusLine</code>을 사용량을 읽는 래퍼로 바꿈(기존 statusline 표시는 유지, <b>나중에</b>를 고르면 건드리지 않음, <a href="#limits">statusline 연결</a>)</li>
     <li>모듈을 서로 이은 프로젝트 폴더에 연결 목록 파일 <code>.cmdq/modules.json</code>을 쓰고 <code>.git/info/exclude</code>로 커밋에서 뺌. 그 폴더에 <code>.idea/modules.xml</code>이 이미 있으면 이은 모듈을 거기에도 넣음(둘 다 설정에서 끌 수 있음, <a href="#multi-module-files">연결 파일과 IntelliJ</a>)</li>
+    <li>앱바의 Todoist·Google 캘린더를 쓸 때만 Todoist 원격 서버와 Google 캘린더 서버에 연결해 할 일·일정을 읽고, 확인 창에서 승인한 변경만 보냄. 로그인 정보는 키체인에만 둠(<a href="#apps">앱바</a>)</li>
   </ul>
 
   <h3 id="policy-does-not">하지 않는 일</h3>

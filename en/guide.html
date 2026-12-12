@@ -2978,7 +2978,7 @@ ol.list li{padding-left:4px}
     <li>Clearing the location in the edit form doesn't remove a location that's already saved. Editing a multi-day all-day event turns it into a one-day event on its first day. The form can't create an event that runs past midnight.</li>
     <li><b>Log out</b> removes the sign-in. <b>Remove client</b> removes the saved client ID and secret along with the sign-in.</li>
     <li>On Google Cloud's default tier there's no charge. The Calendar MCP API allows 5,000 requests per project per day.</li>
-    <li>If you see "couldn't connect to the Google Calendar server or read its response", check that the Calendar MCP API is enabled. Right after enabling it, it can take a few minutes to apply.</li>
+    <li>If the Calendar MCP API is turned off, the popup says "The Calendar MCP API is turned off in your Google Cloud project." and lists the steps to turn it on. <b>Turn on in Google Cloud console</b> opens that API's page in your default browser (it appears only when the link points to the Google Cloud console). After turning it on, click <b>Try again</b> to reload right away. Right after enabling it, it can take a few minutes to apply.</li>
   </ul>
 
   <h3 id="apps-storage">What's stored</h3>

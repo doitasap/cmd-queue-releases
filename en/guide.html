@@ -2968,14 +2968,16 @@ ol.list li{padding-left:4px}
 <section id="apps">
   <div class="sec-head"><h2>App bar (Todoist and Google Calendar)</h2></div>
   <p>The column of icons at the right edge of the window is the app bar. Click an icon to open that app in a popup that covers the window, like the interactive terminal. Click the same icon again, click outside the popup, or press Esc to close it.</p>
-  <p>Anything an app changes in Todoist or Google Calendar (adding a task, creating, editing or deleting an event) needs your approval in a confirmation box inside the popup. The one exception is checking off a Todoist task, which applies right away. While that box is open, Esc doesn't close the popup.</p>
+  <p>Anything an app changes in Todoist or Google Calendar (adding a task, creating, editing or deleting an event) needs your approval in a confirmation box inside the popup. The one exception is checking off a single Todoist task with its circle, which applies right away. While that box is open, Esc doesn't close the popup.</p>
 
   <h3 id="apps-todoist">Todoist</h3>
   <ul class="list">
     <li>Click <b>Log in to Todoist</b> to sign in through your system browser. Use <b>Cancel</b> to stop while it waits. There's nothing to install and no API key: CmdQ connects to the remote server Todoist runs.</li>
-    <li>Switch views with the tabs at the top: <b>Today</b> (includes overdue tasks), <b>Next 7 days</b> and <b>Overdue</b>.</li>
-    <li>The task list is the screen Todoist's server provides. Click a task's circle to complete it; this reaches Todoist right away, with no confirmation box.</li>
-    <li>The <b>green number</b> at the top right of the Todoist icon is how many tasks are due today. It counts the same tasks as the Today tab (including overdue), stays hidden at 0 or when you're logged out, and shows <b>99+</b> above 99. It refreshes about every 5 minutes while the window is visible, when a hidden or minimized window becomes visible again (if the last read was over a minute ago), when you open the popup, and right after you change a task in the popup.</li>
+    <li>Switch views with the tabs at the top: <b>Inbox</b>, <b>Today</b> (includes overdue tasks), <b>Next 7 days</b> and <b>Overdue</b>.</li>
+    <li>On every tab except Inbox, the task list is the screen Todoist's server provides. CmdQ draws the Inbox itself in a similar style. Click a task's circle to complete it; this reaches Todoist right away, with no confirmation box.</li>
+    <li>In the <b>Inbox</b>, click a task title to open its link in your system browser: the link in the title, or else the first link in the description, or else the task itself in Todoist.</li>
+    <li>In the <b>Inbox</b>, use the square checkboxes to handle several tasks at once. <b>Select all in same category</b> selects every task whose title starts with the same <code>[category]</code> as a task you selected. <b>Complete</b> completes the selected tasks, and <b>Apply</b> moves them to a project or adds labels (labels they already have stay). Completing or moving a parent task takes its subtasks along. A subtask whose parent isn't selected isn't moved; only the labels are added. Both need your approval in the confirmation box. If some tasks fail, only the failed ones still in the Inbox stay selected.</li>
+    <li>The <b>green number</b> at the top right of the Todoist icon is how many tasks are in your Inbox. It stays hidden at 0 or when you're logged out, and shows <b>99+</b> above 99. It refreshes about every 5 minutes while the window is visible, when a hidden or minimized window becomes visible again (if the last read was over a minute ago), when you open the popup, and right after you change a task in the popup.</li>
     <li><b>Log out</b> removes the saved sign-in.</li>
   </ul>
 
@@ -3222,7 +3224,7 @@ ol.list li{padding-left:4px}
     <li>Opens links you add as materials or attachments in a built-in webview, and saves page text to the materials folder on your Mac when you ask (a crawl that starts from a public address doesn't follow links to private addresses)</li>
     <li>Only if you choose <b>Connect</b> when asked on first launch, points <code>statusLine</code> in <code>~/.claude/settings.json</code> to a wrapper that reads usage (your existing statusline display stays; <b>Later</b> leaves the file alone; see <a href="#limits">Usage limits and auto-resume</a>)</li>
     <li>Writes a link file, <code>.cmdq/modules.json</code>, into each project you link to other modules, and keeps it out of commits with <code>.git/info/exclude</code>. If the project already has <code>.idea/modules.xml</code>, adds the linked modules there too. You can turn off either one in Settings (<a href="#multi-module-files">Link files and IntelliJ</a>).</li>
-    <li>Only when you use Todoist or Google Calendar in the app bar, connects to Todoist's remote server and Google Calendar's server to read tasks and events, and sends only the tasks you check off and the changes you approve in a confirmation box. While you're signed in to Todoist, it also reads how many tasks are due today when the app starts and periodically after that, even if you never open the popup, to fill the icon badge (task content isn't stored). Sign-ins are kept only in the Keychain (<a href="#apps">App bar</a>)</li>
+    <li>Only when you use Todoist or Google Calendar in the app bar, connects to Todoist's remote server and Google Calendar's server to read tasks and events, and sends only the tasks you check off and the changes you approve in a confirmation box. While you're signed in to Todoist, it also reads how many tasks are in your Inbox when the app starts and periodically after that, even if you never open the popup, to fill the icon badge (task content isn't stored). Sign-ins are kept only in the Keychain (<a href="#apps">App bar</a>)</li>
   </ul>
 
   <h3 id="policy-does-not">What the app doesn't do</h3>

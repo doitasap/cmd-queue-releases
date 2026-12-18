@@ -379,6 +379,7 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
         <div class="callout warn" role="note">
           <strong><span aria-hidden="true">⚠</span> Runs without permission prompts</strong>
           <p>Queued tasks run Claude Code with --dangerously-skip-permissions. Claude Code will read, write, and delete files and run commands in the target folder without asking you first. Review what you queue, keep your work under version control, and use this app only on folders you are willing to let it change. You are responsible for the results of the tasks you run.</p>
+          <p>Runs created by a connector rule also start without asking you. If a connector pulls in posts from anyone, the rule won't run until you limit it to specific authors.</p>
         </div>
         <a class="more" href="guide.html#start-first-task">Add your first task →</a>
       </div>

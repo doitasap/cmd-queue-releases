@@ -178,6 +178,41 @@ GPL 계열을 선택지 중 하나로 둔 이중 라이선스 패키지는 아�
 
 ---
 
+## 3-1. 번들 실행 파일 — whisper.cpp (MIT)
+
+릴리스 앱은 회의 녹음 받아쓰기를 위해 whisper.cpp 의 `whisper-cli` 를 실행 파일
+(`Contents/MacOS/whisper-cli`)로 함께 배포한다. 정적 링크로 빌드하므로 그 안의 ggml 코드도
+같은 라이선스를 따른다.
+
+```
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+- 배포처: https://github.com/ggml-org/whisper.cpp (빌드 태그는 `scripts/build-whisper-sidecar.sh` 의 `WHISPER_TAG`)
+- 받아쓰기 모델(OpenAI Whisper 가중치, MIT)은 앱에 넣지 않고 사용자가 앱에서 내려받는다.
+
+---
+
 ## 4. npm 의존성 — MIT·ISC·BSD-3-Clause·Apache-2.0·EPL-2.0 등
 
 `vite.config.ts` 에는 `rollupOptions.external` 설정이 없다. 그래서 Vite 는 프로덕션 npm

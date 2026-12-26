@@ -505,6 +505,7 @@ ol.list li{padding-left:4px}
     <li>The button is off, with the reason shown below it, for work waiting for a reset and for runs whose session ID hasn't been recorded yet. Isolated cards carry an <b>Isolated</b> tag. Taking one over opens the terminal in that card's worktree, not in the original folder. If you've already merged, discarded or kept the card as a branch, the button is off. It's also off while the worktree is being prepared, and you'll see "Preparing the working folder". Once it's ready, you can take over.</li>
     <li>A card with an open interactive terminal also has <b>■ End</b>, right next to <b>▦ Add to grid</b>. Confirm with <b>End</b> and whatever was running stops and the terminal session closes. If that terminal is in the grid, its cell shows <b>Ended</b>.</li>
     <li>A card the auto queue is running headless has <b>■ Stop</b>. Confirm with <b>Stop</b>, and the running command stops and the card goes back to queued. It's the same as <b>Stop</b> on the queue card. An isolated card whose take-over is off while its worktree is being prepared can still be stopped with this button.</li>
+    <li>A card with an open interactive terminal also has <b>Switch to unattended</b>. It's on <b>Waiting for decision</b> and <b>Running</b> cards, including terminals opened without a card, and not on headless runs, cards waiting for a reset or session cards without a terminal. You hand it over in <a href="#headless-switch">the same dialog</a> on top of the board, without opening the terminal window. After switching, the board stays open, you see &ldquo;Added to the front of the queue (#number)&rdquo; and the terminal ends. The new card isn't in the three groups until it starts; then it shows under <b>Running</b> as a <b>Headless run</b>.</li>
     <li>A card the auto queue is running also has <b>Step in</b>. Click it to open the field for that work in the <a href="#step-in">Step in</a> list at the bottom.</li>
     <li>Close the board with <kbd>Esc</kbd>, <b>✕ Close</b>, or a click outside it. Press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> to jump between groups, and <kbd>4</kbd> for <a href="#step-in">Step in</a>. <kbd>⌃⇧⌘S</kbd> opens or closes the board from any screen. <b>▦ Grid</b> in the header opens the <a href="#terminal-grid">terminal grid</a>.</li>
   </ul>
@@ -2574,10 +2575,37 @@ ol.list li{padding-left:4px}
     From a card, you get no prompt. CmdQ tells you to open it again after the run finishes.
   </p>
 
+  <h3 id="headless-switch">Switch to unattended</h3>
+  <p>Once you've set the direction in a terminal, this hands the rest of the work to the auto queue. A card that continues the same claude session goes to the front of the auto queue, and the terminal ends. The card starts after the terminal has fully exited.</p>
+  <p>There are three places to start, and all open the same dialog: <b>Switch to unattended</b> in the terminal header, <b>Unattended</b> on a row in the background terminal list, and <b>Switch to unattended</b> on a <a href="#control-board">control board</a> card. In a terminal that has no session ID yet, the button is off; hover over it to see why.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>What you set</th><th>Initial value and behavior</th></tr></thead>
+      <tbody>
+        <tr><td><b>Instruction to continue with</b></td><td class="def">Starts as &ldquo;Please continue the work so far and carry it through to the end&rdquo;, and you can edit it. It won't switch if the field is empty. In the card's command, a note about unattended running follows your instruction: nobody is watching, so ask with a decision block only when a decision is truly needed</td></tr>
+        <tr><td><b>Model</b></td><td class="def"><b>Default</b>. As in the add bar, this follows the new-card default in Settings, or claude's own default model if that is empty. A model you changed inside the terminal does not carry over</td></tr>
+        <tr><td><b>Effort</b></td><td class="def">The value the session used last, or <b>Default</b> if there is no record. The selected value is set on the card even if you don't change it</td></tr>
+        <tr><td><b>Headless verify mode</b></td><td class="def">For a terminal opened from a card, that card's value; for a terminal without a card, the path setting. Turn it off and this card runs with it off, even if the path setting is on</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="list">
+    <li>If you change the effort from its initial value or pick a model, a notice says the resumed session can't use its cache. If you've set <b>Default model for new cards</b> in Settings, you'll see the notice as soon as the dialog opens. The same happens if you've set <b>Default effort for new cards</b> and the session has no effort on record. You can switch either way.</li>
+    <li>If the terminal moved to another conversation (for example with <code>/clear</code>), or a card that continues the same conversation is waiting for the limit reset, it does not switch and tells you why. The terminal stays open.</li>
+    <li>If claude is waiting for input and none of the notices below apply, press <b>Switch to unattended</b> to hand it over right away.</li>
+    <li>If claude is responding, CmdQ can't tell whether it is, there are background tasks, or there is an unanswered question, a notice appears and the button changes to <b>Interrupt and switch</b>. Switching interrupts the response and the background tasks, and moves on without answering the question.</li>
+    <li>CmdQ rereads the state when you press the button. If a new notice has appeared in the meantime, it shows it instead of switching; check it and press again.</li>
+    <li>Close with <b>Cancel</b> or <kbd>Esc</kbd> and nothing changes.</li>
+    <li>For a terminal opened from a card, CmdQ doesn't rewrite that card; it makes a new card for the same session. For a terminal without a card, it makes a new session card.</li>
+    <li>For the terminal of an <a href="#isolation">isolated run</a> card, the new card joins the same isolated chain and runs in the same worktree. If that step has finished, the new card goes right after it, and the child cards that were waiting move behind the new card.</li>
+    <li>The terminal follows your permission settings, but queue runs edit files and run commands without asking for permission. The dialog says so too.</li>
+    <li>After switching you see &ldquo;Added to the front of the queue (#number)&rdquo;. If the card can't be created, the terminal stays open and the dialog shows why. If the card was added but the terminal couldn't be ended, CmdQ tells you; the card waits until the terminal ends.</li>
+  </ul>
+
   <h3>Header</h3>
   <ul class="list">
     <li>Click the project name to copy the project path. Click the session label to copy the full session ID.</li>
-    <li>The first header line shows the name (command) and ✎; the second shows the project name, session and item number. <b>Terminate</b>, <b>Run in background</b> and ✕ sit together at the right end.</li>
+    <li>The first header line shows the name (command) and ✎; the second shows the project name, session and item number. <b>Switch to unattended</b> (<a href="#headless-switch">details</a>), <b>Terminate</b>, <b>Run in background</b> and ✕ sit together at the right end.</li>
     <li><b>Run in background</b> closes the window and leaves claude working. The card shows <b>Terminal running</b> (or <b>Interactive</b> if the item is already done); click it to reattach. ✕ at the right end does the same, so closing never loses work.</li>
     <li>A tool row under the header always shows 📎 Attachments, ☆ Bookmark, 🔔 Input-wait alert, 🕐 Question history and <b>Snippets</b> with their labels. A bookmark or alert that is on shows as pressed.</li>
     <li>The status bar at the bottom shows the session state as a dot and text: <b>Connected</b> while it runs, <b>Session ended</b> once the process has exited and only the window is left. On the right it lists <kbd>Enter</kbd> Send, <kbd>⇧Enter</kbd> New line and <kbd>⇧⌘D</kbd> Save diagnostics.</li>

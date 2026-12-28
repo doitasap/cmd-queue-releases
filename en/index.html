@@ -234,8 +234,9 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
         </li>
         <li class="card">
           <h3>Accept a proposal or split a goal to hand work to the queue</h3>
-          <p>When claude ends an answer with a proposal for a queue item, a new schedule, or a target date, it shows up as a card in Proposals. Accepting it creates the item the same way you would by hand. Nothing changes until you accept. You can also send an answer straight on with Continue in queue. For bigger work, write what done looks like in the Goal field and click Run in steps. Once you approve the step plan claude drafts, the steps enter the queue as a chain.</p>
+          <p>When claude ends an answer with a proposal for a queue item, a new schedule, or a target date, it shows up as a card in Proposals. Accepting it creates the item the same way you would by hand. Nothing changes until you accept. You can also send an answer straight on with Continue in queue. When all the work you handed off is done, claude reads the results and picks the conversation back up with a new answer. For bigger work, write what done looks like in the Goal field and click Run in steps. Once you approve the step plan claude drafts, the steps enter the queue as a chain.</p>
           <a class="more" href="guide.html#proposals">Proposals: details →</a>
+          <a class="more" href="guide.html#ideas-autofollow">Follow-up on results: details →</a>
           <a class="more" href="guide.html#goals">Goal breakdown: details →</a>
         </li>
       </ul>
@@ -266,12 +267,14 @@ footer{border-top:1px solid var(--border);padding:32px 0;font-size:14px;line-hei
         </li>
         <li class="card">
           <h3>Link steps with a chain</h3>
-          <p>Drag a card to the right to make a chain. When one step finishes, the next picks up its session. A task that hits the usage limit waits in Waiting for reset and continues in the same session after the reset.</p>
+          <p>Drag a card to the right to make a chain. When one step finishes, the next picks up its session. If Claude leaves you a question along the way, the next step waits for your answer. A task that hits the usage limit waits in Waiting for reset and continues in the same session after the reset.</p>
           <a class="more" href="guide.html#chain">Chains: details →</a>
         </li>
         <li class="card">
           <h3>Check the result and decide</h3>
-          <p>While a task runs, watch it in a read-only terminal that looks the same as Claude Code. If you left work running in several projects, open the control board when you're back. It gathers only what's waiting for your answer, what hit the usage limit, and what's still running. Each card shows the last thing Claude said, so you can tell where it got to, then answer, stop it, or take over in a terminal right there. When several of them need your hands, put up to four terminals side by side on one screen and switch between them as you type. Once you've set the direction in a terminal, hand the rest back to the queue and step away. It picks up the same conversation where you left off. Afterwards, open View the response to read the result. An isolated run works in a separate git worktree. When it ends, you choose View diff, Merge, Keep as branch, or Discard.</p>
+          <p>While a task runs, watch it in a read-only terminal that looks the same as Claude Code. If you left work running in several projects, open the control board when you're back. It gathers only what's waiting for your answer, what hit the usage limit, and what's still running. Each card shows the last thing Claude said, so you can tell where it got to, then answer, stop it, or take over in a terminal right there.</p>
+          <p>When something needs you in person, like signing in or checking a screen, Claude may offer to move to a terminal. Pick that choice and the same conversation opens there. When several of them need your hands, put up to four terminals side by side on one screen and switch between them as you type. Once you've set the direction in a terminal, hand the rest back to the queue and step away. It picks up the same conversation where you left off.</p>
+          <p>Afterwards, open View the response to read the result. An isolated run works in a separate git worktree. When it ends, you choose View diff, Merge, Keep as branch, or Discard.</p>
           <a class="more" href="guide.html#control-board">Control board: details →</a>
           <a class="more" href="guide.html#headless-switch">Switch to unattended: details →</a>
           <a class="more" href="guide.html#isolation">Isolated runs: details →</a>

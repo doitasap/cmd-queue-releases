@@ -570,6 +570,9 @@ ol.list li{padding-left:4px}
     CmdQ keeps running in the menu bar after you close the window, and the auto queue keeps going. Choose <b>Quit</b> (<kbd>⌘Q</kbd>) in the menu to stop it.
   </p>
   <p>
+    While CmdQ prevents your Mac from sleeping, the icon tooltip adds <b>Keeping your Mac awake</b>. See <a href="#limits-sleep">Sleep prevention</a> for the conditions.
+  </p>
+  <p>
     Click the icon for a menu showing your plan, both usage figures with a usage ring, each reset countdown right below its figure, a line with the check interval and last update time, and an auto queue summary (<code>Auto queue · N queued · N running · N interactive · N terminal(s) awaiting reset</code>). The last figure counts terminals that were pulled back by a usage limit and are waiting for the reset; it is not added to the queued count. The usage ring fills in 5% steps, and each menu item name starts with an emoji. The resume countdown line and the <code>Auto queue · …</code> line are clickable: either one brings the main window forward and opens the <a href="#control-board">control board</a>, and the resume line opens it at Waiting for reset. Below that: <b>Refresh usage</b>, <b>Open window</b>, <b>Quick Ask</b> (opens the <a href="#ideas-quick-ask">Quick Ask window</a> without bringing up the main window), <b>Settings…</b>, <b>Open log folder</b>, <b>📊 Insights report…</b>, a <b>Help &amp; Support</b> submenu and <b>Quit</b>. <b>Help &amp; Support</b> holds <b>About</b>, <b>Check for Updates…</b>, <b>Report a bug</b>, <b>Request a feature</b>, <b>Support CmdQ — Star on GitHub</b> and <b>Sponsor…</b>.
     <b>Report a bug</b> opens a prefilled GitHub issue in your browser with the app version, macOS version and CPU type. Nothing is sent until you submit it.
   </p>
@@ -851,6 +854,7 @@ ol.list li{padding-left:4px}
     <li>For folders you send to often, open the <b>Conversation menu</b> in the title row, choose <b>Send folders</b> and use <b>Add folder</b>. Those folders always appear under <b>Send to</b>, even when no workspace for them is open. The list is saved for that chat only.</li>
     <li>A chat with send folders answers from those projects' materials boxes. Before answering it reads each materials index and the materials that fit the question, and says which materials it used. Send folders you add before the first question are used from the first answer. Only the materials boxes are read, not the project files. A chat without send folders answers the question alone, so to let a chat read a project's materials box, add that project as a send folder. Picking an open workspace under <b>Send to</b> and sending work to the queue does not add it as a send folder.</li>
     <li>A turn that reads the materials boxes does not search the web or open web pages, so material contents can't leave in a search query or URL. If a question needs the web because the materials don't cover it, the answer shows what to look up and an <b>Ask again with the web</b> button. Check the text and click: it is sent as the next question, and that one turn answers from the web without the materials. The next question reads the materials again. Turns with MCP on don't look up the web, so turn MCP off before clicking. The web turn continues the same conversation, so materials read in earlier turns stay in the conversation history.</li>
+    <li><b>Run isolated (separate work folder)</b>, above the add buttons, starts on when the folder can be isolated. The work runs on a new branch in a separate work folder, and the original folder changes only when you <b>Merge</b> the result (<a href="#isolation">Isolated run</a>). Turn it off to run directly in the original folder. If isolation is unavailable, for example because the folder isn't a git repository, the switch is off and locked with the reason shown, and the work runs in the original folder.</li>
     <li>The sheet fits the window without scrolling. The row with the add buttons is fixed at the bottom, and the context preview is collapsed.</li>
     <li>The default templates made for materials chats are hidden. Only your own templates and <b>Write my own</b> show.</li>
     <li>The resulting command has no <code>[자료]</code> marker (the materials marker). The chat goes into the command as a block for the earlier chat from the Ideas tab.</li>
@@ -978,6 +982,8 @@ ol.list li{padding-left:4px}
     <li>While you record, the window shows which <b>Microphone</b> is in use. If you have more than one, pick from the list; you can switch in the middle of a recording. CmdQ uses the one you picked for the next meeting too, or the default microphone if yours isn't connected or doesn't open. If no sound at all comes in for five seconds, a warning appears. Pick another microphone or check System Settings › Sound › Input in macOS. A recording with no sound at all isn't transcribed, so you'll need to record again.</li>
     <li>Jot down what matters in <b>My notes</b> as the meeting goes. It holds up to 20,000 characters and saves by itself. After you stop recording, you can keep writing until transcription finishes.</li>
     <li>Click <b>Stop recording</b>, and CmdQ transcribes the audio, analyzes it, and creates the files. You can close the window while it works. Transcription runs on your Mac, and the audio never leaves it. The transcript and your notes are attached to a new idea chat and sent to Claude, so this counts toward your usage limit.</li>
+    <li>Noise or long quiet stretches can make the same sentence repeat. If it repeats five or more times in a row, CmdQ transcribes that part one more time. If that doesn't help, the transcript marks the spot with its time in the recording, like <b>[Not recognized 00:12:30-00:15:10: …]</b>. When there are parts like this, CmdQ asks whether to keep or delete the audio after saving the notes, and doesn't delete it until you choose.</li>
+    <li>Click <b>Meeting</b> to see <b>Meetings with audio</b>, the meetings whose audio is still there. <b>Transcribe again</b> splits the failed parts into short pieces, transcribes them once more, and makes new notes. If the new result isn't better, your existing transcript and notes stay as they are. The notes change only when the new ones are saved. In project materials and my-wiki, the earlier document stays and the new one is added. When you no longer need the audio, click <b>Delete audio</b> in the same list.</li>
     <li>The meeting notes draw on both the transcript and what you wrote. Claude is told to include points that appear only in your notes, and to go with your spelling of names and terms. If numbers, dates, or decisions don't match, it's told to write down both and say they need to be confirmed.</li>
     <li>When the notes are ready, click <b>Open meeting notes</b> to read them or <b>Copy Markdown</b> to take them elsewhere. To ask more, click <b>Continue in conversation</b>. The full transcript is folded at the end. If you picked a project in the Quick Ask window before recording, the notes are added to that project's materials too.</li>
     <li>You need to download the transcription model (about 574 MB) once. The easy way is to get it ahead of time in Settings › <b>Run</b> › <b>Meeting recording</b>. If you've already recorded without it, click <b>Download model</b> in the message that appears, then <b>Transcribe again</b> once it's done. Your recording is still there.</li>
@@ -1359,7 +1365,7 @@ ol.list li{padding-left:4px}
     <li><b>Add step</b> and <b>Delete step</b> add and remove steps. Change the order with the <b>Move up</b> and <b>Move down</b> buttons or <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>.</li>
     <li>Over 10 steps shows a warning that a lot of context builds up in one session, but approval isn't blocked. A goal can have up to 20 steps. You can't approve with no steps.</li>
     <li>The <b>Run the whole goal isolated</b> switch is one per goal. When it is on, the steps that run in turn all use the first step's isolated working folder. Branches that run at the same time are always isolated on their own, whatever this switch says. You can't choose it per step (<a href="#isolation">Isolated run</a>). For a folder that isn't a git repository, turn it off and approve.</li>
-    <li>This switch starts on or off according to the <b>Always isolate</b> setting of that folder's path (<a href="#isolation">Isolated run</a>).</li>
+    <li>This switch starts on when the folder can be isolated, and off when it isn't a git repository. To run directly in the original folder, turn it off and approve (<a href="#isolation">Isolated run</a>).</li>
     <li>If the plan result doesn't match the expected format, CmdQ asks once more. If it still doesn't match, the <b>Couldn't make the plan</b> screen shows the error and a collapsed <b>Raw plan output</b>. You can click <b>Try again</b> (this uses your limit once more) or <b>Write steps myself</b> to type the steps by hand. The same screen appears when the limit is used up, when making the plan doesn't finish in time, or when the app closes; the plan is never rerun on its own.</li>
     <li>The steps go into the queue only when you click <b>Approve and queue</b>. After you approve, the plan screen closes and the <b>Progress</b> tab of the rail opens.</li>
     <li>If you leave the review with <b>← Back to chat</b>, the steps you were editing are saved. Step rows with all three fields empty are dropped before saving. If the steps can't be saved because a field isn't valid, a <b>Leave without saving</b> confirmation opens, and <b>Leave</b> leaves with the last saved steps. Switching to another conversation during review also tries to save first. Click <b>Run in steps</b> again to carry on editing the saved steps. While a goal that hasn't been approved remains, this button reopens its plan screen.</li>
@@ -1458,7 +1464,7 @@ ol.list li{padding-left:4px}
   <ul class="list">
     <li><b>Lower the model at high usage</b> (<code>queue.throttle_week_pct</code>): when weekly usage reaches this value, runs use a model one step lower (fable→opus→sonnet→haiku). Items without a model run on sonnet, and haiku stays as it is. This applies to manual runs as well as automatic ones. Items that resume an earlier session (<code>--resume</code>) are not lowered, to keep their cache, and the model saved on the card doesn't change. While the model is lowered, the notice above the queue shows &ldquo;Usage n% — model lowered one step&rdquo;.</li>
     <li><b>Pause auto runs at high usage</b> (<code>queue.pause_week_pct</code>): when weekly usage reaches this value, no new automatic runs start. Schedule runs are automatic too, so they pause as well. <b>Run now (manual)</b> on a card still works, and automatic runs start again once usage drops. While paused, the notice above the queue shows &ldquo;Usage n% — auto runs paused&rdquo;.</li>
-    <li>This pause is a separate rule added on top of the 90% hold above, which it doesn't change. If either applies, nothing starts automatically, so a value above 90 means the 90% hold applies first. The notice above the queue shows only one of them, in this order: pause, hold, lowered model.</li>
+    <li>This pause is a separate rule added on top of the 90% hold above, which it doesn't change. If either applies, nothing starts automatically, so a value above 90 means the 90% hold applies first. The notice above the queue shows only one state at a time, in this order: waiting for the network, pause, hold, lowered model.</li>
   </ul>
 
   <h3>When a limit is reached</h3>
@@ -1478,6 +1484,38 @@ ol.list li{padding-left:4px}
     <li>Card-less terminals reopen in the background with the same prompt. No window pops up. A toast says how many were resumed. Open them from <b>Terminals</b> N in the header.</li>
     <li>After a weekly limit, the queue waits for the weekly reset, not the 5-hour one.</li>
   </ul>
+
+  <h3>When the network drops</h3>
+  <ul class="list">
+    <li>If a headless run of an auto queue card ends because it couldn't reach the API server, the card goes back to <b>Queued</b> instead of <b>Failed</b>. claude retries on its own before it gives up, so this can take a few minutes. A To Do card doesn't run again by itself, so it ends as <b>Failed</b>.</li>
+    <li>The auto queue starts no new items until the connection is confirmed. Schedule runs wait too. <b>Run now (manual)</b> on a card is not blocked.</li>
+    <li>CmdQ waits at least 15 seconds, then 30 seconds, then 60 seconds between connection checks, and runs them on the auto queue's own check cycle. That cycle is the <b>Queue check interval</b> setting (default 15 s). If a check came due while your Mac was asleep, it runs on the next cycle after the Mac wakes.</li>
+    <li>When the connection is back, the auto queue continues without any action from you. The concurrent run limit still applies, and later steps follow once the earlier ones finish.</li>
+    <li>If claude had already received the instruction, CmdQ sends the resume prompt in the same session. If not, it sends the original command.</li>
+    <li>If you open a card that is waiting to resume in interactive mode, the conversation it was in opens and the original command is not sent again.</li>
+    <li>If the same card ends with a network error 3 times while the connection works, it is marked <b>Failed</b>. A failure doesn't count if the check right after the run couldn't connect, or if your Mac slept during the run.</li>
+    <li>While waiting, the notice above the queue shows &ldquo;Waiting for a network connection — work resumes when it's back&rdquo;. No failure notification is sent when a card goes back to <b>Queued</b>.</li>
+  </ul>
+
+  <h3 id="limits-sleep">Sleep prevention</h3>
+  <p>CmdQ prevents idle sleep and App Nap on your Mac while the queue has work. It does so when any of these is true.</p>
+  <ul class="list">
+    <li>A queue item is running, in either the auto queue or To Do.</li>
+    <li>An auto queue item is waiting for a 5-hour limit reset. This lasts up to 10 minutes past the reset time.</li>
+    <li>An item has finished and the auto queue still has queued items. This lasts until the next item starts, up to 10 minutes.</li>
+    <li>The auto queue is waiting for a network connection. This lasts up to 1 hour after the last network error.</li>
+    <li>An auto queue schedule run is due within 10 minutes. <b>git ref update</b> and <b>Connector</b> rules have no fixed time, so they don't count.</li>
+  </ul>
+  <p>When there is no work left, CmdQ lets the Mac sleep again right away. Keep these limits in mind.</p>
+  <ul class="list">
+    <li>Waiting for a weekly limit reset does not prevent sleep.</li>
+    <li>Having only interactive terminals open does not prevent sleep.</li>
+    <li>An auto queue rule that repeats every 10 minutes or less prevents sleep for its whole time window.</li>
+    <li>The display still turns off and the screen saver still starts. The Mac still sleeps if you choose Sleep yourself or close the lid. Using it with the lid closed and an external display connected follows macOS behavior.</li>
+    <li>CmdQ does not wake a Mac that is already asleep. If the Mac falls asleep while there is no work, a scheduled time can be missed.</li>
+  </ul>
+  <p>To turn this off, use <b>Prevent sleep while the queue has work</b> (<code>general.prevent_idle_sleep</code>) in Settings › General. It is on by default, and a change applies as soon as you save.</p>
+  <p>To check, run <code>pmset -g assertions</code> in a terminal. While sleep is prevented, the reason <code>CmdQ: queue has work to run</code> appears.</p>
 
   <h3>Statusline connection</h3>
   <p>
@@ -1939,6 +1977,7 @@ ol.list li{padding-left:4px}
     <li>Turn on <b>Always isolate</b> for a path in the <b>Isolated runs</b> section of Settings. The switch then starts on when you pick that path. If you turn it off before adding, that item does not run isolated. Items that reach that path without the add bar, such as recurring schedule runs, run isolated.</li>
     <li>A <b>Queued</b> card that hasn't started has an <b>Isolate</b> or <b>Don't isolate</b> button. Running and finished cards can't be changed. If the change would make cards wait for each other, nothing changes and a message explains why.</li>
     <li>Turn on <b>Run isolated</b> in a <a href="#schedule">recurring schedule</a> rule and the items that rule creates run isolated.</li>
+    <li>Queue work that comes from an <a href="#ideas">Ideas chat</a> runs isolated by default when the folder can be isolated. You can turn it off when you accept a proposal, send the chat to the queue, or <a href="#goals">split a goal into steps</a>. After you merge, discard or keep as a branch the result of a card from the chat, a follow-up instruction or answer sent through the queue also runs in a new work folder. Recurring schedules follow the rule's own setting.</li>
     <li>Cards for isolated items carry an <b>Isolated</b> badge.</li>
     <li>In a path that isn't a git repository (including a workspace created from a <a href="#proposals">proposal</a> and registered without git), isolated runs can't be used. The switch doesn't disappear in such a workspace: the same notice shows on the line below the disabled switch.</li>
   </ul>
@@ -2711,10 +2750,10 @@ ol.list li{padding-left:4px}
   </div>
   <ul class="list">
     <li>If you change the effort from its initial value or pick a model, a notice says the resumed session can't use its cache. If you've set <b>Default model for new cards</b> in Settings, you'll see the notice as soon as the dialog opens. The same happens if you've set <b>Default effort for new cards</b> and the session has no effort on record. You can switch either way.</li>
-    <li>If the terminal moved to another conversation (for example with <code>/clear</code>), or a card that continues the same conversation is waiting for the limit reset, it does not switch and tells you why. The terminal stays open.</li>
+    <li>If the terminal moved to another conversation (for example with <code>/clear</code>), or a card that continues the same conversation is waiting for the limit reset or the network, it does not switch and tells you why. The terminal stays open.</li>
     <li>If claude is waiting for input and none of the notices below apply, press <b>Switch to unattended</b> to hand it over right away.</li>
     <li>If claude is responding, CmdQ can't tell whether it is, there are background tasks, or there is an unanswered question, a notice appears and the button changes to <b>Interrupt and switch</b>. Switching interrupts the response and the background tasks, and moves on without answering the question.</li>
-    <li>If the card can't start right after the switch, you see &ldquo;This will not start right away&rdquo; and the reason. CmdQ checks for a usage limit reset wait, then automatic runs paused by weekly usage, then the <a href="#limits">hold near the limit</a>, and shows only the first that applies. If this is the only notice, the button stays <b>Switch to unattended</b> and you can still switch. If CmdQ can't read the usage, it switches without this notice.</li>
+    <li>If the card can't start right after the switch, you see &ldquo;This will not start right away&rdquo; and the reason. CmdQ checks for a usage limit reset wait, then a <a href="#limits">wait for the network</a>, then automatic runs paused by weekly usage, then the <a href="#limits">hold near the limit</a>, and shows only the first that applies. If this is the only notice, the button stays <b>Switch to unattended</b> and you can still switch. If there's no usage data, the weekly usage pause and the hold near the limit aren't shown as reasons.</li>
     <li>CmdQ rereads the state when you press the button. If a new notice or a different kind of reason has appeared in the meantime, it shows it instead of switching; check it and press again.</li>
     <li>Paste an image (<kbd>⌘V</kbd>) into <b>Instruction to continue with</b> and it shows up as <code>[IMAGE]</code> and goes along with your instruction. Backspace right after the marker deletes it. The switch button is off while the image is being saved. If it can't be saved, the dialog shows &ldquo;Couldn't attach the image. Please paste it again.&rdquo; and your text stays.</li>
     <li>Close with <b>Cancel</b> or <kbd>Esc</kbd> and nothing changes.</li>
@@ -3150,7 +3189,7 @@ ol.list li{padding-left:4px}
   <p>When an Ideas chat suggests starting a new project, a <b>Create workspace</b> card appears. It shows path candidates (a new folder or an existing repository, up to 3), a name, and the <b>First queue items</b> (up to 5) with their done criteria. A proposal for a new folder carries "Accepting creates a new folder at the chosen path and initializes a git repository."; one for an existing repository carries "Registers the existing folder as is. No new folder is created."</p>
   <ul class="list">
     <li>You can accept only after you settle on a path: pick a candidate, type an absolute path under <b>Enter a path</b>, or pick a folder with <b>Choose folder…</b>. Until then the button's tooltip says "Choose or enter a path before accepting".</li>
-    <li>No folder is created before you accept. When you accept, CmdQ creates the new folder, runs <code>git init</code>, opens the workspace tab and puts the first queue item into To Do. With more than one item, they go in as a chain that follows the first.</li>
+    <li>No folder is created before you accept. When you accept, CmdQ creates the new folder, runs <code>git init</code>, opens the workspace tab and puts the first queue item into To Do. With more than one item, they go in as a chain that follows the first. If you chose an existing repository, the first queue items go in as an <a href="#isolation">isolated run</a>, so the original folder is not edited directly. Before it starts, you can change this with <b>Don't isolate</b> on the card.</li>
     <li>A folder that already has contents is never overwritten. "The folder already has contents, so nothing was created. Choose another path." appears and the card stays.</li>
     <li>If you pick an existing repository that is already an open workspace, CmdQ doesn't open a new tab and uses the open one.</li>
     <li>If a proposal for the same path is already waiting, the new one is folded as <b>Already exists</b>.</li>
@@ -3295,6 +3334,7 @@ ol.list li{padding-left:4px}
         <tr><td>Language</td><td class="def">Follow System · 한국어 · English</td></tr>
         <tr><td>Theme</td><td class="def">Dark (default) · Light</td></tr>
         <tr><td>Terminal window width</td><td class="def">Default (up to 1000px) · Full width. Applies to an open terminal right away</td></tr>
+        <tr><td>Prevent sleep while the queue has work</td><td class="def">On by default. Prevents idle sleep on your Mac while the queue has work. Applies as soon as you save (<a href="#limits-sleep">Sleep prevention</a>)</td></tr>
         <tr><td>Start at login</td><td class="def">Starts CmdQ in the menu bar when you log in so the auto queue keeps going</td></tr>
         <tr><td>Browser extension link</td><td class="def">Off by default. When on, a port reachable only from this PC opens so the browser extension CmdQ Clipper can send links, notes, and summary requests. Applies as soon as you switch it. Port, pairing code, Regenerate, Open extension options (<a href="#materials-browser-extension">Browser extension CmdQ Clipper</a>)</td></tr>
         <tr class="grp"><td colspan="2">Notifications</td></tr>
@@ -3342,7 +3382,7 @@ ol.list li{padding-left:4px}
         <tr><td>Transcriber (whisper-cli) path</td><td class="def">Empty by default: uses the one bundled with the app, then looks in PATH and the Homebrew folders</td></tr>
         <tr><td>Transcription model file</td><td class="def">Empty by default. You can download one with the model download button below it</td></tr>
         <tr><td>Also save meeting notes to my-wiki</td><td class="def">Off by default. Turn it on to also save meeting notes as my-wiki pages</td></tr>
-        <tr><td>Keep the audio recording</td><td class="def">Off by default: the recording is deleted once the meeting notes are saved</td></tr>
+        <tr><td>Keep the audio recording</td><td class="def">Off by default: the recording is deleted once the meeting notes are saved. If some parts could not be transcribed, CmdQ asks first</td></tr>
         <tr class="grp"><td colspan="2">Per path — Isolated runs</td></tr>
         <tr><td>(per path)</td><td class="def"><b>Always isolate</b>, <b>Headless verify mode</b>, <b>Prepare command</b>, <b>Files to copy</b>, <b>Leave out of auto-commit</b> and <b>Check before cleanup</b> for each path, saved with that path's own <b>Save</b>, separately from the <b>Save</b> button at the bottom. Stored per path in the app data, not in <code>config.toml</code> (<a href="#isolation">Isolated runs</a>). The MCP servers the chatbot uses are set in the project MCP server list, not in Settings</td></tr>
         <tr class="grp"><td colspan="2">Per path — Schedule card cleanup</td></tr>
@@ -3513,6 +3553,7 @@ ol.list li{padding-left:4px}
     <li><b>Runs the official Claude Code CLI installed on your computer</b></li>
     <li>Schedules and orders tasks across your projects</li>
     <li>Checks for new versions, downloading release information only</li>
+    <li>Only after a run ends with a network error, checks the connection by sending a request without credentials to the API address claude uses (<a href="#limits">When the network drops</a>)</li>
     <li>Opens links you add as materials or attachments in a built-in webview, and saves page text to the materials folder on your Mac when you ask (a crawl that starts from a public address doesn't follow links to private addresses)</li>
     <li>Only if you choose <b>Connect</b> when asked on first launch, points <code>statusLine</code> in <code>~/.claude/settings.json</code> to a wrapper that reads usage (your existing statusline display stays; <b>Later</b> leaves the file alone; see <a href="#limits">Usage limits and auto-resume</a>)</li>
     <li>Writes a link file, <code>.cmdq/modules.json</code>, into each project you link to other modules, and keeps it out of commits with <code>.git/info/exclude</code>. If the project already has <code>.idea/modules.xml</code>, adds the linked modules there too. You can turn off either one in Settings (<a href="#multi-module-files">Link files and IntelliJ</a>).</li>
@@ -3525,7 +3566,7 @@ ol.list li{padding-left:4px}
     <li>Send usage history, task content, or any user data anywhere</li>
     <li>Collect or analyze your data elsewhere (the insights report is built on your Mac only)</li>
   </ul>
-  <p>Authentication and Claude calls are all <b>handled by the official Claude Code CLI</b>. By default the only network requests CmdQ makes itself are the update check and fetching links you added, through the webview. Optional features you start or turn on (MCP hub search, MCP server connection checks, external integrations for incoming tasks, downloading the meeting transcription model) connect directly to the service involved; every destination is listed in the <a href="../privacy.html">Privacy Policy (Korean)</a>. Beyond that, it only decides when and in what order to run the CLI.</p>
+  <p>Authentication and Claude calls are all <b>handled by the official Claude Code CLI</b>. By default the only network requests CmdQ makes itself are the update check, the connection check after a network error, and fetching links you added, through the webview. Optional features you start or turn on (MCP hub search, MCP server connection checks, external integrations for incoming tasks, downloading the meeting transcription model) connect directly to the service involved; every destination is listed in the <a href="../privacy.html">Privacy Policy (Korean)</a>. Beyond that, it only decides when and in what order to run the CLI.</p>
 
   <h3 id="privacy">Privacy and supported platforms</h3>
   <p>No data is collected. CmdQ's own data stays in <code>~/Library/Application Support/com.doitasap.cmdq/</code>. Nothing is sent off your Mac or shared with third parties. When you link modules, CmdQ also writes the link list into those project folders (see "What the app does"). See the <a href="../privacy.html">Privacy Policy (Korean)</a> for details.</p>

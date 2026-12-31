@@ -169,7 +169,7 @@ footer a{padding:0 8px;display:inline-flex;align-items:center;min-height:24px}
 <section>
   <div class="wrap">
     <h2>네트워크 통신</h2>
-    <p>CmdQ가 직접 보내는 요청은 <b>업데이트 확인</b>, 사용자가 자료나 첨부로 넣은 링크를 앱 안 웹뷰로 여는 요청(아래 「웹뷰 수집과 로그인」), 사용자가 누른 <b>회의 받아쓰기 모델 받기</b>(huggingface.co에서 모델 파일을 내려받기만 하며 녹음이나 메모는 보내지 않음), 사용자가 시작한 <b>MCP 허브 검색</b>과 <b>MCP 서버 연결 확인</b>(아래 같은 이름의 항목)입니다. 여기에 더해 <b>사용자가 연계를 켠 소스에 한해</b> 외부 일감 서비스로 요청을 보내고(아래 「외부 연계(선택 기능)」), <b>앱바에서 로그인한 앱에 한해</b> Todoist·Google 캘린더로 요청을 보냅니다(아래 「앱바의 Todoist·Google 캘린더(선택 기능)」).</p>
+    <p>CmdQ가 직접 보내는 요청은 <b>업데이트 확인</b>, 실행이 네트워크 오류로 끝난 뒤의 <b>네트워크 연결 확인</b>(아래 같은 이름의 항목), 사용자가 자료나 첨부로 넣은 링크를 앱 안 웹뷰로 여는 요청(아래 「웹뷰 수집과 로그인」), 사용자가 누른 <b>회의 받아쓰기 모델 받기</b>(huggingface.co에서 모델 파일을 내려받기만 하며 녹음이나 메모는 보내지 않음), 사용자가 시작한 <b>MCP 허브 검색</b>과 <b>MCP 서버 연결 확인</b>(아래 같은 이름의 항목)입니다. 여기에 더해 <b>사용자가 연계를 켠 소스에 한해</b> 외부 일감 서비스로 요청을 보내고(아래 「외부 연계(선택 기능)」), <b>앱바에서 로그인한 앱에 한해</b> Todoist·Google 캘린더로 요청을 보냅니다(아래 「앱바의 Todoist·Google 캘린더(선택 기능)」).</p>
     <dl class="kv">
       <dt>요청 대상</dt><dd>github.com (릴리스 정보)</dd>
       <dt>보내는 내용</dt><dd>없음 — 파일을 내려받기만 합니다</dd>
@@ -184,6 +184,16 @@ footer a{padding:0 8px;display:inline-flex;align-items:center;min-height:24px}
       그 밖에 사용자가 실행한 Claude Code CLI 명령이 발생시키는 통신은 <b>공식 CLI가 수행하는
       것</b>이며 CmdQ의 통신이 아닙니다.
     </p>
+    <h3 style="margin-top:22px">네트워크 연결 확인</h3>
+    <p>
+      큐 실행이 네트워크 오류로 끝나면 연결이 돌아왔는지 확인해 자동 큐를 이어 갑니다. claude를 다시 실행하지 않고 CmdQ가 직접 확인합니다.
+    </p>
+    <dl class="kv">
+      <dt>요청 대상</dt><dd>claude가 쓰는 API 주소. 아래 「읽는 설정」의 우선순위로 정해지는 <code>ANTHROPIC_BASE_URL</code>이고, 어디에도 없으면 <code>https://api.anthropic.com</code>입니다. 작업 폴더 설정 때문에 주소나 프록시, 인증서가 달라지면 그 설정을 뺀 쪽도 함께 확인합니다. Bedrock·Vertex·Foundry처럼 다른 클라우드를 쓰는 설정으로는 확인 요청을 보내지 않습니다</dd>
+      <dt>보내는 내용</dt><dd>자격 증명과 본문이 없는 GET 요청. 작업 내용은 담지 않습니다. 최대 5초 기다리며 리다이렉트를 따라가지 않고 응답 본문도 읽지 않습니다</dd>
+      <dt>시작 조건</dt><dd>실행이 네트워크 오류로 끝났을 때 한 번, 그 뒤 연결을 기다리는 동안에는 적어도 15초, 30초, 이후 60초를 두고 자동 큐 확인 주기(설정의 <b>큐 확인 주기</b>, 기본 15초)에 맞춰 보냅니다. 네트워크 오류가 없으면 보내지 않습니다</dd>
+      <dt>읽는 설정</dt><dd>설정 파일의 <code>env</code>와 환경 변수를 읽습니다. 같은 이름이 여러 곳에 있으면 관리 설정(<code>managed-settings.json</code>과 <code>managed-settings.d</code>), 네트워크 오류가 난 작업 폴더의 <code>.claude/settings.local.json</code>, 같은 폴더의 <code>.claude/settings.json</code>, Claude 설정 폴더의 사용자 설정 <code>settings.json</code>, 환경 변수 순으로 앞의 값을 씁니다. 여기서 위 주소, 다른 클라우드 사용 여부, 프록시(<code>HTTPS_PROXY</code>·<code>HTTP_PROXY</code>·<code>ALL_PROXY</code>·<code>NO_PROXY</code>, 소문자 이름 포함), 추가 인증서(<code>NODE_EXTRA_CA_CERTS</code>), 인증서 검사 끄기(<code>NODE_TLS_REJECT_UNAUTHORIZED</code>)를 씁니다. 주소와 프록시 값은 로그에 남기지 않습니다. 프록시 주소에 인증 정보가 들어 있으면 그 프록시에만 보냅니다</dd>
+    </dl>
     <h3 style="margin-top:22px">외부 연계(선택 기능)</h3>
     <p>
       외부 연계는 GitHub 이슈나 Todoist 작업을 가져와 <b>받은 일감</b>에 제안으로 보여 주는 기능입니다. 소스마다 처음에는 꺼져 있고,
@@ -354,8 +364,8 @@ footer a{padding:0 8px;display:inline-flex;align-items:center;min-height:24px}
     <h2>기술적 근거</h2>
     <p>이 방침은 다음 확인에 기반합니다.</p>
     <ul class="list yes">
-      <li>Claude·Anthropic 인증 정보를 다루는 코드 없음 — <code>api_key</code>·<code>ANTHROPIC</code> 관련 코드가 존재하지 않습니다. 토큰을 다루는 코드는 외부 연계와 앱바의 Todoist·Google 캘린더 로그인의 키체인 저장·읽기, MCP 원격 서버 헤더 전달, 프로젝트 MCP 서버 환경 변수·인증 헤더 값의 키체인(macOS Security.framework) 저장·읽기뿐입니다</li>
-      <li>앱 코드가 HTTP로 요청하는 곳은 업데이터(릴리스 정보 파일), 회의 받아쓰기 모델 받기(huggingface.co), MCP 허브 검색, 원격 MCP 서버 연결 확인, 사용자가 켠 외부 연계, 앱바에서 로그인한 Todoist·Google 캘린더이고 모두 <code>https</code>만 씁니다(외부 연계와 연결 확인은 사설·루프백 주소를 거부). MCP 수집·자료 대화·큐 실행에서 MCP를 쓰는 것은 앱이 요청을 보내는 것이 아니라 <code>claude</code> 프로세스를 실행하는 방식입니다</li>
+      <li>Claude·Anthropic 인증 정보를 다루는 코드 없음 — Claude·Anthropic의 API 키나 토큰을 읽는 코드가 없습니다. 네트워크 연결 확인이 <code>ANTHROPIC_BASE_URL</code>(주소)만 읽습니다. 토큰을 다루는 코드는 외부 연계와 앱바의 Todoist·Google 캘린더 로그인의 키체인 저장·읽기, MCP 원격 서버 헤더 전달, 프로젝트 MCP 서버 환경 변수·인증 헤더 값의 키체인(macOS Security.framework) 저장·읽기뿐입니다</li>
+      <li>앱 코드가 HTTP로 요청하는 곳은 업데이터(릴리스 정보 파일), 네트워크 연결 확인(claude가 쓰는 API 주소), 회의 받아쓰기 모델 받기(huggingface.co), MCP 허브 검색, 원격 MCP 서버 연결 확인, 사용자가 켠 외부 연계, 앱바에서 로그인한 Todoist·Google 캘린더입니다. 네트워크 연결 확인을 뺀 나머지는 모두 <code>https</code>만 씁니다(외부 연계와 MCP 서버 연결 확인은 사설·루프백 주소를 거부). 네트워크 연결 확인은 사용자가 설정한 API 주소를 그대로 쓰므로 <code>http</code>나 사설 주소로도 요청할 수 있습니다. MCP 수집·자료 대화·큐 실행에서 MCP를 쓰는 것은 앱이 요청을 보내는 것이 아니라 <code>claude</code> 프로세스를 실행하는 방식입니다</li>
       <li>분석·추적 도구를 포함하지 않습니다</li>
     </ul>
   </div>
